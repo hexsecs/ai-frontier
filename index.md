@@ -27,7 +27,13 @@ A curated, source-backed guide to practical agentic AI, autonomous workflows, an
 - [Experiments](wiki/experiments/index.md) — ideas, protocols, and measured outcomes.
 - [Evaluations](wiki/evaluations/index.md) — benchmarks, replication, and reliability assessments.
 
+
+
 ## Latest briefing
+
+- [[briefings/2026/12/2026-12-02|December 2, 2026]] — MultiVerse and the distinction between task completion and instruction adherence.
+
+- [November 26, 2026](wiki/briefings/2026/11/2026-11-26.md) — Retrospective on autonomous algorithm design and solver evaluation.
 
 - [November 25, 2026](wiki/briefings/2026/11/2026-11-25.md) — Retrospective comparison of score-guided and requirement-driven harness improvement.
 

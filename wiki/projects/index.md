@@ -53,6 +53,7 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [FINCOSMOS](./fincosmos.md) — Hidden-intent and programmatic-veto evaluation of financial research agents.
 - [ChemE-as-Code](./cheme-as-code.md) — Git-linked engineering artifacts and provenance-aware deterministic checks.
 - [FA-Agent](./fa-agent.md) — Visual seismic pick correction with explicit evidence-based removal.
+- [Coding agents for automatic algorithm design](./coding-agents-for-automatic-algorithm-design.md) — Independent held-out testing of solvers built or improved by coding agents.
 - [ControlAnything](./controlanything.md) — Just-in-time generated device connectors and mixed-reality controls.
 
 - [EvoAudit / Beneath the Surface](./evoaudit.md) — Audits harness self-evolution for forgotten tasks, cost, transfer, and misleading selection criteria.
@@ -188,3 +189,13 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/dr-rtl|Dr. RTL]] — Tool-grounded hardware optimization.
 - [[projects/coding-agent-instruction-adherence|Coding-agent instruction adherence]] — Empirical measurement of context-file compliance.
 - [[projects/tiga|TIGA]] — Constrained taxonomy induction.
+
+- [[projects/autospec]] — AutoSpec isolates proof generation for existing Rust programs with a Rust-to-Lean pipeline and explicitly changed numeric semantics.
+
+- [[projects/mgmem]] — MGMem links mentions across source dialogue turns without generative re-indexing, preserving a route back to the original wording.
+
+- [[projects/dual-polarity-memory]] — DualPM maintains separate stores of procedural lessons derived from local successes and failures.
+
+- [[projects/coding-agents-zero-shot-coordinators]] — Coding agents iteratively produce executable policies and are evaluated with partners not used during development.
+
+- [[projects/agentic-harness-engineering]] — AHE attaches predictions and inspectable execution evidence to edits of a fixed model's coding harness.
