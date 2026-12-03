@@ -48,3 +48,5 @@ Historical coverage is limited by the available original records. October 30–N
 - [[briefings/2026/11/2026-11-22|November 22, 2026]] — Browser continuity, coding memory, runtime recovery, SDK lifecycle events and desktop browser tools.
 
 - [[briefings/2026/11/2026-11-24]] — Scientific orchestration, browser integration and robot skill refinement.
+
+- [[briefings/2026/11/2026-11-25]] — Retrospective on score-guided optimization and requirement-driven harness improvement.
