@@ -46,3 +46,9 @@ The retention section of [[techniques/agent-skills-and-memory]] distinguishes re
 [[projects/deja-vu]] documents lineage recall and parent briefs for coding agents. Unlike [[projects/when-agent-skills-go-stale]]'s tested skill invalidation, a remembered code change may be historically correct but stale for the current branch. See [[techniques/agent-skills-and-memory]] for a proposed conflict-and-recall evaluation.
 
 [[projects/aspire-robotics]] stores executable sensorimotor skills as improvement artifacts. Compare frozen and refined skills on held-out tasks to distinguish new capability from regressions.
+
+[[projects/mgmem]] illustrates a bounded example of [[techniques/artifact-and-claim-provenance]]. Preserving original evidence and answering from it are separate capabilities. MGMem's graph retains links to source episodes without generative indexing; its reported transfer accuracy nevertheless trails its local BM25 and hybrid baselines overall. A traceable retrieval path can help audit a claim even when it does not increase answer accuracy.
+
+[[projects/dual-polarity-memory]] illustrates a bounded example of [[techniques/agent-skills-and-memory]]. A successful episode can contain failed subtasks, and a failed episode can contain a useful procedure. DualPM derives lessons from local outcomes instead of classifying each whole trace. Its author-reported coverage and efficiency results motivate retaining those two outcomes as separate metrics when testing a bounded memory store.
+
+[[projects/agentic-harness-engineering]] illustrates a bounded example of [[concepts/improvement-lives-in-external-state]]. Versioned harness components can carry improvements without weight changes, but independent evidence must cover combinations of edits. In AHE the authors report that individual component effects were not additive and that the predictor missed regressions; auditability of edits does not by itself improve regression recall.

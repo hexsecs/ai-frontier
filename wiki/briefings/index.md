@@ -52,3 +52,15 @@ Historical coverage is limited by the available original records. October 30–N
 - [[briefings/2026/11/2026-11-25]] — Retrospective on score-guided optimization and requirement-driven harness improvement.
 
 - [[briefings/2026/11/2026-11-26]] — Retrospective on coding agents that build and improve optimization solvers.
+
+- [[briefings/2026/11/2026-11-27]] — AutoSpec, a source-backed retrospective.
+
+- [[briefings/2026/11/2026-11-28]] — MGMem, a source-backed retrospective.
+
+- [[briefings/2026/11/2026-11-29]] — Dual-Polarity Memory, a source-backed retrospective.
+
+- [[briefings/2026/11/2026-11-30]] — Coding Agents Are Zero-Shot Coordinators, a source-backed retrospective.
+
+- [[briefings/2026/12/2026-12-01]] — Agentic Harness Engineering, a source-backed retrospective.
+
+- [[briefings/2026/12/2026-12-02]] — MultiVerse, a source-backed retrospective.

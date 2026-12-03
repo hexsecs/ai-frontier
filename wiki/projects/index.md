@@ -189,3 +189,13 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/dr-rtl|Dr. RTL]] — Tool-grounded hardware optimization.
 - [[projects/coding-agent-instruction-adherence|Coding-agent instruction adherence]] — Empirical measurement of context-file compliance.
 - [[projects/tiga|TIGA]] — Constrained taxonomy induction.
+
+- [[projects/autospec]] — AutoSpec isolates proof generation for existing Rust programs with a Rust-to-Lean pipeline and explicitly changed numeric semantics.
+
+- [[projects/mgmem]] — MGMem links mentions across source dialogue turns without generative re-indexing, preserving a route back to the original wording.
+
+- [[projects/dual-polarity-memory]] — DualPM maintains separate stores of procedural lessons derived from local successes and failures.
+
+- [[projects/coding-agents-zero-shot-coordinators]] — Coding agents iteratively produce executable policies and are evaluated with partners not used during development.
+
+- [[projects/agentic-harness-engineering]] — AHE attaches predictions and inspectable execution evidence to edits of a fixed model's coding harness.

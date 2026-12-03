@@ -4,9 +4,11 @@ title: "Multi-agent value and coordination"
 summary: "Compare delegation by accepted output, information exchange and total resource cost under matched evaluation conditions."
 type: evaluation
 created: 2026-11-14
-updated: 2026-11-16
+updated: 2026-12-03
 depth: full
 sources:
+  - url: https://arxiv.org/html/2611.37528v1
+    retrieved: 2026-12-03
   - https://arxiv.org/html/2610.04672v2
   - https://arxiv.org/html/2610.07763v1
   - https://raw.githubusercontent.com/microsoft/Agensh/2dae4e14a653da48549fd9aa093f834841475d6c/README.md
@@ -36,6 +38,8 @@ MASBench constructs tasks where agents hold different information, allowing cont
 Agensh documents asynchronous cooperation through a Git workspace, messages and shared context. Its architecture is relevant to integration, but its worker count alone cannot establish cost efficiency. No result here establishes a universal best team size. [[concepts/protocol-relative-scores]] and [[concepts/comparator-construction-shapes-margins]] explain why budgets and baseline construction must remain visible.
 
 [[projects/workflowarena]] adds a distinct instrument for authored worker workflows; [[projects/tandembench]] examines coordination-plan selection; [[projects/geofaham]] supplies artifact-centric coordination in another domain. Consult their canonical records for source-specific evidence; these are reading links, not additional results independently verified by this comparison.
+
+[[projects/coding-agents-zero-shot-coordinators]] ([preprint](https://arxiv.org/html/2611.37528v1)): Cross-play separates coordination with unfamiliar partners from performance with copies of the same policy. The coding-agent study reports different results on these measures in Hanabi, illustrating why a high self-play score does not certify interoperability. This is evidence from bounded games, not evidence about repository teamwork.
 
 ## Lifecycle conformance is a separate evaluation axis
 

@@ -8,6 +8,8 @@ created: 2026-11-02
 updated: 2026-12-03
 related: [projects/coding-agent-memory-post-training-ii, projects/skillcompiler, projects/karma, projects/filingloop, projects/context-as-infrastructure, projects/clingex, projects/security-impact-of-coding-agent-memory-files, concepts/improvement-lives-in-external-state, concepts/capability-locus, projects/just-in-time-agent-memory, projects/lifelong-materials-agent-memory]
 sources:
+  - url: https://arxiv.org/html/2611.33612v1
+    retrieved: 2026-12-03
   - url: https://arxiv.org/html/2611.31794v1
     retrieved: 2026-12-03
   - https://arxiv.org/abs/2611.14009
@@ -71,6 +73,8 @@ All results in this section are **author-reported** from the projects' own paper
 - **Ungated memory does not measurably steer (memory files).** Planted memory files moved the share of secure completions by −8 to +6 percentage points across three agent configurations, with no consistent direction — four of the six shifts were *increases* — and every shift inside the band the authors say cannot be told from chance; in the paired analysis, the baseline was the secure completion in 15 discordant pairs and the with-file completion in the other 15.
 
 [[projects/agl-skill]] illustrates a distinct measurement limit: the optimizer can edit skills, code and tools, so a gain cannot be attributed to skills alone. In the author-reported evaluation, some gains also depended on benchmark-specific structure. Evaluating an edited artifact on held-out cases from the same distribution can preserve such shortcuts; a transfer check should vary task rules or presentation as well as examples.
+
+[[projects/dual-polarity-memory]] ([preprint](https://arxiv.org/html/2611.33612v1)): A successful episode can contain failed subtasks, and a failed episode can contain a useful procedure. DualPM derives lessons from local outcomes instead of classifying each whole trace. Its author-reported coverage and efficiency results motivate retaining those two outcomes as separate metrics when testing a bounded memory store.
 
 ## Failure modes and bounds
 

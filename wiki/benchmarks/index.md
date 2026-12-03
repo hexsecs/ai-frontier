@@ -29,3 +29,5 @@ Choose an instrument by its tasks and acceptance rules. Scores across these prot
 
 
 - [VTBench public dataset correction](./vthinker-vtbench-dataset-correction.md) — Non-final public interaction subset disclosed November 19; benchmark version integrity.
+
+- [[benchmarks/multiverse]] — MultiVerse measures cross-service completion, behavioral instructions and clarification under reproducible service simulations.
