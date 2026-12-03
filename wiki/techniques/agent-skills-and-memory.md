@@ -5,9 +5,11 @@ title: "Agent skills and memory"
 summary: "Agent memory spans retrieved history, reusable procedures, learned file operations and deletion controls; admission and transfer bound the evidence."
 type: technique
 created: 2026-11-02
-updated: 2026-11-25
+updated: 2026-12-03
 related: [projects/coding-agent-memory-post-training-ii, projects/skillcompiler, projects/karma, projects/filingloop, projects/context-as-infrastructure, projects/clingex, projects/security-impact-of-coding-agent-memory-files, concepts/improvement-lives-in-external-state, concepts/capability-locus, projects/just-in-time-agent-memory, projects/lifelong-materials-agent-memory]
 sources:
+  - url: https://arxiv.org/html/2611.31794v1
+    retrieved: 2026-12-03
   - https://arxiv.org/abs/2611.14009
   - url: https://arxiv.org/abs/2609.34385
     retrieved: 2026-11-12
@@ -67,6 +69,8 @@ All results in this section are **author-reported** from the projects' own paper
 - **A form-only gate yields modest, localised gains (FilingLoop).** Evolving beat Fixed on requirement fulfilment, 24.28% → 27.96% (+3.68 points), with the gain concentrated in revision (conditional Filer accuracy +10.36 points) rather than discovery (+1.41 points). Harmful-revision prevalence moved 5.8% → 4.5%, a difference the project page flags as weak evidence.
 - **Governed context buys cost, not accuracy (Context as Infrastructure).** No compiled variant produced an accuracy improvement distinguishable from run-to-run variation; the uncompiled BM25/grep harness already answers 85% of BrowseComp-Plus and 91% of FRAMES. The one measured win is economic: claim–evidence substitution cuts total query tokens by 91% on a hit and adds 1.9% on a miss, a 38% average reduction. The deployment ledger for the other artifact families — memory included — reports *no measured effect* on every row.
 - **Ungated memory does not measurably steer (memory files).** Planted memory files moved the share of secure completions by −8 to +6 percentage points across three agent configurations, with no consistent direction — four of the six shifts were *increases* — and every shift inside the band the authors say cannot be told from chance; in the paired analysis, the baseline was the secure completion in 15 discordant pairs and the with-file completion in the other 15.
+
+[[projects/agl-skill]] illustrates a distinct measurement limit: the optimizer can edit skills, code and tools, so a gain cannot be attributed to skills alone. In the author-reported evaluation, some gains also depended on benchmark-specific structure. Evaluating an edited artifact on held-out cases from the same distribution can preserve such shortcuts; a transfer check should vary task rules or presentation as well as examples.
 
 ## Failure modes and bounds
 
