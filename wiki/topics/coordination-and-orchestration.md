@@ -43,3 +43,5 @@ No universal team size follows from these different protocols. [[evaluations/mul
 
 
 [[projects/protoagent-project-board]] grounds delegated coding work in a durable task board and PR lifecycle; [[projects/openjiuwen-agent-core-020]] documents scheduled verifier/challenger review and cancellation-state fixes. Neither establishes cross-framework interoperability. See [[techniques/multi-agent-orchestration]].
+
+[[projects/coding-agents-zero-shot-coordinators]] illustrates a bounded example of [[evaluations/multi-agent-value-and-coordination]]. Cross-play separates coordination with unfamiliar partners from performance with copies of the same policy. The coding-agent study reports different results on these measures in Hanabi, illustrating why a high self-play score does not certify interoperability. This is evidence from bounded games, not evidence about repository teamwork.

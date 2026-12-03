@@ -5,9 +5,11 @@ title: "Evaluation and simulation"
 summary: "How this corpus evaluates agents — benchmark construction, trajectory scoring, adversarial testing, instrument audits — and the lenses that discount its scores."
 type: technique
 created: 2026-11-02
-updated: 2026-11-21
+updated: 2026-12-03
 related: [projects/seq-k, projects/webanything, projects/codespecweave, projects/intent-loss-in-smart-contract-synthesis, projects/angler, projects/pre-crime-for-agents, projects/vericua, projects/envos, concepts/evaluator-circularity, concepts/ground-truth-fallibility, concepts/protocol-relative-scores, concepts/comparator-construction-shapes-margins, concepts/validation-tier-gap]
 sources:
+  - url: https://arxiv.org/html/2611.37957v1
+    retrieved: 2026-12-03
   - url: https://arxiv.org/abs/2610.37859
     retrieved: 2026-11-02
   - url: https://arxiv.org/abs/2610.37786
@@ -55,6 +57,8 @@ Everything below is **author-reported** from single-team preprints; the pattern 
 **Adaptivity raises measured vulnerability; engagement metrics overstate it.** ANGLER's adaptive search reached 20.36% average attack success against 15.24% for random selection from the same validated candidate pool, and discovered 30.8% more successful attacks at a fixed 50-rollout budget — the gap widening as verifier feedback accumulated. But its intermediate metric lies in the flattering direction: pop-up injection engaged agents at a 52.4% click-through rate yet converted to only 17.1% final-state success, and the two backbones that almost never engaged with injected page content were still compromised by direct injection at field-comparable rates. Final-state verification, not engagement, is the measurement that survives.
 
 **Rigorous verification works, and its price is known.** [[projects/vericua]] led every compared judge on accuracy and false-positive rate across its online and offline settings while abstaining on 18–30% of episodes — and costs roughly an order of magnitude more calls than a single-call judge (150K–378K tokens per trajectory against 33K–61K for three judges combined). [[projects/envos]]'s audits did concrete work: certification, re-derivation, and the archive challenges surfaced 11 defects, 7 of which had already produced scored verdicts under defective code. And [[projects/pre-crime-for-agents]] supplies the calibration every instrument claim needs: its activation probe scores AUROC 0.98 per leaking call, but a trained bag-of-words text classifier on the same calls scores 0.96 — most of the fancy instrument's lead over a zero-shot monitor comes from *training on labelled calls*, not from activations. Evaluating the evaluator changed what the result was evidence *for*.
+
+[[benchmarks/multiverse]] ([preprint](https://arxiv.org/html/2611.37957v1)): A reproducible service simulator can separate a successful write from an agent claim of completion while keeping provider outages out of the same error bucket. MultiVerse combines state assertions with steering and clarification tests; those scores apply to its implemented endpoints and should not be read as accuracy on live services.
 
 ## Failure modes and bounds
 
