@@ -53,14 +53,14 @@ Historical coverage is limited by the available original records. October 30–N
 
 - [[briefings/2026/11/2026-11-26]] — Retrospective on coding agents that build and improve optimization solvers.
 
-- [[briefings/2026/11/2026-11-27]] — AutoSpec, a source-backed retrospective.
+- [[briefings/2026/11/2026-11-27]] — AutoSpec: proof generation, premise provenance and the limits of numeric retargeting.
 
-- [[briefings/2026/11/2026-11-28]] — MGMem, a source-backed retrospective.
+- [[briefings/2026/11/2026-11-28]] — Memory provenance, harness optimization and bandwidth-constrained cache design.
 
-- [[briefings/2026/11/2026-11-29]] — Dual-Polarity Memory, a source-backed retrospective.
+- [[briefings/2026/11/2026-11-29]] — Dual-Polarity Memory: local outcomes, transfer and the distinction between evidence and guidance.
 
-- [[briefings/2026/11/2026-11-30]] — Coding Agents Are Zero-Shot Coordinators, a source-backed retrospective.
+- [[briefings/2026/11/2026-11-30]] — Zero-shot coordination, harness evolution, file-based memory and authorization.
 
-- [[briefings/2026/12/2026-12-01]] — Agentic Harness Engineering, a source-backed retrospective.
+- [[briefings/2026/12/2026-12-01]] — Harness observability, cross-play and program-owned control flow.
 
-- [[briefings/2026/12/2026-12-02]] — MultiVerse, a source-backed retrospective.
+- [[briefings/2026/12/2026-12-02]] — MultiVerse, algorithm design, AutoSpec, Siren and the pre-silicon Frostbite report.

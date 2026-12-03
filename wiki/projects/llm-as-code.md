@@ -4,10 +4,12 @@ title: "LLM-as-Code: Agentic Programming for Agent Harness"
 summary: "Call-tree/DAG-derived context and deterministic control flow rather than an LLM controlling every step."
 type: project
 created: 2026-11-11
-updated: 2026-11-16
+updated: 2026-12-03
 depth: brief
 related: [projects/receipt, concepts/structural-constraint-over-instruction]
 sources:
+  - url: https://arxiv.org/html/2606.15874v3
+    retrieved: 2026-12-03
   - https://arxiv.org/abs/2606.15874
 ---
 
@@ -35,7 +37,7 @@ Refactor one 20-step browser or CI workflow into explicit program-owned states w
 
 ## Limits
 
-The abstract reports greater stability without a headline quantitative figure; no independent replication was conducted.
+In [v3, Appendix E and Table 2](https://arxiv.org/html/2606.15874v3), the authors report 86.8% on their targeted OSWorld GUI evaluation at a 15-step cap, versus 80.4% for the strongest cited leaderboard baseline at 100 steps. This is an author-reported comparison of complete systems; it does not isolate the control-flow change or certify reliability outside the tested tasks.
 
 ## Related
 

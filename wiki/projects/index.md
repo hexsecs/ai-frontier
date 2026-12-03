@@ -199,3 +199,6 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/coding-agents-zero-shot-coordinators]] — Coding agents iteratively produce executable policies and are evaluated with partners not used during development.
 
 - [[projects/agentic-harness-engineering]] — AHE attaches predictions and inspectable execution evidence to edits of a fixed model's coding harness.
+- [[projects/active-sec-harness|ActiveSecHarness]] — Scoped execution authority and reference-monitor enforcement.
+- [[projects/duoarchitect|DuoArchitect]] — Multi-level prefetcher co-design with independent simulator evaluation.
+- [[projects/frostbite|Frostbite]] — Interaction-net processor with vendor-reported pre-silicon results.

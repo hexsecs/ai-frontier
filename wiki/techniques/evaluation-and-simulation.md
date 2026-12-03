@@ -8,6 +8,8 @@ created: 2026-11-02
 updated: 2026-12-03
 related: [projects/seq-k, projects/webanything, projects/codespecweave, projects/intent-loss-in-smart-contract-synthesis, projects/angler, projects/pre-crime-for-agents, projects/vericua, projects/envos, concepts/evaluator-circularity, concepts/ground-truth-fallibility, concepts/protocol-relative-scores, concepts/comparator-construction-shapes-margins, concepts/validation-tier-gap]
 sources:
+  - url: https://architectlabs.com/blog/frostbite
+    retrieved: 2026-12-03
   - url: https://arxiv.org/html/2611.37957v1
     retrieved: 2026-12-03
   - url: https://arxiv.org/abs/2610.37859
@@ -23,6 +25,8 @@ sources:
 ---
 
 # Evaluation and simulation
+
+For agent-generated hardware, separate candidate search, independent comparison and measurement fidelity. [[projects/duoarchitect]] checks submitted components with a clean simulator and withheld traces; its same-cache result is not equivalent to recovering the full-size baseline. [[projects/frostbite]] separates search from held-out workloads but reports modeled power and performance, not new silicon measurements ([vendor report](https://architectlabs.com/blog/frostbite)). A defensible comparison must preserve the baseline configuration, resource limits and evidence tier next to the performance number.
 
 ## What it is
 

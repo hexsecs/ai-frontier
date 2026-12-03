@@ -4,16 +4,20 @@ title: Delegated authority and revocation
 summary: Explain authority scope, inheritance ceilings and revocation independently of task delegation or model instructions.
 type: concept
 created: '2026-11-16'
-updated: '2026-11-16'
+updated: 2026-12-03
 depth: full
 sources:
-- https://raw.githubusercontent.com/compozy/compozy/8cbf8a5a4dcb343f349e2b47635a461bea0c9b24/CHANGELOG.md
-- https://raw.githubusercontent.com/strands-agents/box/d5278f29972f7bf2f688e3fa76511d3a29705f33/docs/design/policy.md
-- https://raw.githubusercontent.com/CopilotKit/OpenBot/3083c34b0e9153b86c532112bdf0048202e91000/README.md
-- https://raw.githubusercontent.com/thunderbird/thunderbolt/2f81a4d9897cc92839632137fc7d38fee75ba240/CHANGELOG.md
+  - url: https://arxiv.org/html/2611.13960v2
+    retrieved: 2026-12-03
+  - https://raw.githubusercontent.com/compozy/compozy/8cbf8a5a4dcb343f349e2b47635a461bea0c9b24/CHANGELOG.md
+  - https://raw.githubusercontent.com/strands-agents/box/d5278f29972f7bf2f688e3fa76511d3a29705f33/docs/design/policy.md
+  - https://raw.githubusercontent.com/CopilotKit/OpenBot/3083c34b0e9153b86c532112bdf0048202e91000/README.md
+  - https://raw.githubusercontent.com/thunderbird/thunderbolt/2f81a4d9897cc92839632137fc7d38fee75ba240/CHANGELOG.md
 ---
 
 # Delegated authority and revocation
+
+[[projects/active-sec-harness]] ([reference-monitor design](https://arxiv.org/html/2611.13960v2)) places authority checks outside model inference. This addresses whether an action is permitted, not whether the model's workflow is sensible. [[benchmarks/siren]] adds a different observation: even a task-motivated action can violate an intended resource boundary. Compare the policy decision, actual resource effect and verified completion separately; neither prototype fixture accuracy nor benchmark behavior establishes production enforcement coverage.
 
 ## What authority means here
 
