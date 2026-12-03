@@ -24,6 +24,7 @@ Which actions may an agent take, where is that boundary enforced, and what happe
 | Tool catalog and invocation | [[projects/toolguardian]], [[projects/a2ui-and-copilotkit]] | A trusted catalog does not prove every permitted operation is appropriate. |
 | Planning before untrusted observations | [[projects/baya-compile-then-execute]] | Precompiled branches constrain adaptation as well as attacks. |
 | Bounded browser actions | [[projects/fastbrowse]] | Developer-run comparisons are not independent security guarantees. |
+| Execution authority versus observed behavior | [[projects/active-sec-harness]], [[benchmarks/siren]] | Policy enforcement and model compliance are distinct; neither establishes the other. |
 | Measured harness behavior | [[projects/agenticbench]], [[projects/harness-matters-web-agent-security]] | Results are bounded by the tested harness stages and attacks. |
 
 ## Counterevidence and experiments

@@ -32,6 +32,8 @@ What establishes task success, how reliable is the grader, and when can scores b
 
 ## Instruments, counterexamples and tests
 
+[[projects/duoarchitect]] shows a separation between local diagnostic proxies and the official simulator, while [[projects/frostbite]] illustrates how a pre-silicon estimate is bounded by workload and baseline construction.
+
 [[benchmarks/index]] groups instruments by what they measure. [[projects/assuring-ai-written-software]] provides a field case about the gap between declared and executed safeguards; it is not a population estimate. [[experiments/independent-acceptance-regression-ingestion]] specifies a proposed blind acceptance test. [[topics/coordination-and-orchestration]] explains additional controls needed when evaluating teams.
 
 ## Execution behavior and real-world acceptance
