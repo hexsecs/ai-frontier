@@ -53,6 +53,7 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [FINCOSMOS](./fincosmos.md) — Hidden-intent and programmatic-veto evaluation of financial research agents.
 - [ChemE-as-Code](./cheme-as-code.md) — Git-linked engineering artifacts and provenance-aware deterministic checks.
 - [FA-Agent](./fa-agent.md) — Visual seismic pick correction with explicit evidence-based removal.
+- [Coding agents for automatic algorithm design](./coding-agents-for-automatic-algorithm-design.md) — Independent held-out testing of solvers built or improved by coding agents.
 - [ControlAnything](./controlanything.md) — Just-in-time generated device connectors and mixed-reality controls.
 
 - [EvoAudit / Beneath the Surface](./evoaudit.md) — Audits harness self-evolution for forgotten tasks, cost, transfer, and misleading selection criteria.

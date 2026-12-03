@@ -29,6 +29,8 @@ A curated, source-backed guide to practical agentic AI, autonomous workflows, an
 
 ## Latest briefing
 
+- [November 26, 2026](wiki/briefings/2026/11/2026-11-26.md) — Retrospective on autonomous algorithm design and solver evaluation.
+
 - [November 25, 2026](wiki/briefings/2026/11/2026-11-25.md) — Retrospective comparison of score-guided and requirement-driven harness improvement.
 
 - [November 21, 2026](wiki/briefings/2026/11/2026-11-21.md) — Durable root sessions, persistent plans, deterministic compression, shared workspaces and Simulink tools.
