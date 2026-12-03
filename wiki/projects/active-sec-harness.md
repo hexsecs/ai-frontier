@@ -13,7 +13,7 @@ sources:
 
 # ActiveSecHarness
 
-[Hegelich et al., v2, November 24, 2026](https://arxiv.org/html/2611.13960v2), §§3 and 7.1. **Evidence:** author-reported prototype evaluation.
+[Hegelich et al., v2, November 24, 2026](https://arxiv.org/html/2611.13960v2), §§3, 5.1–5.2 (Table 4) and 7.1. **Evidence:** author-reported prototype evaluation.
 
 ## Authority boundary
 
@@ -21,4 +21,4 @@ The model proposes actions without granting itself permissions. Scoped capabilit
 
 ## Evidence and applicability
 
-The deterministic layer classified the authors’ tested fixtures without errors; that finding applies to the fixture set and the modeled interception points. It does not establish robust deployment coverage or the absence of uncovered action paths. [[concepts/delegated-authority-and-revocation]] provides the reusable distinction between delegated work and delegated permission. Scope policy to the effective resource, and separately confirm that unprivileged callers cannot produce the effect through the documented interface. See [[briefings/2026/11/2026-11-30]].
+Before tuning to the fixtures, the authors report that the deterministic guard blocked 124 of 132 attack-labeled cases (93.9%); counting cases separately contained by the operating system gives 127 of 132 (96.2%). Blocking reached 100% on the same suite only after adding five rules informed by the audit. Neither phase rejected any of the 120 benign calls. The perfect post-audit score is conformance to the tested fixtures, not out-of-sample detection or proof of production coverage. [[concepts/delegated-authority-and-revocation]] provides the reusable distinction between delegated work and delegated permission. Scope policy to the effective resource, and separately confirm that unprivileged callers cannot produce the effect through the documented interface. See [[briefings/2026/11/2026-11-30]].
