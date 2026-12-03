@@ -56,3 +56,5 @@ What establishes task success, how reliable is the grader, and when can scores b
 ## Engineering and structured-output acceptance
 
 [[projects/engineagent]] distinguishes device execution and reference-output agreement from successful code generation. [[projects/dr-rtl]] illustrates timing and area acceptance, which does not substitute for functional or security validation. [[projects/tiga]] motivates measuring structural and semantic taxonomy quality separately. Compare these acceptance boundaries in [[briefings/2026/11/2026-11-15]].
+
+[[projects/coding-agents-for-automatic-algorithm-design]] separates solver feasibility, performance on common cases and coverage over the full held-out workload. Check all three before comparing optimization workflows.

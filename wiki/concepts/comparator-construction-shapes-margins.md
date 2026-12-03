@@ -5,9 +5,11 @@ summary: "A reported margin partly measures how its comparator was built — rei
 type: concept
 depth: full
 created: 2026-11-02
-updated: 2026-11-14
+updated: 2026-12-03
 related: [projects/explorerepair, projects/vericua, projects/repairs-for-whom, projects/codespecweave, projects/angler, projects/bioagent, projects/dittany, projects/tinyastral, projects/context-as-infrastructure]
 sources:
+  - url: https://arxiv.org/html/2611.36339v1
+    retrieved: 2026-12-03
   - url: https://arxiv.org/abs/2610.40578
     retrieved: 2026-11-02
   - url: https://arxiv.org/abs/2610.39899
@@ -19,6 +21,8 @@ sources:
 ---
 
 # Comparator construction shapes margins
+
+[[projects/coding-agents-for-automatic-algorithm-design]] provides a comparison where the edit surface itself is part of the baseline: the ReEvo adaptation searches a human-selected operator, whereas a general agent chooses where to edit. In separate same-model comparisons against OpenEvolve, the direction changes between flow-shop scheduling and EAX solver improvement. These author-reported results bound claims of one universally superior search design.
 
 ## What it is
 
