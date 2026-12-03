@@ -4,9 +4,11 @@ title: "Verified completion versus apparent success"
 summary: "Agent completion claims, user approval, tool acknowledgements and passing checks do not establish independently verified outcomes."
 type: concept
 created: 2026-11-09
-updated: 2026-11-25
+updated: 2026-12-03
 depth: full
 sources:
+  - url: https://arxiv.org/html/2611.24924v1
+    retrieved: 2026-12-03
   - https://arxiv.org/abs/2611.13246
   - https://arxiv.org/abs/2611.07464
   - https://arxiv.org/abs/2611.07947
@@ -35,6 +37,8 @@ A task's apparent success is not equivalent to independent acceptance. This is a
 - **AgentSWE** ([[briefings/2026/11/2026-11-03]], [paper](https://arxiv.org/abs/2610.13361)) tests agents that construct other agents. Acceptance must cover the built agent's actual behavior rather than its self-description.
 
 - [[projects/engineagent|EngineAgent]] ([preprint](https://arxiv.org/abs/2611.14356v1)) requires device execution and reference-logit agreement in addition to compilation; its reported success is bounded to twelve tasks. [[projects/coding-agent-instruction-adherence|Instruction adherence research]] ([preprint](https://arxiv.org/abs/2611.13709v1)) measures compliance using executable checks, but observable instructions and measurement correctness bound the interpretation. Together these offer contrasting evidence about what acceptance checks can establish; neither proves general agent reliability.
+
+- [[projects/agentic-harness-engineering-beta]] reports that some coding sessions passed the task verifier but did not deliver a completed reply. Artifact verification and final delivery therefore need separate observations when both are part of the user obligation. This is an author-observed failure mode, not an estimate of its frequency in production.
 
 ## Competing explanations and counterweights
 
