@@ -5,7 +5,7 @@ import os
 import re
 import subprocess
 import sys
-from scripts.check_review_gate import check, resolve_commit
+from scripts.check_review_gate import check, resolve_commit, verify_latest_summary
 
 def gh(*args):
     return json.loads(subprocess.check_output(["gh", *args], text=True))
@@ -59,12 +59,6 @@ def snapshot(repo, number, *, strict=False):
                    "-f", "owner="+owner, "-f", "repo="+name, "-F", "pr="+str(number))
         return [node for page in pages for node in
                 page["data"]["repository"]["pullRequest"][field]["nodes"]]
-    reviews = collect("reviews", "author{login __typename} state body commit{oid}")
-    threads = collect("reviewThreads", "isResolved")
-    comments = collect("comments", "author{login __typename} body")
-    error = check(pr, reviews, threads, main, comments, resolve_commit)
-    if error:
-        raise RuntimeError("Gate: " + error)
     # Effective branch rules are authoritative for ruleset-only deployments.
     # Classic protection, when enabled, is additive; never ignore read errors.
     branch = gh("api", f"repos/{repo}/branches/main")
@@ -81,6 +75,16 @@ def snapshot(repo, number, *, strict=False):
                f"repos/{repo}/commits/{pr['headRefOid']}/check-runs?filter=all&per_page=100")
     verify_checks(requirements, [c for page in pages for c in page["check_runs"]],
                   pr["headRefOid"])
+    reviews = collect("reviews", "author{login __typename} state body commit{oid}")
+    threads = collect("reviewThreads", "isResolved")
+    comments = collect("comments", "author{login __typename} body")
+    error = check(pr, reviews, threads, main, comments, resolve_commit)
+    if error:
+        raise RuntimeError("Gate: " + error)
+    if strict:
+        error = verify_latest_summary(comments, pr["headRefOid"])
+        if error:
+            raise RuntimeError("Gate: " + error)
     return pr["headRefOid"], main
 
 def authorize(repo, number, expected, read=snapshot):

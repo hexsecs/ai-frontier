@@ -47,6 +47,39 @@ def check(pr, reviews, threads, main_sha, comments=(), resolve=None):
         return "Changes requested; dismiss superseded review or obtain resolution"
     return None
 
+def verify_latest_summary(comments, head):
+    """A same-head receipt cannot override a later incomplete review."""
+    states = []
+    for comment in comments:
+        if not trusted(comment.get("author")):
+            continue
+        body = comment.get("body") or ""
+        if not body.startswith("<!-- codex-pull-request-review-summary -->"):
+            continue
+        match = re.search(r"(?m)^<!-- codex-review-state:v1 (.+) -->$", body)
+        if not match:
+            return "Trusted Codex review summary has unknown format"
+        try:
+            states.append(json.loads(match[1]))
+        except ValueError:
+            return "Trusted Codex review summary is invalid"
+    if len(states) != 1 or not isinstance(states[0], dict):
+        return "No unique current Codex review summary"
+    state = states[0]
+    code = state.get("code_review") or {}
+    if (not isinstance(code, dict) or code.get("commit_sha") != head
+            or code.get("status") != "completed"
+            or code.get("has_unresolved_findings") is not False):
+        return "Current-head Codex code review incomplete or has findings"
+    security = state.get("security_review") or {}
+    if not isinstance(security, dict):
+        return "Invalid Codex security review state"
+    if security.get("commit_sha") == head and (
+            security.get("status") != "completed"
+            or security.get("has_unresolved_findings") is not False):
+        return "Current-head Codex security review incomplete or has findings"
+    return None
+
 def resolve_commit(ref):
     if not re.fullmatch(r"[0-9a-f]{10,39}", ref):
         return None

@@ -205,3 +205,25 @@ class BriefingEligibilityTests(unittest.TestCase):
                           dict(c, body=marker.replace(day, "2026-12-04"))]:
             with self.assertRaises(NotEligible):
                 verify_submission(day, h, [candidate])
+
+    def test_latest_codex_summary_is_required_for_controller(self):
+        import json
+        from scripts.check_review_gate import verify_latest_summary
+        h = "a"*40
+        code = {"commit_sha": h, "status": "completed", "has_unresolved_findings": False}
+        author = {"login": "chatgpt-codex-connector[bot]", "__typename": "Bot"}
+
+        def state(c, security=None, writer=author):
+            return {"author": writer, "body": "<!-- codex-pull-request-review-summary -->\n"
+                    "<!-- codex-review-state:v1 " + json.dumps(
+                        {"code_review": c, "security_review": security}) + " -->"}
+
+        self.assertIsNone(verify_latest_summary([state(code)], h))
+        for comments in ([], [state(dict(code, status="running"))],
+                         [state(dict(code, has_unresolved_findings=True))],
+                         [state(dict(code, commit_sha="b"*40))],
+                         [state(code, dict(code, status="running"))],
+                         [state(code, writer={"login": "someone", "__typename": "User"})],
+                         [state(code), state(code)]):
+            with self.subTest(comments=comments):
+                self.assertIsNotNone(verify_latest_summary(comments, h))
