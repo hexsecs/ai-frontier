@@ -3,13 +3,19 @@ on:
   schedule:
     - cron: '23,53 * * * *'
   workflow_dispatch:
+  issue_comment:
+    types: [created]
 permissions: {}
 concurrency:
   group: controlled-briefing-publication
   cancel-in-progress: false
 jobs:
   decide:
-    if: github.repository == 'hexsecs/ai-frontier' && github.ref == 'refs/heads/main'
+    if: >-
+      github.repository == 'hexsecs/ai-frontier' && github.ref == 'refs/heads/main' &&
+      (github.event_name != 'issue_comment' ||
+       (github.event.issue.pull_request && github.event.comment.user.id == 89217603 &&
+        github.event.comment.body == '/check-briefing-publication'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -30,7 +36,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ENABLED: ${{ vars.BRIEFING_CONTROLLED_MERGE }}
         run: |
-          if [ "$ENABLED" = "true" ]; then
+          # Empty uses the reviewed repository default. A false or invalid
+          # nonempty value forces observation; explicit true also enables.
+          if [ -z "$ENABLED" ] || [ "$ENABLED" = "true" ]; then
             python -m scripts.premerge_authorize --queue --execute
           else
             python -m scripts.premerge_authorize --queue

@@ -5,7 +5,7 @@ description: Publish reviewable ingestion PRs with current-base reconciliation a
 
 # publication
 
-Inspect current main and open PR queue. Avoid concurrent competing synthesis changes; serialize publication or use explicitly dependent drafts. Verify merge base before writes; if diverged, perform three-way reconciliation preserving both sides, using a merge commit without force push where supported. Use atomic commits and guarded ref updates; inspect resulting diff. Run check_frontmatter.py, check_article_prose.py, check_briefing_mining.py, check_links.py, openshelf lint ., renderer/chart/navigation tests and site build/rendered links; use editorial_report.py as advisory. Never claim local checks were executed if unavailable. Record per-finding evidence and validation in PR, address review findings, verify latest head checks, do not enable native auto-merge; allow the trusted-main controller to merge eligible scheduled briefing PRs only when the repository switch is enabled. All other PRs require fresh owner authorization. Verify actual merge and Pages deployment; distinguish pending from complete. If unstable or checks missing, inspect triggers and report exact state, invoke recovery next run.
+Inspect current main and open PR queue. Avoid concurrent competing synthesis changes; serialize publication or use explicitly dependent drafts. Verify merge base before writes; if diverged, perform three-way reconciliation preserving both sides, using a merge commit without force push where supported. Use atomic commits and guarded ref updates; inspect resulting diff. Run check_frontmatter.py, check_article_prose.py, check_briefing_mining.py, check_links.py, openshelf lint ., renderer/chart/navigation tests and site build/rendered links; use editorial_report.py as advisory. Never claim local checks were executed if unavailable. Record per-finding evidence and validation in PR, address review findings, verify latest head checks, do not enable native auto-merge; allow the trusted-main controller to merge eligible scheduled briefing PRs only when the repository switch is not paused. All other PRs require fresh owner authorization. Verify actual merge and Pages deployment; distinguish pending from complete. If unstable or checks missing, inspect triggers and report exact state, invoke recovery next run.
 
 Require a trusted current-head Codex review receipt and zero unresolved review threads before merging. Request explicit review using @codex review. A thumbs-up alone is insufficient. If main advances, synchronize and re-review.
 
@@ -27,12 +27,18 @@ immediately before merging; GitHub enforces the native conditions at write time.
 Do not treat the command output as a reusable authorization or attempt a
 connector merge if the controller denies it.
 
-The controller observes by default. Only after verifying live settings,
-non-bypass and refusal behavior may the operator set the repository Actions
-variable `BRIEFING_CONTROLLED_MERGE` to `true`. Remove it or set it to `false`
-to stop unattended merging. Observe with the controller's main-branch workflow;
-the advisory `python -m scripts.premerge_authorize PR EXPECTED_FULL_HEAD_SHA`
-remains available for PR-specific manual authorization.
+The reviewed workflow default enables the guarded lane. Set the repository
+Actions variable `BRIEFING_CONTROLLED_MERGE` to `false` to pause it and keep
+observation running. Remove that override to resume. An unrecognized
+nonempty value also forces observation. Changes to the audited Protected
+Main ruleset revision stop publication until its bypass list and effective
+rules are verified again. Keep native GitHub auto-merge off.
+The owner or scheduled producer using the owner connection can also post
+`/check-briefing-publication` on an open briefing PR to request a fresh
+check if the GitHub schedule is delayed. This only wakes that PR, never
+authorizes it, and runs the same trusted main code with the same requirements.
+The advisory `python -m scripts.premerge_authorize PR EXPECTED_FULL_HEAD_SHA`
+remains available for manual authorization.
 
 On merge, the controller invokes the Pages workflow, which builds current main
 only if it contains the reported merge SHA. The verification job checks the
