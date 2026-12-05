@@ -64,3 +64,5 @@ Historical coverage is limited by the available original records. October 30–N
 - [[briefings/2026/12/2026-12-01]] — Harness observability, cross-play and program-owned control flow.
 
 - [[briefings/2026/12/2026-12-02]] — MultiVerse, algorithm design, AutoSpec, Siren and the pre-silicon Frostbite report.
+
+- [2026-12-05](./2026/12/2026-12-05.md) — Durable recovery, clarification, real-time team coordination and benchmark validity.

@@ -32,3 +32,7 @@ Choose an instrument by its tasks and acceptance rules. Scores across these prot
 
 - [[benchmarks/multiverse]] — MultiVerse measures cross-service completion, behavioral instructions and clarification under reproducible service simulations.
 - [[benchmarks/siren|Siren]] — Agent boundary adherence and subsequent behavior, measured separately from task success.
+
+- [MuddleBench](./muddlebench.md) — Matched request variants distinguish ambiguity resolved by context from missing information that changes the right action.
+
+- [PingParty](./pingparty.md) — Cooperative simulations compare paused and live execution to measure the cost of inference and communication latency.

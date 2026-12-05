@@ -10,3 +10,5 @@ title: Evaluations
 - [Cross-briefing synthesis: November 3–9](./briefing-synthesis-2026-11-03-to-09.md) — Evidence matrix across 41 findings, two synthesized concepts, counterexamples, gaps and four testable engineering experiments.
 
 - [[evaluations/multi-agent-value-and-coordination]] — Mechanism comparison, evidence boundaries and a proposed controlled test.
+
+- [Benchmark best practices for agents](./agentic-benchmark-construction.md) — A practitioner blueprint separates what a benchmark targets, what a task demands, and what its scorer recognizes.
