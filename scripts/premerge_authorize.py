@@ -1,4 +1,5 @@
 """Fresh PR-specific authorization. No cached check can authorize a merge."""
+import argparse
 import json
 import os
 import re
@@ -18,10 +19,10 @@ def verify_checks(requirements, runs, head):
         matching = [r for r in runs if r["name"] == name and r["app"]["id"] == app
                     and r["head_sha"] == head]
         if not matching:
-            raise RuntimeError("Missing required check: "+name)
+            raise RuntimeError("Gate: Missing required check: "+name)
         latest = max(matching,key=lambda r:r["id"])
         if latest["status"] != "completed" or latest["conclusion"] != "success":
-            raise RuntimeError("Nonpassing required check: "+name)
+            raise RuntimeError("Gate: Nonpassing required check: "+name)
 
 def required_contexts(rules, protection=None):
     requirements = []
@@ -40,12 +41,14 @@ def required_contexts(rules, protection=None):
         raise RuntimeError("No effective required checks")
     return requirements
 
-def snapshot(repo, number):
+def snapshot(repo, number, *, strict=False):
     owner, name = repo.split("/")
     pr = gh("pr", "view", str(number), "--repo", repo, "--json",
             "headRefOid,baseRefOid,baseRefName,mergeStateStatus,state,isDraft")
     if pr["state"] != "OPEN" or pr["isDraft"] or pr["baseRefName"] != "main":
-        raise RuntimeError("Not an open, ready main-target PR")
+        raise RuntimeError("Gate: Not an open, ready main-target PR")
+    if strict and pr["mergeStateStatus"] != "CLEAN":
+        raise RuntimeError("Gate: GitHub does not report a clean merge")
     main = gh("api", f"repos/{repo}/git/ref/heads/main")["object"]["sha"]
     def collect(field, selection):
         query = ("query($owner:String!,$repo:String!,$pr:Int!,$endCursor:String)"
@@ -61,7 +64,7 @@ def snapshot(repo, number):
     comments = collect("comments", "author{login __typename} body")
     error = check(pr, reviews, threads, main, comments, resolve_commit)
     if error:
-        raise RuntimeError(error)
+        raise RuntimeError("Gate: " + error)
     # Effective branch rules are authoritative for ruleset-only deployments.
     # Classic protection, when enabled, is additive; never ignore read errors.
     branch = gh("api", f"repos/{repo}/branches/main")
@@ -92,8 +95,8 @@ def authorize(repo, number, expected, read=snapshot):
 def controlled_merge(repo, number, expected, *, read=snapshot, request=gh):
     """Expected-head merge primitive; caller must establish native protection.
     
-    Not wired to any production workflow until live enforcement is verified.
-    Review changes between authorization and merge remain a native protection concern.
+    Production callers must add briefing eligibility and native protection to read.
+    Native branch rules remain authoritative at the write.
     """
     head, base = authorize(repo, number, expected, read=read)
     result = request("api", "--method", "PUT", f"repos/{repo}/pulls/{number}/merge",
@@ -102,11 +105,23 @@ def controlled_merge(repo, number, expected, *, read=snapshot, request=gh):
         raise RuntimeError("GitHub did not confirm merge")
     return result
 
-if __name__ == "__main__":
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("number", type=int, nargs="?")
+    parser.add_argument("expected", nargs="?")
+    parser.add_argument("--queue", action="store_true")
+    parser.add_argument("--execute", action="store_true")
+    args = parser.parse_args()
     repo = os.environ["GITHUB_REPOSITORY"]
-    number = int(sys.argv[1])
-    expected = sys.argv[2]
-    head, base = authorize(repo, number, expected)
-    print(json.dumps({"pr":number,"head":head,"base":base,"authorized_snapshot":True}))
-    # Advisory only: intentionally no merge operation until native protection,
-    # required check configuration and live failure tests are verified.
+    if args.queue and args.number is None and args.expected is None:
+        from scripts.briefing_publication import process_queue
+        process_queue(repo, args.execute)
+    elif not args.queue and not args.execute and args.number and args.expected:
+        head, base = authorize(repo, args.number, args.expected)
+        print(json.dumps({"pr": args.number, "head": head, "base": base,
+                          "authorized_snapshot": True}))
+    else:
+        parser.error("use PR EXPECTED_HEAD or --queue [--execute]")
+
+if __name__ == "__main__":
+    main()

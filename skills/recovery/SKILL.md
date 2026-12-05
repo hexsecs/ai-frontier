@@ -18,7 +18,7 @@ canonical dated paths on `main`. An archive mention or ChatGPT report is not a
 checked-in briefing.
 
 For each date advanced, put a **Resume** section in its existing ingestion PR
-or open one dated draft PR after there is verified work to preserve. Record the
+or open one dated draft PR on `ingest/briefing-YYYY-MM-DD` after there is verified work to preserve. Record the
 last evidenced stage, canonical source identities, commit or PR link when
 applicable, the next action and any blocker. Verify the branch and PR after
 writing. A local checkpoint file is not durable across scheduled runners; do
@@ -30,3 +30,19 @@ If a date is blocked, report the failed step and continue with an actionable
 date or today's source verification. Do not let an older wait for review or
 deployment turn the daily run into an inspection-only report. Serialize
 publication as required by the publication skill.
+
+Before reporting, read back the remote PR and save the Scheduled run link or ID
+when available, date, head, next action and evidence. The next fresh run reads
+the same PR and advances its next action without using local state. Do not mark
+it ready until the complete supported briefing, archive link and canonical
+synthesis are saved and checked. Request exact-head Codex review with
+`@codex review` after marking it ready and after substantive head changes.
+The scheduled researcher does not call the merge API; after review, the
+trusted-main publication workflow independently decides and deploys. Link to
+actual PR/check/deploy evidence when reporting the current stage.
+
+For the controlled lane, post `@codex review` and
+`<!-- ai-frontier-briefing-ready:v1 date=YYYY-MM-DD head=FULL_HEAD_SHA -->`
+on separate lines of a new owner-authenticated PR comment after the exact
+head is ready. Never add this marker until the completed content is saved.
+Re-submit in a new comment after head changes; keep old evidence intact.

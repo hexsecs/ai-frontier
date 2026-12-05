@@ -5,10 +5,43 @@ description: Publish reviewable ingestion PRs with current-base reconciliation a
 
 # publication
 
-Inspect current main and open PR queue. Avoid concurrent competing synthesis changes; serialize publication or use explicitly dependent drafts. Verify merge base before writes; if diverged, perform three-way reconciliation preserving both sides, using a merge commit without force push where supported. Use atomic commits and guarded ref updates; inspect resulting diff. Run check_frontmatter.py, check_article_prose.py, check_briefing_mining.py, check_links.py, openshelf lint ., renderer/chart/navigation tests and site build/rendered links; use editorial_report.py as advisory. Never claim local checks were executed if unavailable. Record per-finding evidence and validation in PR, address review findings, verify latest head checks, do not enable native auto-merge; use fresh PR-specific authorization before any controlled merge. Verify actual merge and Pages deployment; distinguish pending from complete. If unstable or checks missing, inspect triggers and report exact state, invoke recovery next run.
+Inspect current main and open PR queue. Avoid concurrent competing synthesis changes; serialize publication or use explicitly dependent drafts. Verify merge base before writes; if diverged, perform three-way reconciliation preserving both sides, using a merge commit without force push where supported. Use atomic commits and guarded ref updates; inspect resulting diff. Run check_frontmatter.py, check_article_prose.py, check_briefing_mining.py, check_links.py, openshelf lint ., renderer/chart/navigation tests and site build/rendered links; use editorial_report.py as advisory. Never claim local checks were executed if unavailable. Record per-finding evidence and validation in PR, address review findings, verify latest head checks, do not enable native auto-merge; allow the trusted-main controller to merge eligible scheduled briefing PRs only when the repository switch is enabled. All other PRs require fresh owner authorization. Verify actual merge and Pages deployment; distinguish pending from complete. If unstable or checks missing, inspect triggers and report exact state, invoke recovery next run.
 
 Require a trusted current-head Codex review receipt and zero unresolved review threads before merging. Request explicit review using @codex review. A thumbs-up alone is insufficient. If main advances, synchronize and re-review.
 
-Deployment prerequisites include native required conversation resolution, stale approval dismissal and strict, source-bound validation checks, with bypass restricted. Review authorization is evaluated live. A commit check can retain success during a GitHub API outage or after a review changes, so the review policy does not publish a commit check. Keep unattended merging disabled until live enforcement is verified.
+The controlled lane only accepts a ready, owner-authored PR from the same repository on
+`ingest/briefing-YYYY-MM-DD`. It must add the new canonical dated file and exactly one
+archive entry, with any other changes limited to supported wiki Markdown. Infrastructure,
+backfills of existing records, non-Markdown assets, renames and deletions are excluded.
+Use the manual path for changes outside that contract. Checkpoint claims, labels and
+branch names alone do not authorize publication.
 
-Pre-merge authorization: run `python -m scripts.premerge_authorize PR EXPECTED_FULL_HEAD_SHA` from trusted main with repository credentials. It independently reads current PR, review receipts, threads, main and native required checks twice; errors or changed head/base deny authorization. The result is a snapshot, not a reusable token. This initial controller is read-only; do not enable unattended merging. A later controlled merge must use expected-head matching and verified native protections; review-state races remain possible between API reads and merge.
+GitHub Actions runs the controller from trusted current main, with no PR checkout.
+It checks the current PR and required checks, trusted Codex receipt and review
+threads twice, then writes only through GitHub's expected-head squash API.
+The controller also requires the owner’s unedited exact-head submission comment.
+Native strict, source-bound checks, stale approval dismissal and conversation
+resolution remain required. Keep native auto-merge off. GitHub has no atomic
+Codex-receipt condition in the merge request: the controller re-reads it
+immediately before merging; GitHub enforces the native conditions at write time.
+Do not treat the command output as a reusable authorization or attempt a
+connector merge if the controller denies it.
+
+The controller observes by default. Only after verifying live settings,
+non-bypass and refusal behavior may the operator set the repository Actions
+variable `BRIEFING_CONTROLLED_MERGE` to `true`. Remove it or set it to `false`
+to stop unattended merging. Observe with the controller's main-branch workflow;
+the advisory `python -m scripts.premerge_authorize PR EXPECTED_FULL_HEAD_SHA`
+remains available for PR-specific manual authorization.
+
+On merge, the controller invokes the Pages workflow, which builds current main
+only if it contains the reported merge SHA. The verification job checks the
+dated page and archive link in public data.json. If deployment fails after
+merge, do not recreate the PR; retry the deploy, or dispatch Publish AI Frontier
+on main. Then check the live dated article and link.
+
+For the controlled lane, post `@codex review` and
+`<!-- ai-frontier-briefing-ready:v1 date=YYYY-MM-DD head=FULL_HEAD_SHA -->`
+on separate lines of a new owner-authenticated PR comment after the exact
+head is ready. Never add this marker until the completed content is saved.
+Re-submit in a new comment after head changes; keep old evidence intact.

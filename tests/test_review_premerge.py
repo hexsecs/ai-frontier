@@ -100,3 +100,108 @@ class ControlledMergeTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             controlled_merge("o/r",1,h,read=lambda *_:(h,"base"),
                              request=lambda *_:{"merged":False})
+
+
+class BriefingEligibilityTests(unittest.TestCase):
+    def test_owner_scope_and_branch(self):
+        from copy import deepcopy
+        from scripts.briefing_publication import identity, REPO, OWNER, NotEligible
+        pr = {"user": {"id": OWNER, "type": "User"}, "auto_merge": None, "draft": False,
+              "state": "open", "base": {"ref": "main", "repo": {"full_name": REPO}},
+              "head": {"ref": "ingest/briefing-2026-12-05", "repo": {"full_name": REPO}}}
+        self.assertEqual(identity(pr), "2026-12-05")
+        for key, field, value in (
+            ("user", "id", OWNER + 1), ("user", "type", "Bot"),
+            ("head", "repo", {"full_name": "fork/ai-frontier"}),
+            ("base", "ref", "dev"), ("head", "ref", "ingest/briefing-2026-02-31"),
+            ("head", "ref", "fix/briefing-2026-12-05"),
+            (None, "draft", True), (None, "state", "closed"),
+            (None, "auto_merge", {"enabled": True}),
+        ):
+            with self.subTest(field=field, value=value):
+                candidate = deepcopy(pr)
+                (candidate[key] if key else candidate)[field] = value
+                with self.assertRaises(NotEligible):
+                    identity(candidate)
+
+    def test_native_gate_fail_closed(self):
+        from copy import deepcopy
+        from scripts.briefing_publication import verify_native, REPO, RULESET, NotEligible
+        repo = {"full_name": REPO, "default_branch": "main", "allow_auto_merge": False,
+                "allow_squash_merge": True}
+        details = {"id": RULESET, "enforcement": "active", "bypass_actors": []}
+        guards = {"type": "pull_request", "ruleset_id": RULESET, "parameters": {
+            "dismiss_stale_reviews_on_push": True, "required_review_thread_resolution": True,
+            "allowed_merge_methods": ["squash"]}}
+        checks = {"type": "required_status_checks", "ruleset_id": RULESET, "parameters": {
+            "strict_required_status_checks_policy": True,
+            "required_status_checks": [
+                {"context": name, "integration_id": 15368} for name in ("lint", "mining-audit")]}}
+        verify_native(repo, details, [guards, checks])
+        blocked = deepcopy(checks)
+        blocked["parameters"]["required_status_checks"][1]["integration_id"] = 1
+        for override in [([guards, blocked], repo, details),
+                         ([guards, checks], dict(repo, allow_auto_merge=True), details),
+                         ([guards, checks], repo, dict(details, bypass_actors=[{"actor_id": 3}])),
+                         ([checks], repo, details), ([guards], repo, details)]:
+            with self.subTest(override=override):
+                with self.assertRaises(NotEligible):
+                    rules, metadata, ruleset = override
+                    verify_native(metadata, ruleset, rules)
+
+    def test_file_scope_and_index_integrity(self):
+        from copy import deepcopy
+        from scripts.briefing_publication import verify_files, NotEligible
+        day = "2026-12-05"
+        article = f"wiki/briefings/2026/12/{day}.md"
+        index = "wiki/briefings/index.md"
+        canonical = "wiki/concepts/trusted-state.md"
+        files = [{"filename": article, "status": "added"},
+                 {"filename": index, "status": "modified",
+                  "patch": f"+- [{day}](./2026/12/{day}.md) — new briefing."},
+                 {"filename": canonical, "status": "modified"}]
+        tree = {"truncated": False,
+                "tree": [dict(path=f["filename"], mode="100644", type="blob") for f in files]}
+        verify_files(day, files, 3, tree)
+        bad_link = f"+- [{day}](https://example.com/{day}.md)"
+        for idx, key, value in (
+            (0, "status", "modified"), (1, "patch", bad_link),
+            (1, "patch", files[1]["patch"] + "\n-- prior archive link"),
+            (2, "filename", ".github/workflows/pages.yml"),
+            (2, "filename", "wiki/briefings/2026/12/2026-12-04.md"),
+            (2, "status", "removed"),
+        ):
+            copy = deepcopy(files)
+            copy[idx][key] = value
+            with self.subTest(idx=idx, key=key, value=value):
+                with self.assertRaises(NotEligible):
+                    verify_files(day, copy, 3, tree)
+        sym = deepcopy(tree)
+        sym["tree"][2]["mode"] = "120000"
+        for bad_tree, count in [(sym, 3), (dict(tree, truncated=True), 3), (tree, 4)]:
+            with self.assertRaises(NotEligible):
+                verify_files(day, files, count, bad_tree)
+
+    def test_deployed_payload_requires_article_and_link(self):
+        from scripts.verify_briefing_deployment import verify
+        article = {"id": "briefings/2026/12/2026-12-05", "html": "<h1>Hello</h1>"}
+        index = {"id": "briefings/index", "html": f'<a href="#/page/{article["id"]}">today</a>'}
+        self.assertTrue(verify({"pages": [index, article]}, "2026-12-05"))
+        for pages in ([index], [article], [dict(index, html="date only"), article]):
+            self.assertFalse(verify({"pages": pages}, "2026-12-05"))
+
+    def test_submission_is_owner_and_bound_to_head_and_date(self):
+        from scripts.briefing_publication import verify_submission, NotEligible, OWNER
+        h = "a"*40
+        day = "2026-12-05"
+        marker = f"<!-- ai-frontier-briefing-ready:v1 date={day} head={h} -->"
+        c = dict(user={"id": OWNER, "type": "User"}, created_at="same", updated_at="same",
+                 body="@codex review\n" + marker)
+        verify_submission(day, h, [c])
+        for candidate in [dict(c, user=None), dict(c, updated_at="edited"),
+                          dict(c, body="> " + marker),
+                          dict(c, user={"id": OWNER + 1, "type": "User"}),
+                          dict(c, body=marker.replace(h, "c"*40)),
+                          dict(c, body=marker.replace(day, "2026-12-04"))]:
+            with self.assertRaises(NotEligible):
+                verify_submission(day, h, [candidate])

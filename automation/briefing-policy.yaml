@@ -55,8 +55,9 @@ knowledge_ingestion:
 publication:
   prefer_pull_request: true
   enable_auto_merge_after_required_checks: false
-  authorization: fresh_pr_specific
-  unattended_merge_enabled: false
+  authorization: guarded_scheduled_briefings_otherwise_fresh_pr_specific
+  unattended_merge_switch: BRIEFING_CONTROLLED_MERGE
+  unattended_merge_default: false
   verify_pages_deployment: true
   mandatory_checks:
     - "python scripts/check_frontmatter.py"

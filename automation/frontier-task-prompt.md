@@ -25,3 +25,22 @@ FULL WIKI INGESTION IS PART OF EVERY RUN, NOT AN OPTIONAL FOLLOW-UP. The reposit
 10. VALIDATE AND VERIFY. Run python scripts/check_frontmatter.py, python scripts/check_article_prose.py, python scripts/check_briefing_mining.py, python scripts/check_links.py, openshelf lint ., relevant renderer/chart/navigation tests, site build and rendered-link checks. Review python scripts/editorial_report.py suggestions without treating them as scientific verdicts or mandatory link quotas. Correct detected failures. Use a specific budget-override comment only when a complete evidence-backed article needs it; do not truncate substantive content to hide failures. Do not bypass required checks or repository merge protections. Follow the repository's authorized merge policy, then independently verify merge and Pages deployment if they occur.
 
 Deliver the complete briefing to ChatGPT regardless of publication outcome. Report archive status, canonical entity ingestion, synthesized-content integration and publication/deployment status separately, with PR/run links. If synthesis is incomplete or sources remain unresolved, state that explicitly and name the outstanding work. Never call project-only archiving full wiki ingestion.
+
+### Scheduled handoff and controlled publication
+
+Select one date and persist a verified milestone first. Check current main and
+all open ingestion PRs for the date; reuse an existing dated artifact. Use
+`ingest/briefing-YYYY-MM-DD` and one draft PR. Record verified evidence, current
+head, next concrete action and run link or ID when available in the PR's Resume
+section, then read it back. In a later scheduled execution, advance that same
+PR before starting duplicate work. When all editorial requirements are met and
+saved, mark ready and post `@codex review`. The protected-main Actions controller
+evaluates and merges only eligible green PRs when enabled, then triggers Pages.
+Do not call GitHub's merge API from the research task. On a later run, report
+what actually deployed, using the dated public payload and archive link.
+
+For the controlled lane, post `@codex review` and
+`<!-- ai-frontier-briefing-ready:v1 date=YYYY-MM-DD head=FULL_HEAD_SHA -->`
+on separate lines of a new owner-authenticated PR comment after the exact
+head is ready. Never add this marker until the completed content is saved.
+Re-submit in a new comment after head changes; keep old evidence intact.
