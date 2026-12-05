@@ -4,7 +4,7 @@ title: "Durable agent execution"
 summary: "Persist execution state, classify interrupted effects and reconcile retries without assuming exactly-once external actions."
 type: technique
 created: 2026-11-14
-updated: 2026-11-23
+updated: 2026-12-05
 depth: full
 sources:
   - https://raw.githubusercontent.com/rivet-dev/agents/21c248b1d1d8c3a9d6c1cc7b85531a4a2d0e5c50/docs/content/guides/durable-ai-agents.mdx
@@ -13,6 +13,8 @@ sources:
   - https://raw.githubusercontent.com/compozy/compozy/8cbf8a5a4dcb343f349e2b47635a461bea0c9b24/CHANGELOG.md
   - https://raw.githubusercontent.com/paperclipai/paperclip/b4fa1c7fb1c9adafc6407bc46381a0ab89f4b4fd/releases/v2026.1005.0.md
   - https://github.com/vercel-labs/agent-browser/releases/tag/v0.42.0
+  - https://github.com/langgraph4j/langgraph4j/commit/b03ca7171204106
+  - https://github.com/microsoft/conductor/blob/v0.1.49/docs/cli-reference.md
 ---
 
 # Durable agent execution
@@ -39,6 +41,8 @@ Sources: [Rivet durable-agent guide](https://raw.githubusercontent.com/rivet-dev
 Extend crash tests to a waiting parent whose child disappears, a client reconstructing events, and a saved flow using stale credentials. Score each boundary separately; successful reconstruction is not evidence that outstanding mutations completed.
 
 ## Distinct responsibilities
+
+Recovery needs both **serializable state** and **the identity of the workflow that interprets it**. [[projects/langgraph4j]] shows how a removal instruction can leak into persisted data when the reducer sees an absent list ([patch and tests](https://github.com/langgraph4j/langgraph4j/commit/b03ca7171204106)). [[projects/microsoft-conductor]] addresses a different failure: a mutable bundle tag can resolve to different workflow definitions between launch and recovery, so the selected manifest is retained ([versioned CLI reference](https://github.com/microsoft/conductor/blob/v0.1.49/docs/cli-reference.md)). A restore test should vary these boundaries independently: round-trip the saved state, then verify the resumed interpreter uses the original workflow identity. Neither result demonstrates that an earlier network mutation occurred exactly once.
 
 Persist the call identity and relevant intent before dispatch. Preserve the returned result when available. After interruption, distinguish a known failure, a known effect and an unknown effect. A repeated request needs a stable identity; preventing duplicate effects additionally requires cooperation from the effecting system or a reconciliation procedure. Leases and fencing address competing workers, while idempotency addresses repeated operations. Neither replaces outcome observation.
 

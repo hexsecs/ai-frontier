@@ -5,7 +5,7 @@ title: "Evaluation and simulation"
 summary: "How this corpus evaluates agents — benchmark construction, trajectory scoring, adversarial testing, instrument audits — and the lenses that discount its scores."
 type: technique
 created: 2026-11-02
-updated: 2026-12-03
+updated: 2026-12-05
 related: [projects/seq-k, projects/webanything, projects/codespecweave, projects/intent-loss-in-smart-contract-synthesis, projects/angler, projects/pre-crime-for-agents, projects/vericua, projects/envos, concepts/evaluator-circularity, concepts/ground-truth-fallibility, concepts/protocol-relative-scores, concepts/comparator-construction-shapes-margins, concepts/validation-tier-gap]
 sources:
   - url: https://architectlabs.com/blog/frostbite
@@ -22,11 +22,20 @@ sources:
     retrieved: 2026-11-02
   - url: https://arxiv.org/abs/2610.41272
     retrieved: 2026-11-02
+  - url: https://arxiv.org/html/2612.05041v1
+    retrieved: 2026-12-05
+  - url: https://arxiv.org/html/2612.04935v1
+    retrieved: 2026-12-05
+  - url: https://arxiv.org/html/2612.05127v1
+    retrieved: 2026-12-05
 ---
 
 # Evaluation and simulation
 
 For agent-generated hardware, separate candidate search, independent comparison and measurement fidelity. [[projects/duoarchitect]] checks submitted components with a clean simulator and withheld traces; its same-cache result is not equivalent to recovering the full-size baseline. [[projects/frostbite]] separates search from held-out workloads but reports modeled power and performance, not new silicon measurements ([vendor report](https://architectlabs.com/blog/frostbite)). A defensible comparison must preserve the baseline configuration, resource limits and evidence tier next to the performance number.
+
+
+An evaluation can hold the goal constant and still vary what the agent can know, when it must act, and which evidence the grader accepts. [[benchmarks/muddlebench]] crosses resolvable wording ambiguity with genuinely missing action information, separating first decision from eventual completion. [[benchmarks/pingparty]] compares the same simulated task under paused and live clocks, isolating cost from serving latency and coordination deadlines. [[evaluations/agentic-benchmark-construction]] explains why the scorer itself needs positive examples of alternative valid solutions and negative examples that look plausible. These are three distinct validity controls: information, time and grading. Test them independently before making a general claim about the agent.
 
 ## What it is
 

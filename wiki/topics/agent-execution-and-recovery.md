@@ -22,6 +22,7 @@ How do agents execute tools, survive interruptions and establish what actually h
 |---|---|---|
 | What survives restart? | [[projects/openai-agents-sdk]], [[projects/planning-with-files]] | Session storage and persisted task plans recover different state; neither certifies external effects. |
 | What survives restart? | [[projects/agentos]], [[projects/rivet-agents]], [[projects/openma]] | Durable session state alone does not establish exactly-once external effects. |
+| What belongs in a checkpoint? | [[projects/langgraph4j]], [[projects/microsoft-conductor]] | A reducer must serialize the resulting state, not the removal command. A recovery worker must retrieve the intended artifact digest, not resolve a mutable tag again. |
 | What did a failed write do? | [[projects/builderio-agent-native]] | Observed channels and explicit labels bound the verdict. |
 | Is a process waiting or finished? | [[projects/receipt]] | Process-state evidence does not establish correctness of prior effects. |
 | How are handoffs repaired? | [[projects/dittany]] | Local repair and contribution-graph repair are different interventions. |

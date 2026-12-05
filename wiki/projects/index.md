@@ -202,3 +202,5 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/active-sec-harness|ActiveSecHarness]] — Scoped execution authority and reference-monitor enforcement.
 - [[projects/duoarchitect|DuoArchitect]] — Multi-level prefetcher co-design with independent simulator evaluation.
 - [[projects/frostbite|Frostbite]] — Interaction-net processor with vendor-reported pre-silicon results.
+- [LangGraph4j](./langgraph4j.md) — Java graph state channels and checkpoint serialization.
+- [Microsoft Conductor](./microsoft-conductor.md) — Workflow execution and recovery using pinned OCI bundles.

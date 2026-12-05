@@ -36,6 +36,8 @@ What establishes task success, how reliable is the grader, and when can scores b
 
 [[benchmarks/index]] groups instruments by what they measure. [[projects/assuring-ai-written-software]] provides a field case about the gap between declared and executed safeguards; it is not a population estimate. [[experiments/independent-acceptance-regression-ingestion]] specifies a proposed blind acceptance test. [[topics/coordination-and-orchestration]] explains additional controls needed when evaluating teams.
 
+[[benchmarks/muddlebench]] compares underspecified requests where the agent can infer the missing detail with requests that require clarification before acting. [[benchmarks/pingparty]] compares simulated workflows with paused and live clocks to separate planning errors from deadline misses. [[evaluations/agentic-benchmark-construction]] explains how to check the grader itself before interpreting either result.
+
 ## Execution behavior and real-world acceptance
 
 [[projects/coding-agent-behavioral-trajectories]] makes normalized agent actions observable without treating them as proof of success; compare [[projects/procgrep]] for a distinct fingerprinting method. [[projects/abc-bench-backend-coding]] moves acceptance to deployed services and external API tests, while [[projects/agenticdatabench]] evaluates coverage across data-workflow skill combinations. These are different measurement constructs, not comparable leaderboard scores.
