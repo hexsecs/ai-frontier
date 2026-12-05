@@ -129,7 +129,8 @@ class BriefingEligibilityTests(unittest.TestCase):
         from scripts.briefing_publication import verify_native, REPO, RULESET, NotEligible
         repo = {"full_name": REPO, "default_branch": "main", "allow_auto_merge": False,
                 "allow_squash_merge": True}
-        details = {"id": RULESET, "enforcement": "active", "bypass_actors": []}
+        details = {"id": RULESET, "enforcement": "active", "bypass_actors": [],
+                   "updated_at": "2026-12-03T03:22:26.440-05:00"}
         guards = {"type": "pull_request", "ruleset_id": RULESET, "parameters": {
             "dismiss_stale_reviews_on_push": True, "required_review_thread_resolution": True,
             "allowed_merge_methods": ["squash"]}}
@@ -138,16 +139,60 @@ class BriefingEligibilityTests(unittest.TestCase):
             "required_status_checks": [
                 {"context": name, "integration_id": 15368} for name in ("lint", "mining-audit")]}}
         verify_native(repo, details, [guards, checks])
+        hidden = {k:v for k,v in details.items() if k != "bypass_actors"}
+        verify_native(repo, hidden, [guards, checks])
         blocked = deepcopy(checks)
         blocked["parameters"]["required_status_checks"][1]["integration_id"] = 1
         for override in [([guards, blocked], repo, details),
                          ([guards, checks], dict(repo, allow_auto_merge=True), details),
                          ([guards, checks], repo, dict(details, bypass_actors=[{"actor_id": 3}])),
+                         ([guards, checks], repo, dict(hidden, updated_at="2026-12-04T00:00:00Z")),
+                         ([guards, checks], repo, dict(hidden, updated_at=None)),
+                         ([guards, checks], repo, dict(hidden, current_user_can_bypass="always")),
                          ([checks], repo, details), ([guards], repo, details)]:
             with self.subTest(override=override):
                 with self.assertRaises(NotEligible):
                     rules, metadata, ruleset = override
                     verify_native(metadata, ruleset, rules)
+
+    def test_event_wake_is_owner_only_and_scoped_to_one_pull_request(self):
+        import json
+        import os
+        import tempfile
+        from copy import deepcopy
+        from unittest.mock import patch
+        from scripts.briefing_publication import OWNER, event_target
+
+        for event in ("schedule", "workflow_dispatch"):
+            self.assertIsNone(event_target(event))
+        with self.assertRaises(RuntimeError):
+            event_target("pull_request_target")
+        payload = {
+            "action": "created",
+            "issue": {"pull_request": {"url": "pointer"}, "number": 80},
+            "comment": {"body": "/check-briefing-publication",
+                        "user": {"id": OWNER, "type": "User"}},
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            path = os.path.join(temp, "event.json")
+            def write(data):
+                with open(path, "w", encoding="utf-8") as file:
+                    json.dump(data, file)
+            with patch.dict(os.environ, {"GITHUB_EVENT_PATH": path}):
+                write(payload)
+                self.assertEqual(event_target("issue_comment"), 80)
+                for section, field, value in (
+                    (None, "action", "edited"), ("issue", "number", "80"),
+                    ("issue", "pull_request", None), ("comment", "body", "other"),
+                    ("comment", "user", {"id": 0, "type": "User"}),
+                    ("comment", "user", {"id": OWNER, "type": "Bot"}),
+                ):
+                    with self.subTest(field=field, value=value):
+                        candidate = deepcopy(payload)
+                        (candidate[section] if section else candidate)[field] = value
+                        write(candidate)
+                        with self.assertRaises(RuntimeError):
+                            event_target("issue_comment")
 
     def test_file_scope_and_index_integrity(self):
         from copy import deepcopy
