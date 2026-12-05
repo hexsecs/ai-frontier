@@ -1,9 +1,48 @@
-name: Auto-merge validated daily briefings (disabled)
+name: Controlled briefing publication
 on:
+  schedule:
+    - cron: '23,53 * * * *'
   workflow_dispatch:
 permissions: {}
+concurrency:
+  group: controlled-briefing-publication
+  cancel-in-progress: false
 jobs:
-  disabled:
+  decide:
+    if: github.repository == 'hexsecs/ai-frontier' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: read
+      checks: read
+    outputs:
+      merge_sha: ${{ steps.controller.outputs.merge_sha }}
+      date: ${{ steps.controller.outputs.date }}
+      pr: ${{ steps.controller.outputs.pr }}
     steps:
-      - run: echo "Unattended merge disabled pending native protection and live authorization validation."
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Recheck native rules, review and queue
+        id: controller
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ENABLED: ${{ vars.BRIEFING_CONTROLLED_MERGE }}
+        run: |
+          if [ "$ENABLED" = "true" ]; then
+            python -m scripts.premerge_authorize --queue --execute
+          else
+            python -m scripts.premerge_authorize --queue
+          fi
+  publish:
+    needs: decide
+    if: needs.decide.outputs.merge_sha != ''
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      merged_commit: ${{ needs.decide.outputs.merge_sha }}
+      briefing_date: ${{ needs.decide.outputs.date }}

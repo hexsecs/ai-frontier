@@ -10,27 +10,36 @@ on:
       - 'scripts/chatgpt_charts.py'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
-  # Merges made by the auto-merge workflow use the workflow token, and
-  # token-made pushes do not trigger the push trigger above — a merged
-  # briefing changed no deployed page until a human pushed (2026-11-19).
-  # Republish when that workflow completes on main instead. The run is
-  # idempotent: when nothing merged, the same content is redeployed.
-  workflow_run:
-    workflows: ["Auto-merge validated daily briefings"]
-    types: [completed]
-    branches: [main]
+  workflow_call:
+    inputs:
+      merged_commit:
+        type: string
+        required: true
+      briefing_date:
+        type: string
+        required: true
 permissions:
   contents: read
   pages: write
   id-token: write
 jobs:
   build:
-    # The conclusion guard applies only to the workflow_run trigger;
-    # push and manual dispatch runs publish as before.
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Workflow-token merges do not trigger an ordinary push build.
+          # Build current main, proving it includes this run's exact merge.
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify merged commit is on main
+        if: inputs.merged_commit != ''
+        env:
+          MERGED_COMMIT: ${{ inputs.merged_commit }}
+        run: |
+          [[ "$MERGED_COMMIT" =~ ^[a-f0-9]{40}$ ]]
+          git merge-base --is-ancestor "$MERGED_COMMIT" HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -64,3 +73,19 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  verify-briefing:
+    if: inputs.briefing_date != ''
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Verify the dated briefing in the public Pages payload
+        env:
+          BRIEFING_DATE: ${{ inputs.briefing_date }}
+        run: python -m scripts.verify_briefing_deployment "$BRIEFING_DATE"
