@@ -10,6 +10,9 @@ from scripts.premerge_authorize import authorize, controlled_merge, gh, snapshot
 REPO = "hexsecs/ai-frontier"
 OWNER = 89217603
 RULESET = 28080006
+# Confirmed separately with the ruleset-write-capable owner's read endpoint:
+# this version has no bypass actors. Runtime Actions reads can redact that list.
+RULESET_VERIFIED_UPDATE = dt.datetime.fromisoformat("2026-12-03T08:22:26.440+00:00")
 CHECKS = {("lint", 15368), ("mining-audit", 15368)}
 BRANCH = re.compile(r"ingest/briefing-(\d{4}-\d{2}-\d{2})")
 SHA = re.compile(r"[0-9a-f]{40}")
@@ -56,7 +59,14 @@ def verify_native(repo, details, rules):
         raise NotEligible("Protected Main ruleset not active")
     # GitHub can omit bypass_actors for non-admin tokens, so absence is not
     # evidence of no bypass. If disclosed, reject a nonempty list.
-    if details.get("bypass_actors"):
+    try:
+        updated = dt.datetime.fromisoformat(details.get("updated_at", ""))
+    except (TypeError, ValueError) as error:
+        raise NotEligible("Cannot confirm the audited Protected Main revision") from error
+    if updated != RULESET_VERIFIED_UPDATE:
+        raise NotEligible("Protected Main was edited; re-audit bypass and rules before resuming")
+    if ("bypass_actors" in details and details["bypass_actors"] != []
+            or details.get("current_user_can_bypass", "never") != "never"):
         raise NotEligible("Protected Main ruleset discloses bypass actors")
     rules = [r for r in rules if r.get("ruleset_id") == RULESET]
     guards = [r["parameters"] for r in rules if r["type"] == "pull_request"]
@@ -129,10 +139,27 @@ def trusted_snapshot(repo, number, checkout):
     return approved
 
 
+def event_target(event):
+    """For an owner wake, scope this run to the commented PR (not the whole queue)."""
+    if event in ("schedule", "workflow_dispatch"):
+        return None
+    if event != "issue_comment":
+        raise RuntimeError("Unsupported publication event")
+    with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as source:
+        payload = json.load(source)
+    comment, issue = payload["comment"], payload["issue"]
+    number = issue.get("number")
+    if (payload["action"] != "created" or comment["user"]["id"] != OWNER
+            or comment["user"]["type"] != "User" or comment["body"] != "/check-briefing-publication"
+            or not issue.get("pull_request") or type(number) is not int or number < 1):
+        raise RuntimeError("Invalid owner publication wake")
+    return number
+
+
 def process_queue(repo, execute):
-    if (repo != REPO or os.environ.get("GITHUB_REF") != "refs/heads/main"
-            or os.environ.get("GITHUB_EVENT_NAME") not in ("schedule", "workflow_dispatch")):
+    if repo != REPO or os.environ.get("GITHUB_REF") != "refs/heads/main":
         raise RuntimeError("Queue is only supported on trusted main in the production repository")
+    target = event_target(os.environ.get("GITHUB_EVENT_NAME"))
     checkout = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     if checkout != os.environ.get("GITHUB_SHA") or not SHA.fullmatch(checkout):
         raise RuntimeError("Checkout must match the trusted workflow commit")
@@ -142,6 +169,8 @@ def process_queue(repo, execute):
                   list_pages(f"{root}/rules/branches/main?per_page=100"))
     candidates = []
     for pr in list_pages(f"{root}/pulls?state=open&base=main&per_page=100"):
+        if target is not None and pr["number"] != target:
+            continue
         try:
             day = identity(pr)
         except NotEligible:
