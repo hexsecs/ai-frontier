@@ -4,7 +4,7 @@ title: "GitHub Agentic Workflows"
 summary: "GitHub's gh-aw compiles Markdown workflows into hardened Actions YAML; mechanism is repository-inspectable, performance evidence is vendor-only."
 type: workflow
 created: 2026-11-09
-updated: 2026-11-14
+updated: 2026-12-06
 depth: deep
 sources:
   - https://github.blog/changelog/2026-06-11-github-agentic-workflows-is-now-in-public-preview/
@@ -21,6 +21,10 @@ sources:
   - https://raw.githubusercontent.com/github/gh-aw/main/docs/src/content/docs/specs/safe-outputs-specification.md
   - https://raw.githubusercontent.com/github/gh-aw/main/.github/workflows/auto-triage-issues.md
   - https://raw.githubusercontent.com/github/gh-aw/main/.github/aw/github-agentic-workflows.md
+  - url: https://github.com/github/gh-aw/releases/tag/v1.4.8
+    retrieved: 2026-12-06
+  - url: https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/work-queue.md
+    retrieved: 2026-12-06
 ---
 
 # GitHub Agentic Workflows
@@ -58,6 +62,8 @@ The **Agent Workflow Firewall (AWF)** containerises the agent, binds it to a Doc
 **Pre-activation and activation.** Separate jobs run before the agent: role and permission checks, then content sanitisation of event data. The architecture's review table assigns explicit operator responsibilities for custom executable steps ("Keep untrusted event fields and downloaded content as data, not shell/JavaScript source"), action and runtime pinning, policy opt-outs, and host and upstream state.
 
 **The blast radius of a real defect is documented by the advisory record.** The repository's published security advisories number 18 as of 2026-11-10 — 8 critical, 6 high and 4 medium — published between 2026-08-06 and 2026-11-05. Their summaries describe concrete failure modes in this architecture: "Sandboxed code can steal and silently exfiltrate the gh-aw job token" (critical), "Safe-output artifacts may expose CI trigger tokens" (critical), "safe-output validator forwards undeclared agent fields to the appliers (scope escape / mass assignment)" (critical), "Arbitrary host filesystem & Docker-socket mounts via MCP server `mounts`" (critical), "command injection in compiled workflow via unsanitized `sandbox.mcp.env` exports" (critical), "the confused-deputy check does not cover pull_request_target" (high), "HTTPS egress allowlist bypass via TLS SNI domain fronting" (high), and "cache-memory restores an attacker-controlled .git/config and executes a git filter driver on the runner host" (high). The README additionally records that a security vulnerability in versions `>= 0.83.3, < 0.85.4` led to those releases being retired as a pre-emptive measure.
+
+**Queue authority versus presentation.** In [v1.4.8 prerelease](https://github.com/github/gh-aw/releases/tag/v1.4.8), project-mode task tracking no longer uses the Projects API or its dedicated token. Task issues and pool labels reflect state, but the [tagged reference](https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/work-queue.md) identifies the version 5 Git-backed transaction log as authoritative. An issue or board is useful for inspection, not evidence that an effect occurred or that its claimant completed the work. [[techniques/durable-agent-execution]] separates that verification from the queue's own state.
 
 ## Evidence
 

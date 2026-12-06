@@ -26,6 +26,9 @@ How do agents execute tools, survive interruptions and establish what actually h
 | What did a failed write do? | [[projects/builderio-agent-native]] | Observed channels and explicit labels bound the verdict. |
 | Is a process waiting or finished? | [[projects/receipt]] | Process-state evidence does not establish correctness of prior effects. |
 | How are handoffs repaired? | [[projects/dittany]] | Local repair and contribution-graph repair are different interventions. |
+| Which queue state is authoritative? | [[projects/github-agentic-workflows]] | The Git-backed transaction log owns claims; issues and boards are operator views. |
+| What does continuation preserve? | [[projects/archestra-runtime]], [[projects/llama-cpp]] | Workspace recovery can start a new turn; a detached local task merely survives a client reconnect. |
+| Can I reconstruct a run across processes? | [[projects/vercel-ai-sdk]] | A correlated trace orders available evidence; it does not establish downstream acceptance. |
 
 ## Limits and experiments
 

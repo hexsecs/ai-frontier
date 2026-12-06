@@ -4,7 +4,7 @@ title: "Durable agent execution"
 summary: "Persist execution state, classify interrupted effects and reconcile retries without assuming exactly-once external actions."
 type: technique
 created: 2026-11-14
-updated: 2026-12-05
+updated: 2026-12-06
 depth: full
 sources:
   - https://raw.githubusercontent.com/rivet-dev/agents/21c248b1d1d8c3a9d6c1cc7b85531a4a2d0e5c50/docs/content/guides/durable-ai-agents.mdx
@@ -15,6 +15,14 @@ sources:
   - https://github.com/vercel-labs/agent-browser/releases/tag/v0.42.0
   - https://github.com/langgraph4j/langgraph4j/commit/b03ca7171204106
   - https://github.com/microsoft/conductor/blob/v0.1.49/docs/cli-reference.md
+  - url: https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/work-queue.md
+    retrieved: 2026-12-06
+  - url: https://github.com/archestra-ai/archestra/commit/2cd122ff13d8b2abc79100f2266174543a041261
+    retrieved: 2026-12-06
+  - url: https://vercel.com/blog/ai-sdk-7-1
+    retrieved: 2026-12-06
+  - url: https://github.com/ggml-org/llama.cpp/pull/33391
+    retrieved: 2026-12-06
 ---
 
 # Durable agent execution
@@ -47,6 +55,8 @@ Recovery needs both **serializable state** and **the identity of the workflow th
 Persist the call identity and relevant intent before dispatch. Preserve the returned result when available. After interruption, distinguish a known failure, a known effect and an unknown effect. A repeated request needs a stable identity; preventing duplicate effects additionally requires cooperation from the effecting system or a reconciliation procedure. Leases and fencing address competing workers, while idempotency addresses repeated operations. Neither replaces outcome observation.
 
 [[concepts/verified-completion-vs-apparent-success]] explains why an acknowledgement or resumed conversation does not establish the intended external result. [[projects/builderio-agent-native]] and [[projects/agentos]] offer adjacent write-classification and recovery records; [[projects/receipt]] concerns process-state observation. These are further reading, not claims that the systems share the same recovery guarantee.
+
+**Recovery state, process lifetime, and observation are separate.** [[projects/archestra-runtime]] starts a new turn on the surviving workspace and warns that the old command may already have run. [[projects/llama-cpp]] lets a detached local process outlive the chat connection but not the server. [[projects/vercel-ai-sdk]] correlates a durable run's trace across processes; that trace does not certify an external effect. [[projects/github-agentic-workflows]] supplies a parallel distinction between an authoritative ledger and its issue projection. To test a recovery claim, record which state survived, what still runs, and which independent observation establishes the promised effect.
 
 ## Limits and counterexamples
 
