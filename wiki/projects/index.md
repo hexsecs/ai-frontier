@@ -42,6 +42,7 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [OpenWiki](./openwiki.md) — LangChain's OpenWiki CLI generates and maintains a Markdown wiki for a codebase or personal sources, tracking each fact to versioned source evidence.
 - [Pre-Crime for Agents](./pre-crime-for-agents.md) — Predict agent disclosure behavior from internal signals.
 - [Prefix Executability](./prefix-executability.md) — Final success and prefix executability rank the same tool-using agents differently; most successful episodes pass through invalid prefixes.
+- [A Deep Dive into Qwen4-35B-A3B](./qwen4-35b-a3b-deep-dive.md) — One author's hands-on test of Alibaba's local MoE model: flat 24 GB memory to 128k context, a thinking-off coding failure, and vendor benchmarks weighed against the frontier hype.
 - [Repairs for Whom?](./repairs-for-whom.md) — Repair selection must be matched to executor capability.
 - [Security Impact of Coding Agent Memory Files](./security-impact-of-coding-agent-memory-files.md) — Agent instruction files can be prompt-injection entry points.
 - [Seq@K](./seq-k.md) — Measure improvement across sequential agent attempts with feedback.
