@@ -58,4 +58,6 @@ Concept pages may teach sourced foundational distinctions as well as bounded cro
 
 ## Executable skill routing
 
+For any ingestion that relies on video, including one-off requests, apply the [video ingestion checklist](skills/knowledge-ingestion/SKILL.md#video-ingestion) before opening the PR. The daily briefing skill already routes accepted findings through knowledge-ingestion.
+
 For daily briefings read `skills/daily-briefing/SKILL.md` and follow its explicit subordinate skill references under `skills/`. Use `skills/arxiv-reading/SKILL.md` for arXiv papers. These versioned instructions complement, not supersede, this policy and `automation/briefing-policy.yaml`. All repository writes remain subject to review and required validation.
