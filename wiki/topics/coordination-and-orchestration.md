@@ -16,6 +16,8 @@ How do agents divide work, preserve shared information and integrate a correct f
 2. [[evaluations/multi-agent-value-and-coordination]] — Assess accepted output against total cost.
 3. [[concepts/verified-completion-vs-apparent-success]] — Verify the integrated result.
 
+[[presentations/ethan-mollick-managing-ai-agents]] gives a practitioner example of reviewing competing research drafts before selecting a method. Unlike a fixed orchestration plan, the human steers after seeing intermediate work; this is not evidence that the extra checkpoints improve outcomes.
+
 ## Compare architectures and instruments
 
 | Concern | Reading | Distinction |

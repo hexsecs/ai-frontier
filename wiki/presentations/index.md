@@ -9,3 +9,5 @@ Talks, video essays, lectures and recorded demos. The presenter is the source: p
 
 - [[projects/all-code-is-slop-except-mine|All Code Is Slop (Except Mine)]] — Lauren Tan (AI Engineer Code Summit) on Grok Bot at SpaceXSI: 11,000 PRs in a month at ~0.5% reverts, bought by converting every agent correction into a deterministic check instead of a rule.
 - [[projects/death-of-the-code-review|The Death of the Code Review]] — Laurie Voss (AI Engineer World's Fair) on the code-review bottleneck: agents wrote 741% more code and shipped 30% more software, and review is being rebuilt as an engineered system.
+
+- [[presentations/ethan-mollick-managing-ai-agents]] — Mollick’s interview about delegating research legwork without delegating the choice of method or what to send.
