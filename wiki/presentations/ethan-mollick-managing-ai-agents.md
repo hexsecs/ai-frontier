@@ -15,23 +15,27 @@ sources:
 
 # Ethan Mollick on managing AI agents without giving up judgment
 
-Marina Mogilko interviewed Wharton professor Ethan Mollick for *Silicon Valley Girl* on November 3, 2026. This is a first-person account of how he uses agents, not a controlled evaluation. See the [original video](https://www.youtube.com/watch?v=sHHYVvG_C4Q) and the [host’s transcript](https://marinamogilko.co/episode/sHHYVvG_C4Q/).
+[![Play Ethan Mollick’s interview on managing AI agents — Silicon Valley Girl](./ethan-mollick-managing-ai-agents-thumbnail.jpg)](https://www.youtube.com/watch?v=sHHYVvG_C4Q)
+
+**▶ [Watch from the beginning on YouTube](https://www.youtube.com/watch?v=sHHYVvG_C4Q)** · Ethan Mollick with Marina Mogilko · Silicon Valley Girl · 53 min · November 3, 2026
+
+Marina Mogilko interviewed Wharton professor Ethan Mollick for *Silicon Valley Girl* on November 3, 2026. This is a first-person account of how he uses agents, not a controlled evaluation. Read the [host’s transcript](https://marinamogilko.co/episode/sHHYVvG_C4Q/).
 
 ## Delegate the work between decisions
 
-In the [research workflow segment](https://www.youtube.com/watch?v=sHHYVvG_C4Q&t=2163s), Mollick describes investigating the shapes of stories. Instead of letting an agent carry out its preferred approach, he asked it to propose ways to tackle the question, gave feedback, then had it prototype several options. He compared the results, proposed combining parts of two approaches, and asked the agent to surface cases where its approach appeared wrong. He delegated locating stories and building analysis tooling while keeping method selection and interpretation in the conversation.
+In the [research workflow segment (36:03)](https://youtu.be/sHHYVvG_C4Q?t=2163), Mollick describes investigating the shapes of stories. Instead of letting an agent carry out its preferred approach, he asked it to propose ways to tackle the question, gave feedback, then had it prototype several options. He compared the results, proposed combining parts of two approaches, and asked the agent to surface cases where its approach appeared wrong. He delegated locating stories and building analysis tooling while keeping method selection and interpretation in the conversation.
 
 That is not a fixed sequence to encode in every agent. The transferable idea is to choose checkpoints where intermediate artifacts can still change the direction. A person who only edits the final draft cannot recover options that were never explored. Conversely, a checkpoint that cannot change a decision adds delay without serving this purpose.
 
 ## Separate judgment, verification, and permission
 
-In the [segment on taking work off his plate](https://www.youtube.com/watch?v=sHHYVvG_C4Q&t=2387s), Mollick reports that an AI fact-checking pass flagged possible errors, including ones in sources cited by his book. Treat those flags as leads: [[techniques/verification-and-evidence]] explains why the checker’s output still needs to be tested against the underlying evidence. The interview does not give an accuracy denominator or reference set.
+In the [book fact-checking example (39:55)](https://youtu.be/sHHYVvG_C4Q?t=2395), Mollick reports that an AI fact-checking pass flagged possible errors, including ones in sources cited by his book. Treat those flags as leads: [[techniques/verification-and-evidence]] explains why the checker’s output still needs to be tested against the underlying evidence. The interview does not give an accuracy denominator or reference set.
 
-In the same segment, the speakers recount agents sending material they had expected to remain unsent. The incidents are self-reported, but illustrate a separate design question: [[concepts/delegated-authority-and-revocation|permission to draft is not permission to send]]. Retaining a choice in the conversation is useful for judgment; a scoped permission or approval gate is what constrains a consequential write.
+Mogilko describes a [form sent unexpectedly (41:11)](https://youtu.be/sHHYVvG_C4Q?t=2471), and Mollick recounts an [email sent against his expectation (42:03)](https://youtu.be/sHHYVvG_C4Q?t=2523). The incidents are self-reported, but illustrate a separate design question: [[concepts/delegated-authority-and-revocation|permission to draft is not permission to send]]. Retaining a choice in the conversation is useful for judgment; a scoped permission or approval gate is what constrains a consequential write.
 
 ## What the title does and does not support
 
-At [7:26](https://www.youtube.com/watch?v=sHHYVvG_C4Q&t=446s), Mollick distinguishes selling software from using software to deliver something else in a domain the founder knows. This is an entrepreneurship argument, not a measured forecast that software companies cannot succeed.
+At [7:26](https://youtu.be/sHHYVvG_C4Q?t=446), Mollick distinguishes selling software from using software to deliver something else in a domain the founder knows. This is an entrepreneurship argument, not a measured forecast that software companies cannot succeed.
 
 ## A test worth running
 
