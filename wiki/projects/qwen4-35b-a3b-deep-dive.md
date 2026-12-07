@@ -5,8 +5,8 @@ title: "A Deep Dive into Qwen4-35B-A3B"
 summary: "Flavio Copes's hands-on test of Alibaba's Qwen4-35B-A3B on an M4 Pro Mac: 63–77 tok/s, a 1M-token window held in 24 GB, and where the frontier hype overshoots."
 type: case-study
 created: 2026-12-06
-updated: 2026-12-06
-related: [techniques/secure-agent-operations, concepts/verified-completion-vs-apparent-success]
+updated: 2026-12-07
+related: [techniques/secure-agent-operations, concepts/verified-completion-vs-apparent-success, evaluations/open-source-coding-models-by-ram]
 sources:
   - url: https://flaviocopes.com/qwen4-35b-a3b/
     retrieved: 2026-12-06
