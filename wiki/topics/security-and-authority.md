@@ -25,7 +25,7 @@ Which actions may an agent take, where is that boundary enforced, and what happe
 | Planning before untrusted observations | [[projects/baya-compile-then-execute]] | Precompiled branches constrain adaptation as well as attacks. |
 | Bounded browser actions | [[projects/fastbrowse]] | Developer-run comparisons are not independent security guarantees. |
 | Execution authority versus observed behavior | [[projects/active-sec-harness]], [[benchmarks/siren]] | Policy enforcement and model compliance are distinct; neither establishes the other. |
-| Measured harness behavior | [[projects/agenticbench]], [[projects/harness-matters-web-agent-security]] | Results are bounded by the tested harness stages and attacks. |
+| Measured harness behavior | [[projects/agenticbench]], [[projects/harness-matters-web-agent-security]], [[projects/cyber-model-arena]] | Results are bounded by the tested harness stages and attacks. |
 
 ## Counterevidence and experiments
 
