@@ -21,6 +21,7 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [ClinGeX](./clingex.md) — Executable genomic analysis skills evaluated on held-out cases.
 - [CodeSpecWeave](./codespecweave.md) — Synthetic coding tasks with interdependent requirements.
 - [Context as Infrastructure](./context-as-infrastructure.md) — A RAGFlow vendor paper finds precompiled context structures add no accuracy; claim–evidence substitution cuts query tokens 38% on average instead.
+- [Cyber Model Arena](./cyber-model-arena.md) — Wiz's offensive-security benchmark: 59 harness–model agents on 327 isolated challenges, graded by deterministic code and plotted against cost.
 - [The Death of the Code Review](./death-of-the-code-review.md) — Laurie Voss's AI Engineer talk on the review bottleneck: agents wrote 741% more code and shipped 30% more software, and review is being rebuilt as an engineered system.
 - [Dittany](./dittany.md) — Runtime repair for multi-agent applications: a contract-derived contribution graph detects failed contributions and guides action- and graph-level repair.
 - [DynaRev](./dynarev.md) — Browser tasks with changing instructions at milestones.
@@ -43,6 +44,7 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [OpenWiki](./openwiki.md) — LangChain's OpenWiki CLI generates and maintains a Markdown wiki for a codebase or personal sources, tracking each fact to versioned source evidence.
 - [Pre-Crime for Agents](./pre-crime-for-agents.md) — Predict agent disclosure behavior from internal signals.
 - [Prefix Executability](./prefix-executability.md) — Final success and prefix executability rank the same tool-using agents differently; most successful episodes pass through invalid prefixes.
+- [A Deep Dive into Qwen4-35B-A3B](./qwen4-35b-a3b-deep-dive.md) — One author's hands-on test of Alibaba's local MoE model: flat 24 GB memory to 128k context, a thinking-off coding failure, and vendor benchmarks weighed against the frontier hype.
 - [Repairs for Whom?](./repairs-for-whom.md) — Repair selection must be matched to executor capability.
 - [Security Impact of Coding Agent Memory Files](./security-impact-of-coding-agent-memory-files.md) — Agent instruction files can be prompt-injection entry points.
 - [Seq@K](./seq-k.md) — Measure improvement across sequential agent attempts with feedback.
