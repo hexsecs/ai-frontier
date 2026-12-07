@@ -209,3 +209,6 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [LangGraph4j](./langgraph4j.md) — Java graph state channels and checkpoint serialization.
 - [Microsoft Conductor](./microsoft-conductor.md) — Workflow execution and recovery using pinned OCI bundles.
 - [Vercel AI SDK](./vercel-ai-sdk.md) — Durable workflow trace correlation across processes.
+- [CodingDINO](./codingdino.md) — Render-and-revise visual reconstruction with training and harness ablations.
+- [DR Tulu 2](./dr-tulu2.md) — Measured transfer from simulated research training to live search.
+- [TensorLean](./tensorlean.md) — Property-level formal verification of production GPU kernel instances.

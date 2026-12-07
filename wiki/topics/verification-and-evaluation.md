@@ -38,6 +38,8 @@ What establishes task success, how reliable is the grader, and when can scores b
 
 [[benchmarks/muddlebench]] compares underspecified requests where the agent can infer the missing detail with requests that require clarification before acting. [[benchmarks/pingparty]] compares simulated workflows with paused and live clocks to separate planning errors from deadline misses. [[evaluations/agentic-benchmark-construction]] explains how to check the grader itself before interpreting either result.
 
+[[projects/dr-tulu2]] shows how to measure transfer from simulated research training to live search. [[projects/codingdino]] separates inference feedback from training in visual reconstruction, and [[projects/tensorlean]] distinguishes supported inputs from complete proofs. Those are three different kinds of boundaries, not interchangeable scores.
+
 ## Execution behavior and real-world acceptance
 
 [[projects/coding-agent-behavioral-trajectories]] makes normalized agent actions observable without treating them as proof of success; compare [[projects/procgrep]] for a distinct fingerprinting method. [[projects/abc-bench-backend-coding]] moves acceptance to deployed services and external API tests, while [[projects/agenticdatabench]] evaluates coverage across data-workflow skill combinations. These are different measurement constructs, not comparable leaderboard scores.
