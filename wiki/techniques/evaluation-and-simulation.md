@@ -5,7 +5,7 @@ title: "Evaluation and simulation"
 summary: "How this corpus evaluates agents — benchmark construction, trajectory scoring, adversarial testing, instrument audits — and the lenses that discount its scores."
 type: technique
 created: 2026-11-02
-updated: 2026-12-05
+updated: 2026-12-07
 related: [projects/seq-k, projects/webanything, projects/codespecweave, projects/intent-loss-in-smart-contract-synthesis, projects/angler, projects/pre-crime-for-agents, projects/vericua, projects/envos, concepts/evaluator-circularity, concepts/ground-truth-fallibility, concepts/protocol-relative-scores, concepts/comparator-construction-shapes-margins, concepts/validation-tier-gap]
 sources:
   - url: https://architectlabs.com/blog/frostbite
@@ -28,6 +28,10 @@ sources:
     retrieved: 2026-12-05
   - url: https://arxiv.org/html/2612.05127v1
     retrieved: 2026-12-05
+  - url: https://allenai.org/papers/dr-tulu2
+    retrieved: 2026-12-07
+  - url: https://arxiv.org/html/2611.40817v1
+    retrieved: 2026-12-07
 ---
 
 # Evaluation and simulation
@@ -57,7 +61,7 @@ Simulation is an evaluation substrate in several studies. Using a simulated envi
 
 **Auditing the instruments.** The corpus's most distinctive variant evaluates the evaluators. [[projects/intent-loss-in-smart-contract-synthesis]] plants one-rule mistakes in real contracts, each with an untouched twin, and counts a catch only under strict side-picking — a protocol any proposed judge, analyser, or tester can be subjected to. [[projects/vericua]] submitted its disagreements with official gold labels to an adjudicator from a different model family. [[projects/envos]] challenges its own grader with sealed, rule-only, and externally generated archive sets, and emits every published number from a claim ledger that re-derives it from hashed artifacts. [[projects/pre-crime-for-agents]] designs its metric — AUROC computed within scenario-and-round groups — so that scenario- or round-based shortcuts score exactly 0.5 by construction, and compares its probe against zero-shot monitors, heuristics, and a *trained* text classifier on identical calls.
 
-**Simulation as substrate, not technique.** Four projects evaluate inside simulated venues: [[projects/webanything]]'s reconstructed, resettable local mirrors of real websites; [[projects/angler]]'s nine finite-state-machine-generated site clones; [[projects/envos]]'s synthetic workplace testbed with containerised services; [[projects/vericua]]'s headless emulator for its online arm. One further use is easy to miss: [[projects/intent-loss-in-smart-contract-synthesis]] simulates a *stakeholder* — its elicitation questions are answered by a model reading the original contract — so simulation sits inside the measurement loop, not just under it. No project in the set proposes a simulation methodology: no fidelity-versus-cost theory, no sim-to-real transfer measurement, no comparison of simulation against live evaluation as alternatives. Simulation supplies evaluation infrastructure; the cited studies do not establish a shared simulation methodology.
+**Simulation as substrate, not technique.** Four projects evaluate inside simulated venues: [[projects/webanything]]'s reconstructed, resettable local mirrors of real websites; [[projects/angler]]'s nine finite-state-machine-generated site clones; [[projects/envos]]'s synthetic workplace testbed with containerised services; [[projects/vericua]]'s headless emulator for its online arm. One further use is easy to miss: [[projects/intent-loss-in-smart-contract-synthesis]] simulates a *stakeholder* — its elicitation questions are answered by a model reading the original contract — so simulation sits inside the measurement loop, not just under it. None of these four studies tests simulation as a training methodology: no fidelity-versus-cost theory, no sim-to-real transfer measurement, no comparison of simulation against live evaluation as alternatives. Simulation supplies evaluation infrastructure; the cited studies do not establish a shared simulation methodology.
 
 ## Evidence and measured effects
 
@@ -72,6 +76,8 @@ Everything below is **author-reported** from single-team preprints; the pattern 
 **Rigorous verification works, and its price is known.** [[projects/vericua]] led every compared judge on accuracy and false-positive rate across its online and offline settings while abstaining on 18–30% of episodes — and costs roughly an order of magnitude more calls than a single-call judge (150K–378K tokens per trajectory against 33K–61K for three judges combined). [[projects/envos]]'s audits did concrete work: certification, re-derivation, and the archive challenges surfaced 11 defects, 7 of which had already produced scored verdicts under defective code. And [[projects/pre-crime-for-agents]] supplies the calibration every instrument claim needs: its activation probe scores AUROC 0.98 per leaking call, but a trained bag-of-words text classifier on the same calls scores 0.96 — most of the fancy instrument's lead over a zero-shot monitor comes from *training on labelled calls*, not from activations. Evaluating the evaluator changed what the result was evidence *for*.
 
 [[benchmarks/multiverse]] ([preprint](https://arxiv.org/html/2611.37957v1)): A reproducible service simulator can separate a successful write from an agent claim of completion while keeping provider outages out of the same error bucket. MultiVerse combines state assertions with steering and clarification tests; those scores apply to its implemented endpoints and should not be read as accuracy on live services.
+
+**Testing transfer and isolating feedback.** [[projects/dr-tulu2]] holds training questions fixed across simulated and live search, then compares both on the same live assessments; this supplies a measured transfer case rather than treating a simulation score as live evidence. [[projects/codingdino]] varies access to render feedback and model training in separate comparisons, helping distinguish what a harness supplies from what trained weights retain. Its render metrics do not establish program editability.
 
 ## Failure modes and bounds
 
@@ -93,7 +99,7 @@ The concept layer names five discounts, and every project in this bucket pays at
 
 - The size of the circularity bias is unmeasured everywhere: no page re-grades the same outputs with a fully external grader. What fraction of the reported gains survives external re-grading?
 - Is there a mandatory convention checklist — scoring rule, feedback mode, denominators, interface and observation coverage, comparator construction — below which a headline number should be treated as unquotable? The pages agree conventions must be reported; none proposes the list.
-- Simulation-to-real transfer is asserted nowhere and tested nowhere in this set. What would a transfer measurement for a reconstructed environment or a cloned site even look like — matched tasks on the real service, at what cost and with whose permission?
+- DR Tulu 2 tests transfer for research search, not for arbitrary cloned transactional services. For the latter, compare matched tasks on the real service only with permission and report accuracy and operating cost separately.
 - [[projects/envos]] proposes certified non-stationary environments as training grounds; whether training in certified simulated change improves agents is explicitly untested. The evaluation infrastructure's payoff claim is itself an unevaluated claim.
 - Verification quality scales with cost ([[projects/vericua]] at roughly 10× a judge's tokens; [[projects/envos]]'s full apparatus). Where is the knee — which of these gates buys the most error detection per unit cost when a pipeline can afford only one?
 

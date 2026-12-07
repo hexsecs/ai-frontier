@@ -5,7 +5,7 @@ title: "Verification and evidence"
 summary: "Checking agent claims against gathered evidence — executable tests, replay scorers, provenance gates — with warrant bounded by the scope actually exercised."
 type: technique
 created: 2026-11-02
-updated: 2026-11-16
+updated: 2026-12-07
 related: [projects/vericua, projects/explorerepair, projects/exlabel, projects/prefix-executability, projects/context-as-infrastructure, projects/github-contribution-check, concepts/scoped-assurance, concepts/abstention-as-first-class-verdict, concepts/structural-constraint-over-instruction]
 sources:
   - url: https://arxiv.org/abs/2610.40578
@@ -19,6 +19,8 @@ sources:
   - url: https://arxiv.org/abs/2610.41172
     retrieved: 2026-11-02
   - https://deepmind.google/documents/36/Formal_Verification_of_Signal_4.pdf
+  - url: https://arxiv.org/html/2612.05654v1
+    retrieved: 2026-12-07
 ---
 
 # Verification and evidence
@@ -80,6 +82,8 @@ All figures below are author-reported, under the conditions on the project pages
 The warrant is still conditional: proof checking concerns the approved specification and trusted machine semantics, not every security expectation a user might have. [[concepts/scoped-assurance]] applies at that boundary. [[concepts/contracts-and-compositional-correctness]] distinguishes local obligations from whole-system requirements, while the existing intent-loss record distinguishes fidelity to an implementation from author intent. Neither machine-checked proof volume nor passing tests alone resolves a mistaken specification.
 
 The analogy with [[projects/spec-first-verification-agents]] is architectural: that canonical record is a proposal, whereas AlphaProof Code reports a specific application. Do not transfer the latter's demonstrated scope to every proposed verification-agent design.
+
+**Separate support from proof.** [[projects/tensorlean]] reports which kernel instances its engine handles and which it verifies under all four obligations. Record the analyzed scope, explicitly unsupported cases, discharged obligations, and specification and execution assumptions. A proof about the stated kernel property does not imply that the surrounding system supplies the intended inputs or satisfies its launch preconditions.
 
 ## Open questions
 
