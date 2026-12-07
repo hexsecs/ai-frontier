@@ -4,9 +4,11 @@ title: Delegated authority and revocation
 summary: Explain authority scope, inheritance ceilings and revocation independently of task delegation or model instructions.
 type: concept
 created: '2026-11-16'
-updated: 2026-12-03
+updated: 2026-12-07
 depth: full
 sources:
+  - url: https://marinamogilko.co/episode/sHHYVvG_C4Q/
+    retrieved: 2026-12-07
   - url: https://arxiv.org/html/2611.13960v2
     retrieved: 2026-12-03
   - https://raw.githubusercontent.com/compozy/compozy/8cbf8a5a4dcb343f349e2b47635a461bea0c9b24/CHANGELOG.md
@@ -24,6 +26,8 @@ sources:
 Task delegation assigns work; authority determines which consequential operations may be performed. A useful design description identifies the grantor, subject, resource/action scope, lifetime, enforcement point and revocation behavior. These are analytical dimensions for comparison, not a claim that the implementations share a formal capability system.
 
 An **inheritance ceiling** prevents a delegated child from acquiring more authority than its parent is permitted to confer. **Revocation** changes what is allowed from that point onward; it does not automatically undo earlier effects. A connector credential, a model's instruction and an externally enforced permission are different objects.
+
+A draft is an intermediate artifact, not an authorized external effect. In [[presentations/ethan-mollick-managing-ai-agents]], the speakers describe drafts or forms being sent when they expected them to remain unsent. The anecdotes do not establish which layer failed; the design implication is to scope draft and send separately, and test the actual destination effect rather than relying on the user-facing instruction alone.
 
 ## Mechanisms and limits
 
