@@ -66,3 +66,4 @@ Historical coverage is limited by the available original records. October 30–N
 - [[briefings/2026/12/2026-12-02]] — MultiVerse, algorithm design, AutoSpec, Siren and the pre-silicon Frostbite report.
 
 - [2026-12-05](./2026/12/2026-12-05.md) — Durable recovery, clarification, real-time team coordination and benchmark validity.
+- [2026-12-06](./2026/12/2026-12-06.md) — Queue authority, runtime recovery, instruction composition, trace continuity and background task lifetime.

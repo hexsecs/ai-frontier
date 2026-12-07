@@ -14,6 +14,7 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [AiSOC v21](./aisoc-v21.md) — Evidence-accountable SOC platform whose v21 release fixes serving-model attribution; its own verdict eval finds every measured model near chance.
 - [All Code Is Slop (Except Mine)](./all-code-is-slop-except-mine.md) — Lauren Tan's Grok Bot talk: 11,000 PRs in a month at ~0.5% reverts, bought by converting every agent correction into a deterministic check instead of a rule.
 - [ANGLER](./angler.md) — REEF, a verifier-grounded prompt-injection benchmark on nine executable sites, plus ANGLER, an adaptive attacker that lifts attack success to 20.36%.
+- [Archestra Agent Runtime](./archestra-runtime.md) — Opt-in continuation after pod loss on a retained workspace.
 - [Auctopus](./auctopus.md) — Multi-agent scientific lab automation controlling a quantum-spin instrument.
 - [BioAgent](./bioagent.md) — Dual-arm lab robot that detects skill gaps before execution, acquires skills through human teaching, and reuses them across protocols.
 - [BlindToChange](./blindtochange.md) — Search agents find recent deaths and ended tenures when asked directly, but usually never look when a request does not mention them.
@@ -204,5 +205,7 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/active-sec-harness|ActiveSecHarness]] — Scoped execution authority and reference-monitor enforcement.
 - [[projects/duoarchitect|DuoArchitect]] — Multi-level prefetcher co-design with independent simulator evaluation.
 - [[projects/frostbite|Frostbite]] — Interaction-net processor with vendor-reported pre-silicon results.
+- [llama.cpp](./llama-cpp.md) — Conversation-scoped local background work and task controls.
 - [LangGraph4j](./langgraph4j.md) — Java graph state channels and checkpoint serialization.
 - [Microsoft Conductor](./microsoft-conductor.md) — Workflow execution and recovery using pinned OCI bundles.
+- [Vercel AI SDK](./vercel-ai-sdk.md) — Durable workflow trace correlation across processes.
