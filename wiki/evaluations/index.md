@@ -12,3 +12,5 @@ title: Evaluations
 - [[evaluations/multi-agent-value-and-coordination]] — Mechanism comparison, evidence boundaries and a proposed controlled test.
 
 - [Benchmark best practices for agents](./agentic-benchmark-construction.md) — A practitioner blueprint separates what a benchmark targets, what a task demands, and what its scorer recognizes.
+
+- [Best Open Source Coding Models 2026: Pick by RAM](./open-source-coding-models-by-ram.md) — DevHives' student guide compares five open-weight coding models by memory footprint, with an unresolved Qwen4 size discrepancy and a benchmark-literacy check.
