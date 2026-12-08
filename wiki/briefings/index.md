@@ -69,4 +69,4 @@ Historical coverage is limited by the available original records. October 30–N
 - [2026-12-06](./2026/12/2026-12-06.md) — Queue authority, runtime recovery, instruction composition, trace continuity and background task lifetime.
 - [2026-12-07](./2026/12/2026-12-07.md) — Simulated search training, render-and-revise ablations, and the scope of kernel verification.
 
-- [[briefings/2026/12/2026-12-08]] — Stopped-state scoring, claim-level scientific reproduction and the limits of pretraining loss as an agent metric.
+- [2026-12-08](./2026/12/2026-12-08.md) — Stopped-state scoring, claim-level scientific reproduction and the limits of pretraining loss as an agent metric.
