@@ -5,7 +5,7 @@ summary: "A reported gap — and sometimes the ranking itself — is a property 
 type: concept
 depth: full
 created: 2026-11-02
-updated: 2026-11-14
+updated: 2026-12-08
 related: [projects/intent-loss-in-smart-contract-synthesis, projects/seq-k, projects/dynarev, projects/clingex, projects/webanything, projects/prefix-executability, projects/angler, projects/fincosmos]
 sources:
   - url: https://arxiv.org/abs/2610.37830
@@ -16,6 +16,8 @@ sources:
     retrieved: 2026-11-02
   - url: https://arxiv.org/abs/2610.37786
     retrieved: 2026-11-02
+  - url: https://arxiv.org/html/2612.06816v1
+    retrieved: 2026-12-08
 ---
 
 # Protocol-relative scores
@@ -48,6 +50,8 @@ fixed while the number still moves, purely because the convention that
 produces it changed.
 
 ## Evidence for
+
+[[projects/step-limit-leaderboards]] compares two readings of the same real 30-call SWE-bench Verified runs. The preferred model changes in both tested harnesses when hidden tests grade the surviving worktree rather than require timely submission. The runs, tasks and test oracle stay fixed; what changes is which state the evaluator accepts. That distinction matters when selecting a budget-limited agent, but does not mean every unsubmitted patch is usable.
 
 **[[projects/seq-k]]** makes the strongest form of the claim, because
 its subject is the convention itself. A Seq@K value "is well-defined

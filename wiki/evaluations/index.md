@@ -14,3 +14,5 @@ title: Evaluations
 - [Benchmark best practices for agents](./agentic-benchmark-construction.md) — A practitioner blueprint separates what a benchmark targets, what a task demands, and what its scorer recognizes.
 
 - [Best Open Source Coding Models 2026: Pick by RAM](./open-source-coding-models-by-ram.md) — DevHives' student guide compares five open-weight coding models by memory footprint, with an unresolved Qwen4 size discrepancy and a benchmark-literacy check.
+
+- [[evaluations/pretraining-loss-and-agent-capability]] — When a predictive diagnostic and task-capability scores disagree.
