@@ -32,7 +32,7 @@ How do agents divide work, preserve shared information and integrate a correct f
 
 ## Limits and experiments
 
-No universal team size follows from these different protocols. [[evaluations/multi-agent-value-and-coordination]] proposes matched-budget tests and separates coverage from conditional quality. [[topics/agent-execution-and-recovery]] covers interrupted workers; [[topics/security-and-authority]] covers their permissions.
+No universal team size follows from these different protocols. [[evaluations/agent-swarm-visibility]] offers a concrete tradeoff: sharing all attempts helped early in the primary optimization task but narrowed the search sooner. Measure solution diversity and held-out quality separately before choosing when workers should exchange candidates. [[evaluations/multi-agent-value-and-coordination]] proposes matched-budget tests and separates coverage from conditional quality. [[topics/agent-execution-and-recovery]] covers interrupted workers; [[topics/security-and-authority]] covers their permissions.
 
 
 ## Whole-team safety obligations

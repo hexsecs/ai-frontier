@@ -32,7 +32,7 @@ What establishes task success, how reliable is the grader, and when can scores b
 
 ## Instruments, counterexamples and tests
 
-[[evaluations/pretraining-loss-and-agent-capability]] separates lower next-token loss from acceptance of a downstream task. [[projects/step-limit-leaderboards]] goes a step further: on the same capped coding runs, grading the available worktree rather than the submission can change the preferred model. [[projects/repo2reproduce]] separates successful execution from whether the specified scientific claim matched. Match the evidence to the decision before choosing a score.
+[[evaluations/pretraining-loss-and-agent-capability]] separates lower next-token loss from acceptance of a downstream task. [[projects/step-limit-leaderboards]] goes a step further: on the same capped coding runs, grading the available worktree rather than the submission can change the preferred model. [[projects/repo2reproduce]] separates successful execution from whether the specified scientific claim matched. Match the evidence to the decision before choosing a score. [[benchmarks/agentic-science-playground]] treats the amount of interactive feedback as an experimental variable; [[case-studies/coding-agents-social-science-field-trial]] shows why local task activity and end-to-end output need separate endpoints.
 
 [[projects/duoarchitect]] shows a separation between local diagnostic proxies and the official simulator, while [[projects/frostbite]] illustrates how a pre-silicon estimate is bounded by workload and baseline construction.
 

@@ -70,3 +70,4 @@ Historical coverage is limited by the available original records. October 30–N
 - [2026-12-07](./2026/12/2026-12-07.md) — Simulated search training, render-and-revise ablations, and the scope of kernel verification.
 
 - [2026-12-08](./2026/12/2026-12-08.md) — Stopped-state scoring, claim-level scientific reproduction and the limits of pretraining loss as an agent metric.
+- [2026-12-09](./2026/12/2026-12-09.md) — Memory transfer, swarm visibility, verifier feedback and research output.

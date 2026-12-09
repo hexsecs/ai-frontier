@@ -37,3 +37,6 @@ Choose an instrument by its tasks and acceptance rules. Scores across these prot
 - [MuddleBench](./muddlebench.md) — Matched request variants distinguish ambiguity resolved by context from missing information that changes the right action.
 
 - [PingParty](./pingparty.md) — Cooperative simulations compare paused and live execution to measure the cost of inference and communication latency.
+
+- [[benchmarks/dejavubench]] — Separates cross-task experience transfer from the use of memory and feedback across retries.
+- [[benchmarks/agentic-science-playground]] — Varies verifier feedback and distinguishes artifact scores from process audits.
