@@ -26,13 +26,13 @@ How do agents divide work, preserve shared information and integrate a correct f
 | Shared work and parallel integration | [[projects/agensh]], [[projects/agent-orchestrator]] | Worker count, authority and integration gates are separate choices. |
 | Typed handoffs and repair | [[projects/agenticds]], [[projects/dittany]] | Declared contracts do not establish successful downstream execution. |
 | Artifact-centric coordination | [[projects/geofaham]], [[projects/crossswe]] | Geospatial metadata and repository interfaces require different checks. |
-| Partial information | [[projects/masbench]] | Communication closes information gaps at a cost. |
+| Partial information | [[projects/masbench]], [[benchmarks/cooperation-bench]] | Find the person who holds the missing fact; that person need not have decision authority. |
 | Authored workflows | [[projects/workflowarena]] | Worker organization and integrated deliverables are evaluated together. |
 | Plan selection and team value | [[projects/tandembench]], [[projects/st-bench]] | Selecting an optimal plan differs from executing a useful team workflow. |
 
 ## Limits and experiments
 
-No universal team size follows from these different protocols. [[evaluations/multi-agent-value-and-coordination]] proposes matched-budget tests and separates coverage from conditional quality. [[topics/agent-execution-and-recovery]] covers interrupted workers; [[topics/security-and-authority]] covers their permissions.
+No universal team size follows from these different protocols. [[evaluations/agent-swarm-visibility]] offers a concrete tradeoff: sharing all attempts helped early in the primary optimization task but narrowed the search sooner. Measure solution diversity and held-out quality separately before choosing when workers should exchange candidates. [[evaluations/multi-agent-value-and-coordination]] proposes matched-budget tests and separates coverage from conditional quality. [[topics/agent-execution-and-recovery]] covers interrupted workers; [[topics/security-and-authority]] covers their permissions.
 
 
 ## Whole-team safety obligations

@@ -4,13 +4,14 @@ title: "Gated admission and revalidation"
 summary: "Validate reusable agent artifacts before admission, retain applicable evidence and revalidate after relevant changes."
 type: technique
 created: 2026-11-14
-updated: 2026-11-16
+updated: 2026-12-09
 depth: full
 sources:
   - https://arxiv.org/html/2610.39508v1
   - https://arxiv.org/html/2610.39884v2
   - https://arxiv.org/html/2611.05251v1
   - https://github.com/vercel-labs/agent-browser/releases/tag/v0.42.0
+  - https://arxiv.org/html/2612.10884v1
 ---
 
 # Gated admission and revalidation
@@ -56,6 +57,8 @@ The cited primary papers were read on November 14, 2026. The lifecycle compariso
 A stored skill can be well-formed and previously successful yet no longer satisfy its invocation assumptions. Distinguish **artifact identity** (which version was admitted), **evidence identity** (which tests and evaluator supported admission), and **environment identity** (API/schema, permission, dependency, session, task distribution and data freshness at reuse). A historical pass transfers only when the conditions relevant to that pass still hold. This is an engineering inference, not an independently measured universal decay rate.
 
 The November 19 briefing [[briefings/2026/11/2026-11-19]] identifies stale-skill evidence; [[projects/skillcompiler]] documents applicability checks and revalidation triggers, while [[projects/agent-browser]] illustrates that recorded browser procedures can encounter changed session and page conditions. These examples do not establish identical drift mechanisms or transfer performance. See [[concepts/scoped-assurance]] for the limit of each check.
+
+[[benchmarks/dejavubench]] gives a controlled workload for testing temporal validity: PolicyDesk changes simulated rules during a stream, while some memory-equipped runs reused stale notes ([Fan et al., §4.1.2](https://arxiv.org/html/2612.10884v1)). Separate recovery of a saved artifact from reuse of a procedure derived from it. The former may require integrity checks; the latter must additionally check the current policy, task scope and applicability. The benchmark documents failures of unconditional reuse in some configurations, not a measured benefit from a particular admission gate.
 
 A reusable admission record should capture content/version hash, declared preconditions, dependency and tool schema versions, required authority, evaluator version, test inputs and date, and an explicit expiration or recheck trigger where appropriate. On invocation, compare current conditions to the recorded applicability envelope. Unknown compatibility should produce a revalidation request or bounded abstention, not silently inherit the old pass.
 

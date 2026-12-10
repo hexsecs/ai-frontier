@@ -4,12 +4,13 @@ title: Contracts and compositional correctness
 summary: Distinguish valid component outputs from satisfied dependencies and independently accepted whole-task outcomes.
 type: concept
 created: '2026-11-16'
-updated: 2026-11-21
+updated: 2026-12-10
 depth: full
 sources:
 - https://arxiv.org/html/2610.39608
 - https://arxiv.org/html/2610.42144
 - https://arxiv.org/html/2611.01484v1
+- https://arxiv.org/html/2612.13254v2
 ---
 
 # Contracts and compositional correctness
@@ -23,6 +24,8 @@ A contract states the inputs, outputs, preconditions or obligations expected at 
 A structured domain tool can make local obligations observable without proving the full engineering artifact correct. [[projects/simulink-agentic-toolkit]] ([MathWorks repository](https://github.com/matlab/simulink-agentic-toolkit)) exposes model reading, editing, structural checks and diagnostics through MCP, with separate model-based-design skills. A detected disconnected port is a local model defect; a passing structural check does not establish correct simulation behavior, requirements coverage or physical safety. The toolkit's documentation is implementation evidence, not an independent functional-safety validation. A controlled test should compare planted connection faults, parameter faults and system-level acceptance separately.
 
 ## Evidence-bearing examples
+
+[[benchmarks/spec2repo]] reports that passing the constituent unit tests was common among the subset of failures with mapped integration checks ([Spec2Repo, §§4.2–4.4](https://arxiv.org/html/2612.13254v2)). Use separately authored public-interface tests on the handoffs where assumptions meet; counting green component tests weights repeated checks, not necessarily critical obligations.
 
 [[projects/agenticds]] makes model decisions instantiate typed objects before deterministic code consumes them, with plans, protocols and evidence packages exchanged across roles ([paper](https://arxiv.org/html/2610.39608)). Typed exchange makes obligations explicit; downstream usefulness still needs evaluation.
 
