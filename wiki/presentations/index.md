@@ -11,3 +11,4 @@ Talks, video essays, lectures and recorded demos. The presenter is the source: p
 - [[projects/death-of-the-code-review|The Death of the Code Review]] — Laurie Voss (AI Engineer World's Fair) on the code-review bottleneck: agents wrote 741% more code and shipped 30% more software, and review is being rebuilt as an engineered system.
 
 - [[presentations/ethan-mollick-managing-ai-agents]] — Mollick’s interview about delegating research legwork without delegating the choice of method or what to send.
+- [[presentations/next-new-thing-open-source-tools|The Next New Thing on open-source tools]] — Warner and Brakhane on putting design guidance in a reusable file and using separate environments for agent experiments.
