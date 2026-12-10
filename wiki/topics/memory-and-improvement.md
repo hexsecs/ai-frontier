@@ -29,6 +29,8 @@ The retention section of [[techniques/agent-skills-and-memory]] distinguishes re
 
 ## Counterevidence and tests
 
+[[benchmarks/her-bench]] illustrates how to test harness edits without letting the builder select against the final papers. Because some task families can regress even when the mean improves, report outcomes by task family as well as aggregate holdout score.
+
 [[projects/security-impact-of-coding-agent-memory-files]] bounds claims that stored text reliably changes behavior. [[techniques/agent-skills-and-memory]] discusses negative transfer and missing gate ablations. Compare the two explicitly different ingestion protocols in [[experiments/index]]; both are proposed, not measured outcomes. See [[topics/verification-and-evaluation]] for acceptance criteria.
 
 

@@ -40,3 +40,7 @@ Choose an instrument by its tasks and acceptance rules. Scores across these prot
 
 - [[benchmarks/dejavubench]] — Separates cross-task experience transfer from the use of memory and feedback across retries.
 - [[benchmarks/agentic-science-playground]] — Varies verifier feedback and distinguishes artifact scores from process audits.
+
+- [[benchmarks/spec2repo]] — Separates passing tests, delivered capabilities and fully resolved repository specifications.
+- [[benchmarks/her-bench]] — Tests agent-built research harnesses on tasks from withheld source papers.
+- [[benchmarks/cooperation-bench]] — Tests inquiry, decision timing and notification with simulated colleagues.

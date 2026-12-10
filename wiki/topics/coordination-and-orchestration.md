@@ -26,7 +26,7 @@ How do agents divide work, preserve shared information and integrate a correct f
 | Shared work and parallel integration | [[projects/agensh]], [[projects/agent-orchestrator]] | Worker count, authority and integration gates are separate choices. |
 | Typed handoffs and repair | [[projects/agenticds]], [[projects/dittany]] | Declared contracts do not establish successful downstream execution. |
 | Artifact-centric coordination | [[projects/geofaham]], [[projects/crossswe]] | Geospatial metadata and repository interfaces require different checks. |
-| Partial information | [[projects/masbench]] | Communication closes information gaps at a cost. |
+| Partial information | [[projects/masbench]], [[benchmarks/cooperation-bench]] | Find the person who holds the missing fact; that person need not have decision authority. |
 | Authored workflows | [[projects/workflowarena]] | Worker organization and integrated deliverables are evaluated together. |
 | Plan selection and team value | [[projects/tandembench]], [[projects/st-bench]] | Selecting an optimal plan differs from executing a useful team workflow. |
 
