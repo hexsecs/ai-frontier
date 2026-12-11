@@ -18,3 +18,4 @@ title: Evaluations
 - [[evaluations/pretraining-loss-and-agent-capability]] — When a predictive diagnostic and task-capability scores disagree.
 
 - [[evaluations/agent-swarm-visibility]] — Separates early optimization progress, solution diversity and held-out quality under different peer-visibility networks.
+- [[evaluations/gui-pixel-memory]] — Delayed-reveal controls for deciding when screenshots matter.

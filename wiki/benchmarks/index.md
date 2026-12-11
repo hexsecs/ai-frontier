@@ -44,3 +44,6 @@ Choose an instrument by its tasks and acceptance rules. Scores across these prot
 - [[benchmarks/spec2repo]] — Separates passing tests, delivered capabilities and fully resolved repository specifications.
 - [[benchmarks/her-bench]] — Tests agent-built research harnesses on tasks from withheld source papers.
 - [[benchmarks/cooperation-bench]] — Tests inquiry, decision timing and notification with simulated colleagues.
+- [[benchmarks/recall-eval]] — Message-level retrieval for coding-agent traces.
+- [[benchmarks/search-engine-bench]] — Search deliverables tested on private queries under constraints.
+- [[benchmarks/unagi]] — Human supervision load and verified coding progress.
