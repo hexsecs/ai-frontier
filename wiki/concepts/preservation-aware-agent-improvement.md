@@ -4,9 +4,11 @@ title: "Preservation-aware agent improvement"
 summary: "An evolved agent strategy must retain previously verified task coverage, not merely increase aggregate benchmark performance."
 type: concept
 created: 2026-11-09
-updated: 2026-11-19
+updated: 2026-12-11
 depth: full
 sources:
+  - url: https://arxiv.org/html/2612.15230v1
+    retrieved: 2026-12-11
   - https://arxiv.org/abs/2611.03618
   - https://arxiv.org/abs/2611.07624
   - https://arxiv.org/abs/2611.07372
@@ -29,6 +31,8 @@ Optimizing an agent's strategies, harness, or environment can increase aggregate
 - **EnvOpt** ([[projects/envopt]], [paper](https://arxiv.org/abs/2611.07372)) optimizes the persistent information environment; its cost and accuracy gains are author-reported under AutomationBench conditions. Shared-environment changes can have effects on other tasks that were not in the optimization objective.
 - **RoboArchitect** ([[briefings/2026/11/2026-11-03]], [paper](https://arxiv.org/abs/2610.42141)) evolves a control harness around a frozen robot policy. This locates adaptation outside model weights, but its domain and evaluation tier differ from coding agents.
 - **ST-Bench** ([[projects/st-bench]], [paper](https://arxiv.org/abs/2610.07763)) separates multi-agent answer coverage from conditional numerical quality and inference time. More completed outputs need not mean more accurate outputs.
+
+[[projects/searchevo]] changes the harness while keeping its evaluator outside the optimizer's edit surface. Together with [[benchmarks/her-bench]], it shows why both the judge boundary and the task split need naming: holding out papers is not the same as holding out open-web questions, and neither tests that previously passing production tasks are preserved.
 
 ## Limits and counterexamples
 

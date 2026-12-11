@@ -5,9 +5,11 @@ title: "Agent skills and memory"
 summary: "Agent memory spans retrieved history, reusable procedures, learned file operations and deletion controls; admission and transfer bound the evidence."
 type: technique
 created: 2026-11-02
-updated: 2026-12-03
+updated: 2026-12-11
 related: [projects/coding-agent-memory-post-training-ii, projects/skillcompiler, projects/karma, projects/filingloop, projects/context-as-infrastructure, projects/clingex, projects/security-impact-of-coding-agent-memory-files, concepts/improvement-lives-in-external-state, concepts/capability-locus, projects/just-in-time-agent-memory, projects/lifelong-materials-agent-memory]
 sources:
+  - url: https://huggingface.co/blog/recall-eval
+    retrieved: 2026-12-11
   - url: https://arxiv.org/html/2611.33612v1
     retrieved: 2026-12-03
   - url: https://arxiv.org/html/2611.31794v1
@@ -75,6 +77,8 @@ All results in this section are **author-reported** from the projects' own paper
 [[projects/agl-skill]] illustrates a distinct measurement limit: the optimizer can edit skills, code and tools, so a gain cannot be attributed to skills alone. In the author-reported evaluation, some gains also depended on benchmark-specific structure. Evaluating an edited artifact on held-out cases from the same distribution can preserve such shortcuts; a transfer check should vary task rules or presentation as well as examples.
 
 [[projects/dual-polarity-memory]] ([preprint](https://arxiv.org/html/2611.33612v1)): A successful episode can contain failed subtasks, and a failed episode can contain a useful procedure. DualPM derives lessons from local outcomes instead of classifying each whole trace. Its author-reported coverage and efficiency results motivate retaining those two outcomes as separate metrics when testing a bounded memory store.
+
+The [[benchmarks/recall-eval]] baseline makes candidate-pool absence distinct from a ranking error; no reranker can retrieve a citation missing from its input pool. [[evaluations/gui-pixel-memory]] shows a different loss point: an item can be retrieved as a caption, yet the caption no longer contains the fine visual evidence. Measure what was captured, what was made available, and what the agent could act on as separate stages.
 
 ## Failure modes and bounds
 
