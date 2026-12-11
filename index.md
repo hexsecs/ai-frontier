@@ -29,7 +29,9 @@ A curated, source-backed guide to practical agentic AI, autonomous workflows, an
 
 
 
-## Latest briefing
+## Briefing highlights
+
+[Latest published briefing](https://hexsecs.github.io/ai-frontier/) appears under “Today at the Frontier”; the [daily archive](wiki/briefings/index.md) lists every indexed edition.
 
 - [[briefings/2026/12/2026-12-02|December 2, 2026]] — MultiVerse and the distinction between task completion and instruction adherence.
 
@@ -52,7 +54,7 @@ A curated, source-backed guide to practical agentic AI, autonomous workflows, an
 Research priorities and selection rules live in [`automation/briefing-policy.yaml`](automation/briefing-policy.yaml).
 
 
-## Latest research — November 17
+## November 17 research
 
 - [[briefings/2026/11/2026-11-17]] — Five primary studies; independently accepted correction rather than apparent self-repair.
 - [[projects/toolpulse]], [[projects/heragent]], [[projects/aligning-ai-teams]], [[projects/linera]], [[projects/robocoevo]] — Canonical records.
