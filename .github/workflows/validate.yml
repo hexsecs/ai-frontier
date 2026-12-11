@@ -1,12 +1,18 @@
 name: OpenShelf validation
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
 permissions:
   contents: read
 jobs:
   lint:
+    # A scheduled briefing opens as a draft with a checkpoint commit that is
+    # incomplete by design; run this gate once it is marked ready instead.
+    if: >-
+      github.event_name != 'pull_request' ||
+      !(github.event.pull_request.draft && startsWith(github.head_ref, 'ingest/briefing-'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
