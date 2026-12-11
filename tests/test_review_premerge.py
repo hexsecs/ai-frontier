@@ -29,6 +29,15 @@ class CheckCoverageTests(unittest.TestCase):
         for bad in [runs[:1], [runs[0],dict(runs[1],conclusion="cancelled")], [runs[0],dict(runs[1],app={"id":2})], [runs[0],dict(runs[1],head_sha="b"*40)]]:
             with self.assertRaises(RuntimeError):
                 verify_checks(req,bad,h)
+    def test_skipped_draft_run_needs_a_fresh_ready_run(self):
+        from scripts.premerge_authorize import verify_checks
+        h="a"*40
+        req=[("lint",1),("mining-audit",1)]
+        skipped=[dict(name=n,app={"id":1},head_sha=h,id=i,status="completed",conclusion="skipped") for i,(n,_) in enumerate(req)]
+        with self.assertRaises(RuntimeError):
+            verify_checks(req,skipped,h)
+        ready=[dict(r,id=r["id"]+10,conclusion="success") for r in skipped]
+        verify_checks(req,skipped+ready,h)
 
 class RulesetTests(unittest.TestCase):
     def test_ruleset_only(self):
