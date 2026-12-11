@@ -72,3 +72,4 @@ Historical coverage is limited by the available original records. October 30–N
 - [2026-12-08](./2026/12/2026-12-08.md) — Stopped-state scoring, claim-level scientific reproduction and the limits of pretraining loss as an agent metric.
 - [2026-12-09](./2026/12/2026-12-09.md) — Memory transfer, swarm visibility, verifier feedback and research output.
 - [2026-12-10](./2026/12/2026-12-10.md) — Independent spec tests, coding-harness cost, held-out improvement and workplace coordination.
+- [2026-12-11](./2026/12/2026-12-11.md) — Search-harness efficiency, coding-agent evidence recall, isolated search tests, supervision load and pixel memory.

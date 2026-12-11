@@ -215,3 +215,4 @@ This is the legacy canonical file-location index. Some entries are now classifie
 
 - [[projects/step-limit-leaderboards]] — Code-state scoring at a hard model-call limit.
 - [[projects/repo2reproduce]] — Agent-assisted paper reproduction under a fixed experimental contract.
+- [[projects/searchevo]] — Locked assessment and layered search-harness improvement.
