@@ -19,3 +19,4 @@ title: Evaluations
 
 - [[evaluations/agent-swarm-visibility]] — Separates early optimization progress, solution diversity and held-out quality under different peer-visibility networks.
 - [[evaluations/gui-pixel-memory]] — Delayed-reveal controls for deciding when screenshots matter.
+- [[evaluations/harnesstax]] — Matched-harness cost and acceptance.

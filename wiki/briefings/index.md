@@ -65,6 +65,8 @@ Historical coverage is limited by the available original records. October 30–N
 
 - [[briefings/2026/12/2026-12-02]] — MultiVerse, algorithm design, AutoSpec, Siren and the pre-silicon Frostbite report.
 
+- [2026-12-03](./2026/12/2026-12-03.md) — Partial recovery: inspectable coding-harness edits.
+- [2026-12-04](./2026/12/2026-12-04.md) — Retrospective: harness cost, trace interpretability and role-specific evaluation.
 - [2026-12-05](./2026/12/2026-12-05.md) — Durable recovery, clarification, real-time team coordination and benchmark validity.
 - [2026-12-06](./2026/12/2026-12-06.md) — Queue authority, runtime recovery, instruction composition, trace continuity and background task lifetime.
 - [2026-12-07](./2026/12/2026-12-07.md) — Simulated search training, render-and-revise ablations, and the scope of kernel verification.
