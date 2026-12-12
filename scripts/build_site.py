@@ -11,6 +11,7 @@ import re
 import sys
 from chatgpt_charts import convert as convert_chatgpt_charts
 from page_navigation import attach_navigation
+from check_briefing_coverage import latest_archived_briefing
 
 try:
     import markdown
@@ -167,8 +168,9 @@ def main():
                       "depth": str(front.get("depth") or "full"), "type": str(front.get("type") or category.rstrip("s")),
                       "body_text": html.unescape(body_text), "html": rendered})
     attach_navigation(pages)
+    latest = latest_archived_briefing(ROOT, {p["id"] for p in pages if p["type"] == "briefing"})
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({"pages": pages}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    OUT.write_text(json.dumps({"pages": pages, "latest_briefing_id": latest}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Indexed {len(pages)} pages into {OUT.relative_to(ROOT)}")
 
 if __name__ == "__main__":
