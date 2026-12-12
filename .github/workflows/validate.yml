@@ -21,6 +21,11 @@ jobs:
           python-version: '3.12'
       - name: Install OpenShelf CLI
         run: python -m pip install git+https://github.com/OpenNorms/openshelf.git
+      - name: Report daily archive coverage (advisory)
+        run: |
+          python scripts/check_briefing_coverage.py > /tmp/briefing-coverage.txt
+          cat /tmp/briefing-coverage.txt
+          { echo "### Daily briefing archive"; echo; cat /tmp/briefing-coverage.txt; } >> "$GITHUB_STEP_SUMMARY"
       - name: Validate AI Frontier frontmatter policy
         run: python scripts/check_frontmatter.py
       - name: Reject article maintenance commentary

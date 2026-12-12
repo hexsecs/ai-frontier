@@ -23,3 +23,15 @@ The home page begins with five question-led reading paths from `wiki/topics/`. T
 The builder derives `outgoing` and `backlinks` from rendered internal article links and exposes validated `related:` navigation. Backlinks preserve reference direction; they do not infer reciprocal scientific relationships. The graph draws a bounded set of these explicit article links, with no invented fallback edges. Unlabelled wiki links use the target page title when available. Generated `docs/data.json` is not committed.
 
 Run `python scripts/editorial_report.py --json` for advisory suggestions about reading-path membership, unlinked canonical mentions and shared sources. Shared citations do not establish duplicate entities. CI publishes the report as an artifact; suggestions do not fail validation or impose link quotas. `scripts/check_links.py` separately enforces valid internal targets, resolvable related navigation and root reachability.
+
+## Daily briefing coverage
+
+Run `python scripts/check_briefing_coverage.py` to list missing dated pages and
+archive links through yesterday in Detroit. Use `--start` and `--end` for a
+specific span. Findings are advisory in validation: an older gap must not
+block a new briefing. This checks source files, not deployments; for a
+published edition use `python -m scripts.verify_briefing_deployment YYYY-MM-DD`.
+
+The homepage selects the newest dated entry that also has a rendered
+briefing. The archive is the source of truth; dates do not need to be
+duplicated in the root knowledge index.
