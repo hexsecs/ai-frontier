@@ -54,6 +54,8 @@ What establishes task success, how reliable is the grader, and when can scores b
 
 [[benchmarks/search-engine-bench]] keeps public development queries separate from a fresh private verification run; validity and compliance gate a continuous search-utility score. By contrast, [[benchmarks/spec2repo]] distinguishes individual test passes from complete delivery. [[evaluations/gui-pixel-memory]] asks whether the injected memory representation was actually necessary before interpreting a screenshot gain.
 
+[[evaluations/harnesstax]] pairs same-model task acceptance with cost across different harnesses, complementing the within-harness interventions in [[case-studies/puq-code-harness-cost]]. An unresolved success difference is not equivalent performance.
+
 ## Physical-control acceptance
 
 [[projects/forceharness]] reports contact-rich real-arm and simulation outcomes under a frozen multimodal model, with fast force regulation inside local tools. Its evidence is task-specific and author-reported; see [[techniques/embodied-and-scientific-agents]] for distinctions between physical and simulated evaluation tiers.

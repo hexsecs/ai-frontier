@@ -4,9 +4,11 @@ title: "Artifact and claim provenance"
 summary: "Trace artifacts and reported claims to prompts, tool outputs and executed checks while keeping provenance distinct from correctness."
 type: technique
 created: 2026-11-14
-updated: 2026-12-03
+updated: 2026-12-11
 depth: full
 sources:
+  - url: https://arxiv.org/html/2612.05953v1
+    retrieved: 2026-12-11
   - url: https://arxiv.org/html/2611.33174v1
     retrieved: 2026-12-03
   - https://arxiv.org/html/2611.09395v1
@@ -33,6 +35,8 @@ Sources: [Tracybot, abstract and architecture](https://arxiv.org/html/2611.09395
 For an auditable result, preserve the requirement or request, the relevant input snapshot, the action/tool invocation, the resulting artifact identity, the claim made about it, and the check that actually ran. Record versions or hashes where later changes would alter interpretation. This chain is a proposed engineering composition of the two designs, not a system evaluated by either study.
 
 Trace capture, artifact identity and claim support answer different questions. A line-to-prompt mapping explains an origin; it does not show that the prompt was correct. An output hash establishes identity relative to recorded bytes; it does not establish scientific validity. A validator-execution receipt establishes that a check ran; the check's adequacy remains a separate question.
+
+[[projects/tracemetis]] adds a human-readable goal outline with links to the raw trace. A helpful outline can shorten the path to an observation, but inferred goals remain hypotheses and cannot establish that an action caused the asserted effect.
 
 ## Version history, rollback and sharing
 

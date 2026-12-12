@@ -4,9 +4,11 @@ title: Delegated authority and revocation
 summary: Explain authority scope, inheritance ceilings and revocation independently of task delegation or model instructions.
 type: concept
 created: '2026-11-16'
-updated: 2026-12-07
+updated: 2026-12-11
 depth: full
 sources:
+  - url: https://arxiv.org/html/2612.03696v1
+    retrieved: 2026-12-11
   - url: https://marinamogilko.co/episode/sHHYVvG_C4Q/
     retrieved: 2026-12-07
   - url: https://arxiv.org/html/2611.13960v2
@@ -38,6 +40,8 @@ A draft is an intermediate artifact, not an authorized external effect. In [[pre
 [[projects/openbot]] puts target resolution, policy evaluation and audit recording before the action ([README](https://raw.githubusercontent.com/CopilotKit/OpenBot/3083c34b0e9153b86c532112bdf0048202e91000/README.md)). Its documented permissive default remains a boundary: having a gateway does not mean the installed policy is restrictive.
 
 [[projects/thunderbolt]] documents reusable provider connections and authorization ([changelog](https://raw.githubusercontent.com/thunderbird/thunderbolt/2f81a4d9897cc92839632137fc7d38fee75ba240/CHANGELOG.md)). Credential reuse is a connector-lifecycle feature, not evidence that its authority model is equivalent to a child-tool ceiling or history-sensitive policy.
+
+[[benchmarks/whos-asking]] separates a plausible diagnosis from role-appropriate evidence and recommendations. A model can find the right issue while speaking for the wrong role. This is evidence about an offline diagnostic contract, not proof that a live system blocks unauthorized actions.
 
 ## Information flow is a separate constraint
 
