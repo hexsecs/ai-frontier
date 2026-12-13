@@ -65,7 +65,7 @@ All figures below are author-reported from the respective project pages; see Evi
 
 **EvoTeam (avg@3; evolution over 16–20 instances per benchmark, then frozen).** Under mixed-benchmark evolution EvoTeam averages **59.58 against Meta-Team's 55.55** (+4.03) and ranks first on all six metrics, while under per-benchmark evolution the margin is a near-tie (+0.55) and EvoTeam loses one benchmark outright. Ablations credit the learned interaction rules with up to +10.00 points (GAIA) and +8.75 (LOCA-Bench) over templates alone, though the full framework is best in only five of six ablation settings.
 
-Failure diagnosis is a separate intervention from retrying. [[evaluations/intervened-partial-replay]] finds that a targeted best-of-five intervention beat a plain partial reroll on its simulated airline setting but not its retail setting. A matching retry budget and an independent final-state check are needed before attributing benefit to diagnosis.
+Failure diagnosis and retry advice are separate interventions. In [[evaluations/intervened-partial-replay]], a tailored instruction improved the simulated airline setting but not retail, compared with retrying at the same diagnosed turns and budget without new advice. To test diagnosis itself, vary the restart turn while holding the advice policy and retry budget fixed and using the same final-state check.
 
 ## Failure modes and bounds
 
