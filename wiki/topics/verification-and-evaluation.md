@@ -56,6 +56,8 @@ What establishes task success, how reliable is the grader, and when can scores b
 
 [[evaluations/harnesstax]] pairs same-model task acceptance with cost across different harnesses, complementing the within-harness interventions in [[case-studies/puq-code-harness-cost]]. An unresolved success difference is not equivalent performance.
 
+[[evaluations/harness-leaderboard]] distinguishes reliable repeated wins from one-off success and documents exclusions that change the ranking without a harness update. [[benchmarks/mini-frontier-lab]] asks a different question: whether a deliverable remains useful when it becomes the next research stage’s actual input. Pin the measurement instrument for time comparisons and grade the full handoff separately from isolated stages.
+
 ## Physical-control acceptance
 
 [[projects/forceharness]] reports contact-rich real-arm and simulation outcomes under a frozen multimodal model, with fast force regulation inside local tools. Its evidence is task-specific and author-reported; see [[techniques/embodied-and-scientific-agents]] for distinctions between physical and simulated evaluation tiers.
