@@ -5,7 +5,7 @@ summary: "Recovery succeeds when repair scope follows the contribution graph, no
 type: technique
 depth: deep
 created: 2026-11-02
-updated: 2026-11-17
+updated: 2026-12-13
 related: [projects/dittany, projects/repairs-for-whom, projects/dynarev, projects/envos, projects/evoteam, concepts/information-content-dominance, concepts/scoped-assurance]
 sources:
   - url: https://arxiv.org/abs/2610.42144
@@ -64,6 +64,8 @@ All figures below are author-reported from the respective project pages; see Evi
 **EnvOS (small preregistered paired blocks).** In clinic booking with Claude Opus 5, success ran **0/16 with nothing shown at review, 2/16 with a reminder-plus-link cue, and 15/16 with the current value shown** (primary contrast net +0.81). In insurance claims, Sonnet 5 met the full endpoint on 1/10 without the current-policy panel and 9/10 with it. The agent-initiated path barely exists: only 1 of 16 cued trajectories followed the supplied link to check the source.
 
 **EvoTeam (avg@3; evolution over 16–20 instances per benchmark, then frozen).** Under mixed-benchmark evolution EvoTeam averages **59.58 against Meta-Team's 55.55** (+4.03) and ranks first on all six metrics, while under per-benchmark evolution the margin is a near-tie (+0.55) and EvoTeam loses one benchmark outright. Ablations credit the learned interaction rules with up to +10.00 points (GAIA) and +8.75 (LOCA-Bench) over templates alone, though the full framework is best in only five of six ablation settings.
+
+Failure diagnosis and retry advice are separate interventions. In [[evaluations/intervened-partial-replay]], a tailored instruction improved the simulated airline setting but not retail, compared with retrying at the same diagnosed turns and budget without new advice. To test diagnosis itself, vary the restart turn while holding the advice policy and retry budget fixed and using the same final-state check.
 
 ## Failure modes and bounds
 

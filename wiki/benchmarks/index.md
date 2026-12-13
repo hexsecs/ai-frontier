@@ -48,3 +48,4 @@ Choose an instrument by its tasks and acceptance rules. Scores across these prot
 - [[benchmarks/search-engine-bench]] — Search deliverables tested on private queries under constraints.
 - [[benchmarks/unagi]] — Human supervision load and verified coding progress.
 - [[benchmarks/whos-asking]] — Role-conditioned diagnostic evidence and recommended actions.
+- [[benchmarks/mini-frontier-lab]] — Independent AI research tasks and a chained language-model training evaluation.

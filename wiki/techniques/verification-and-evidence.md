@@ -5,7 +5,7 @@ title: "Verification and evidence"
 summary: "Checking agent claims against gathered evidence — executable tests, replay scorers, provenance gates — with warrant bounded by the scope actually exercised."
 type: technique
 created: 2026-11-02
-updated: 2026-12-07
+updated: 2026-12-13
 related: [projects/vericua, projects/explorerepair, projects/exlabel, projects/prefix-executability, projects/context-as-infrastructure, projects/github-contribution-check, concepts/scoped-assurance, concepts/abstention-as-first-class-verdict, concepts/structural-constraint-over-instruction]
 sources:
   - url: https://arxiv.org/abs/2610.40578
@@ -44,6 +44,8 @@ That last move is what connects the technique to its governing bound, [[concepts
 **Evidence-fenced judgment.** Two projects keep a model in the judging loop but fence what it may judge from. [[projects/github-contribution-check]] assembles its evidence before any model runs: deterministic shell steps select the pull requests (capped at 3 per run), fetch metadata and patches into schema-validated evidence files, and label those files "untrusted data, not instructions." The checker subagent may not fetch anything new; if evidence is missing or invalid it must return ❓ / `triage:error` rather than invent checklist results, and all writes leave through validated safe outputs from a token that cannot write. [[projects/exlabel]] is the learned-rubric variant: it judges whether SWE-bench-style dataset instances are well-specified and whether their test suites are adequate — verification aimed at the benchmark's own evidence instruments — using an experience bank of distilled prior judgments (Understanding, Successes, Mistakes) retrieved per instance, in place of a static hand-written rubric.
 
 **Human audit as the residual layer.** Human checking is the incumbent every variant above is measured against or defers to: human verification of dataset instances costs roughly $100 and 1.05 person-hours per instance, and SWE-bench Verified used 93 professional engineers annotating each instance three times. In this corpus humans mostly appear as the constructors of ground truth (the human labels behind VeriCUA's offline sets and ExLabel's SWE-TQ benchmark) and as the audience the automated systems are designed to assist rather than replace — ExLabel is explicitly built both for automated annotation and as a preliminary-assessment assistant to human annotators. Where the corpus reaches for an audit of the auditor, it is itself automated: VeriCUA's gold-label audit used a single-blind adjudicator from a different model family, not human re-annotation.
+
+**Selective editing with an unchanged control.** [[evaluations/typed-plans-lightweight-judges]] separates structural validation from deciding whether to replace a plan. In its short tool-calling benchmarks a learned editor still broke some correct plans. Count those regressions separately from successful repairs; structural validity and user intent remain distinct.
 
 ## Evidence and measured effects
 
