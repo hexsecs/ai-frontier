@@ -76,3 +76,7 @@ What establishes task success, how reliable is the grader, and when can scores b
 [[projects/autospec]] illustrates a bounded example of [[concepts/scoped-assurance]]. The translator can also be part of the assurance boundary. AutoSpec's floating-point retargeting preserves computational structure while replacing the selected operations' semantics. A verified Lean theorem is therefore bounded by the retargeted numerical model, not the corresponding Rust machine execution. Specify the semantic bridge separately before promoting that proof to a machine-level assurance claim.
 
 [[benchmarks/multiverse]] illustrates a bounded example of [[techniques/evaluation-and-simulation]]. A reproducible service simulator can separate a successful write from an agent claim of completion while keeping provider outages out of the same error bucket. MultiVerse combines state assertions with steering and clarification tests; those scores apply to its implemented endpoints and should not be read as accuracy on live services.
+
+### Does the tool catalog cover the job?
+
+[[case-studies/agentic-task-ecosystem]] distinguishes a published tool, an intermediate operation, and a tool that claims to cover a complete occupational task. The study measures catalog supply, not execution. For a deployment, check whether the authorized tools can be composed into the requested result and grade that result independently.
