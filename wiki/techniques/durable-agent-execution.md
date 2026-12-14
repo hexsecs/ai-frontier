@@ -4,9 +4,10 @@ title: "Durable agent execution"
 summary: "Persist execution state, classify interrupted effects and reconcile retries without assuming exactly-once external actions."
 type: technique
 created: 2026-11-14
-updated: 2026-12-06
+updated: 2026-12-14
 depth: full
 sources:
+  - https://github.com/use-agent-os/agent-os/releases/tag/v2026.12.13
   - https://raw.githubusercontent.com/rivet-dev/agents/21c248b1d1d8c3a9d6c1cc7b85531a4a2d0e5c50/docs/content/guides/durable-ai-agents.mdx
   - https://raw.githubusercontent.com/openma-ai/open-managed-agents/d45d7dc194187130bbdd375261d2e6e3c064f812/README.md
   - https://raw.githubusercontent.com/agentclientprotocol/agent-client-protocol/4aab69b4e6bcb53965ff5b1141d2f04a62a25c6c/CHANGELOG.md
@@ -61,6 +62,8 @@ Persist the call identity and relevant intent before dispatch. Preserve the retu
 ## Limits and counterexamples
 
 A persisted transcript can coexist with an unrecorded remote mutation. A destination that ignores idempotency keys can duplicate effects even when the caller reuses the same key. An interrupted tool may have partially completed. Read-only replay is safe only within the declared effect model. The documented designs do not establish universal exactly-once execution or reliability across every tool integration. Use [[concepts/scoped-assurance]] when stating the tested boundary.
+
+**Compatibility is separate from persistence.** In the [v2026.12.13 release](https://github.com/use-agent-os/agent-os/releases/tag/v2026.12.13#upgrade-notes), [[projects/agentos]] documents preservation of chats, pins and transcripts while removing shared Projects context and its entry points. A recovery test that passes when history remains readable can therefore miss an unavailable dependency. For upgrade tests, probe shared-context recall and workflow entry points as well as record survival. The release notes do not establish a crash-recovery result.
 
 ## Proposed experiment
 

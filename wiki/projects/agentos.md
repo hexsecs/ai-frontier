@@ -4,9 +4,10 @@ title: "AgentOS"
 summary: "Local-first Python agent runtime with one gateway, an on-device model router, a deterministic sandbox policy and crash recovery with read-only resumes."
 type: project
 created: 2026-11-09
-updated: 2026-11-16
+updated: 2026-12-14
 depth: deep
 sources:
+  - https://github.com/use-agent-os/agent-os/releases/tag/v2026.12.13
   - https://github.com/use-agent-os/agent-os/blob/main/RELEASES.md
   - https://raw.githubusercontent.com/use-agent-os/agent-os/main/RELEASES.md
   - https://raw.githubusercontent.com/use-agent-os/agent-os/main/README.md
@@ -39,6 +40,8 @@ AgentOS is a local-first agent runtime published as the Apache-2.0 Python distri
 The product is an end-user agent: one local gateway, a signed macOS desktop app, a web UI, a CLI and chat-channel adapters, plus a "Pilot Router" that classifies each message on-device and routes it to the cheapest capable model. The README's own framing is "local-first agentic trading, minimum tokens", and a large share of the released surface is crypto-trading — wallets, swaps, DCA mandates, stop-loss and take-profit triggers, a Markets tab. The repository also states that AgentOS "is built on OpenSquilla (Apache-2.0) and influenced by OpenClaw and Hermes Agent".
 
 Maturity signals visible in the tree: a large Python package with its own SQL migration series (`migrations/V001__initial_schema.py` through `V015__subagent_wakes.py`), separate TypeScript front ends (`frontend/`, `desktop/`), a Python wheel plus desktop release workflows, and a CI job that lints, type-checks and tests. `pyproject.toml` documents a dependency upper-bound policy that `tests/test_packaging/test_pyproject_invariants.py` is said to recompute from `uv.lock`, so a drifting bound fails CI. No inspected file reports a measured success rate, latency or reliability figure for any agent behaviour; the only quantitative material available is release-note text and README prose.
+
+**Upgrade boundary (v2026.12.13).** The [maintainer release notes](https://github.com/use-agent-os/agent-os/releases/tag/v2026.12.13#upgrade-notes) distinguish saved chats, pins and transcripts from shared Projects context: the upgrade retains the former but removes project grouping and shared knowledge. The Projects CLI, tools and RPC methods are removed. Check both data retention and project-dependent automation in a disposable migration; a readable transcript does not prove that the same cross-chat context or entry points remain available. This is documented behavior, not an independently tested migration. See [[techniques/durable-agent-execution]] for the related distinction between persisted artifacts and resumable execution.
 
 ## Mechanism
 
