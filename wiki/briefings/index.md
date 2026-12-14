@@ -76,3 +76,4 @@ Historical coverage is limited by the available original records. October 30–N
 - [2026-12-10](./2026/12/2026-12-10.md) — Independent spec tests, coding-harness cost, held-out improvement and workplace coordination.
 - [2026-12-11](./2026/12/2026-12-11.md) — Search-harness efficiency, coding-agent evidence recall, isolated search tests, supervision load and pixel memory.
 - [2026-12-13](./2026/12/2026-12-13.md) — Chained research tasks, comparable coding evaluations, targeted replay and selective review.
+- [2026-12-14](./2026/12/2026-12-14.md) — Learned workflow dependencies, published MCP tool coverage, and agent context across upgrades.

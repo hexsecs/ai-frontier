@@ -54,3 +54,7 @@ The retention section of [[techniques/agent-skills-and-memory]] distinguishes re
 [[projects/dual-polarity-memory]] illustrates a bounded example of [[techniques/agent-skills-and-memory]]. A successful episode can contain failed subtasks, and a failed episode can contain a useful procedure. DualPM derives lessons from local outcomes instead of classifying each whole trace. Its author-reported coverage and efficiency results motivate retaining those two outcomes as separate metrics when testing a bounded memory store.
 
 [[projects/agentic-harness-engineering]] illustrates a bounded example of [[concepts/improvement-lives-in-external-state]]. Versioned harness components can carry improvements without weight changes, but independent evidence must cover combinations of edits. In AHE the authors report that individual component effects were not additive and that the predictor missed regressions; auditability of edits does not by itself improve regression recall.
+
+### Which parts of a procedure are worth remembering?
+
+[[evaluations/reusable-partial-order-skills]] distinguishes an observed sequence from dependencies that apply across executions. A repeated upstream action can invalidate downstream results without changing the reusable procedure. The measured token savings are for an executor that also has prepared API templates and policy rules, so compare learned and hand-written graphs with those held constant.

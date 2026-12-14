@@ -23,3 +23,5 @@ title: Evaluations
 - [[evaluations/harness-leaderboard]] — Cross-harness coding comparisons and repeated reliability under versioned scoring.
 - [[evaluations/intervened-partial-replay]] — Offline trajectory repair versus unassisted suffix rerolls.
 - [[evaluations/typed-plans-lightweight-judges]] — Typed tool plans and the benefit and harm of selective editing.
+
+- [[evaluations/reusable-partial-order-skills]] — Learned workflow dependencies and online execution cost in synthetic Retail.
