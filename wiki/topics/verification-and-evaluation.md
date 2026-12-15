@@ -80,3 +80,7 @@ What establishes task success, how reliable is the grader, and when can scores b
 ### Does the tool catalog cover the job?
 
 [[case-studies/agentic-task-ecosystem]] distinguishes a published tool, an intermediate operation, and a tool that claims to cover a complete occupational task. The study measures catalog supply, not execution. For a deployment, check whether the authorized tools can be composed into the requested result and grade that result independently.
+
+### Did the agent fail, or did its search backend?
+
+[[benchmarks/evidencequest]] pairs frozen retrieval with a live run. Use its design to distinguish a stable capability estimate from the complete service outcome.

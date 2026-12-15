@@ -53,3 +53,7 @@ Use [[concepts/scoped-assurance]] to bound recovery claims. The crash-injection 
 [[projects/holon]] and [[projects/copilot-sdk]] illustrate separate runtime concerns: recovery-before-dispatch and parent/subagent idle-event ordering. Neither release proves remote-effect reconciliation; [[techniques/durable-agent-execution]] explains the different failure windows.
 
 [[presentations/next-new-thing-open-source-tools|The Next New Thing’s workspace examples]] illustrate a complementary choice: put design intent in a reusable file and run experiments away from the daily workstation. Neither a portable brief nor a disposable machine certifies that an external effect succeeded or was undone.
+
+### Who controls acceptance during controller search?
+
+[[projects/acta-controller-tuning]] separates the editable controller from the fixed evaluator. The example is simulation-bound; it motivates checking that a successful candidate cannot redefine its own acceptance test.

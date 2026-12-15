@@ -58,3 +58,7 @@ The retention section of [[techniques/agent-skills-and-memory]] distinguishes re
 ### Which parts of a procedure are worth remembering?
 
 [[evaluations/reusable-partial-order-skills]] distinguishes an observed sequence from dependencies that apply across executions. A repeated upstream action can invalidate downstream results without changing the reusable procedure. The measured token savings are for an executor that also has prepared API templates and policy rules, so compare learned and hand-written graphs with those held constant.
+
+### What did compression remove?
+
+[[evaluations/context-compression-evidence-retention]] checks whether decisive evidence survives before grading answers. Use both measures when a valid paraphrase could evade exact matching or a correct answer could conceal missing evidence.

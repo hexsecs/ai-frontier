@@ -217,3 +217,5 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/repo2reproduce]] — Agent-assisted paper reproduction under a fixed experimental contract.
 - [[projects/searchevo]] — Locked assessment and layered search-harness improvement.
 - [[projects/tracemetis]] — Goal-based trace navigation with raw-event anchors.
+
+- [[projects/acta-controller-tuning]] — Controller search under a fixed evaluation pipeline.
