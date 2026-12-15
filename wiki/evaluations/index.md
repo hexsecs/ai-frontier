@@ -25,3 +25,5 @@ title: Evaluations
 - [[evaluations/typed-plans-lightweight-judges]] — Typed tool plans and the benefit and harm of selective editing.
 
 - [[evaluations/reusable-partial-order-skills]] — Learned workflow dependencies and online execution cost in synthetic Retail.
+
+- [[evaluations/context-compression-evidence-retention]] — Separating retained evidence from one-turn answers.

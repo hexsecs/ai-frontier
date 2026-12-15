@@ -5,9 +5,10 @@ title: "Closed-loop instrument and simulation execution"
 summary: "Agents acting on instruments and physical systems, where feedback arrives as measurement, actions carry real cost, and evidence tiers bound every claim."
 type: technique
 created: 2026-11-02
-updated: 2026-11-25
+updated: 2026-12-15
 related: [projects/auctopus, projects/hera, projects/bioagent, projects/molrsi, projects/tinyastral, concepts/validation-tier-gap, concepts/capability-locus, concepts/improvement-lives-in-external-state]
 sources:
+  - https://arxiv.org/html/2612.22550v1
   - url: https://arxiv.org/abs/2610.40589
     retrieved: 2026-11-02
   - url: https://arxiv.org/abs/2610.39074
@@ -63,6 +64,8 @@ All results below are **author-reported**; none has an independent replication. 
 **Offline and simulation tiers.** HERA's replay study — 300 offline replays in which the fan is designed but never measured — found a pooled +0.43 P(call) gain from the full corpus: real evidence, at the design tier. TinyAstral's simulation results are the locus decomposition [[concepts/capability-locus]] rests on: harness evolution alone moved the frozen teacher from 33.4% to 63.6% strict success on RoboTwin; the same harness lifted a planner it was never evolved around by +30.6 points; distillation added +21.6 points within the final harness; and removing the teacher's reasoning text cost up to −19.3 points. GARDEN's frozen reward program transferred unchanged to held-out scenarios (+58.2% and +52.5% relative return in Overcooked; SMAX win rates 27.3% → 96.1% and 74.6% → 83.6%) — at the simulation tier throughout.
 
 **Cross-cutting effect.** In every system here that ran the ablation, the gain lived in external state — HERA's corpus, BioAgent's skill library, TinyAstral's harness, MoLRSI's memory stores — with the model's weights frozen or incidental. That is [[concepts/improvement-lives-in-external-state]], and this domain supplies some of its strongest exhibits: physical settings force the artifact — a protocol, a library, a harness — to exist before the run starts.
+
+**Separate design feedback from acceptance.** [[projects/acta-controller-tuning]] keeps scenario evaluation outside the controller-edit loop ([§§4–5](https://arxiv.org/html/2612.22550v1)). The selected cube policy is a simulated result from one search per arm; holding acceptance fixed improves interpretability without establishing cross-seed or physical-system reliability.
 
 ## Failure modes and bounds
 

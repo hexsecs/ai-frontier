@@ -5,9 +5,10 @@ title: "Evaluation and simulation"
 summary: "How this corpus evaluates agents — benchmark construction, trajectory scoring, adversarial testing, instrument audits — and the lenses that discount its scores."
 type: technique
 created: 2026-11-02
-updated: 2026-12-07
+updated: 2026-12-15
 related: [projects/seq-k, projects/webanything, projects/codespecweave, projects/intent-loss-in-smart-contract-synthesis, projects/angler, projects/pre-crime-for-agents, projects/vericua, projects/envos, concepts/evaluator-circularity, concepts/ground-truth-fallibility, concepts/protocol-relative-scores, concepts/comparator-construction-shapes-margins, concepts/validation-tier-gap]
 sources:
+  - https://arxiv.org/html/2612.16826v1
   - url: https://architectlabs.com/blog/frostbite
     retrieved: 2026-12-03
   - url: https://arxiv.org/html/2611.37957v1
@@ -78,6 +79,8 @@ Everything below is **author-reported** from single-team preprints; the pattern 
 [[benchmarks/multiverse]] ([preprint](https://arxiv.org/html/2611.37957v1)): A reproducible service simulator can separate a successful write from an agent claim of completion while keeping provider outages out of the same error bucket. MultiVerse combines state assertions with steering and clarification tests; those scores apply to its implemented endpoints and should not be read as accuracy on live services.
 
 **Testing transfer and isolating feedback.** [[projects/dr-tulu2]] holds training questions fixed across simulated and live search, then compares both on the same live assessments; this supplies a measured transfer case rather than treating a simulation score as live evidence. [[projects/codingdino]] varies access to render feedback and model training in separate comparisons, helping distinguish what a harness supplies from what trained weights retain. Its render metrics do not establish program editability.
+
+**Freeze retrieval to locate environment failure.** [[benchmarks/evidencequest]] uses a frozen snapshot beside live runs; the pooled local/live gap in its paired sample came from runs classified as search-degraded ([§4.3](https://arxiv.org/html/2612.16826v1)). Report live results as well as offline scores: the snapshot removes a service dependency from the measurement, not from production.
 
 ## Failure modes and bounds
 
