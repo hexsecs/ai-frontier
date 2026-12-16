@@ -5,9 +5,10 @@ title: "Agent skills and memory"
 summary: "Agent memory spans retrieved history, reusable procedures, learned file operations and deletion controls; admission and transfer bound the evidence."
 type: technique
 created: 2026-11-02
-updated: 2026-12-15
+updated: 2026-12-16
 related: [projects/coding-agent-memory-post-training-ii, projects/skillcompiler, projects/karma, projects/filingloop, projects/context-as-infrastructure, projects/clingex, projects/security-impact-of-coding-agent-memory-files, concepts/improvement-lives-in-external-state, concepts/capability-locus, projects/just-in-time-agent-memory, projects/lifelong-materials-agent-memory]
 sources:
+  - https://arxiv.org/html/2612.22969v1
   - https://arxiv.org/html/2612.22551v1
   - https://arxiv.org/html/2612.17451v1
   - url: https://huggingface.co/blog/recall-eval
@@ -152,3 +153,7 @@ Semantic memory objects have different failure modes: instructions require autho
 ## Executable sensorimotor skill retention
 
 [[projects/aspire-robotics]] ([repository](https://github.com/NVlabs/ASPIRE)) refines executable sensorimotor skills rather than model weights. A stored skill is an independently inspectable improvement artifact, but benchmark success does not establish transfer or regression freedom. Compare frozen and refined skill repositories under held-out simulation tasks, tracking cost and failed previously solved tasks.
+
+### Delayed feedback on production procedures
+
+[[projects/skillrefiner]] checks repairs against historical traces before merging them into a skill ([preprint](https://arxiv.org/html/2612.22969v1), §2). It does not replay tasks during refinement. For PR review, the held-out score instead uses developer revisions as a delayed proxy, so a supported trace-level correction need not imply fewer missed defects. Contrast this with a frozen executable acceptance suite.

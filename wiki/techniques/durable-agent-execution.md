@@ -4,9 +4,10 @@ title: "Durable agent execution"
 summary: "Persist execution state, classify interrupted effects and reconcile retries without assuming exactly-once external actions."
 type: technique
 created: 2026-11-14
-updated: 2026-12-14
+updated: 2026-12-16
 depth: full
 sources:
+  - https://github.com/microsoft/agent-framework/releases/tag/python-1.28.0
   - https://github.com/use-agent-os/agent-os/releases/tag/v2026.12.13
   - https://raw.githubusercontent.com/rivet-dev/agents/21c248b1d1d8c3a9d6c1cc7b85531a4a2d0e5c50/docs/content/guides/durable-ai-agents.mdx
   - https://raw.githubusercontent.com/openma-ai/open-managed-agents/d45d7dc194187130bbdd375261d2e6e3c064f812/README.md
@@ -79,3 +80,5 @@ The primary documents above were read on November 14, 2026; their mechanisms wer
 ## Recovery barriers and observable lifecycle ordering
 
 [[projects/holon]] documents a November 21 recovery-before-dispatch barrier and bounded event/payload admission ([v0.60.0](https://github.com/holon-run/holon/releases/tag/v0.60.0)). [[projects/copilot-sdk]] documents a different boundary: fixing an event race where a parent session's idle notification preceded the assistant idle event after background-subagent completion ([preview.4](https://github.com/microsoft/copilot-sdk/releases/tag/v2.0.2-preview.4)). A recovery barrier constrains when *new work starts*; event ordering constrains what *observers can infer*. Neither guarantees that an earlier remote effect was applied once. For a paired fault test, inject a crash before a persisted result and independently delay child completion; score duplicate dispatch, unresolved writes, misleading idle status and final acceptance separately. Both release claims are maintainer-documented, not independently reproduced.
+
+[[projects/microsoft-agent-framework-python-123]] adds a replay completeness check: its [Python 1.28.0 release](https://github.com/microsoft/agent-framework/releases/tag/python-1.28.0) rejects incomplete stateless native-search history and separately preserves recorded completions on same-session retries. This suggests separate tests for input reconstruction, reuse of recorded results, and reconciliation when the external effect is not recorded.

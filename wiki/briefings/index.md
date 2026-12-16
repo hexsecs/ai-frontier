@@ -79,3 +79,5 @@ Historical coverage is limited by the available original records. October 30–N
 - [2026-12-14](./2026/12/2026-12-14.md) — Learned workflow dependencies, published MCP tool coverage, and agent context across upgrades.
 
 - [2026-12-15](./2026/12/2026-12-15.md) — Evidence under compression, live search confounders, and fixed controller acceptance.
+
+- [2026-12-16](./2026/12/2026-12-16.md) — Replay fidelity, learning review skills from delayed feedback, and paired computer-use interfaces.

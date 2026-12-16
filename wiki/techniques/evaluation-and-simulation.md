@@ -5,9 +5,10 @@ title: "Evaluation and simulation"
 summary: "How this corpus evaluates agents — benchmark construction, trajectory scoring, adversarial testing, instrument audits — and the lenses that discount its scores."
 type: technique
 created: 2026-11-02
-updated: 2026-12-15
+updated: 2026-12-16
 related: [projects/seq-k, projects/webanything, projects/codespecweave, projects/intent-loss-in-smart-contract-synthesis, projects/angler, projects/pre-crime-for-agents, projects/vericua, projects/envos, concepts/evaluator-circularity, concepts/ground-truth-fallibility, concepts/protocol-relative-scores, concepts/comparator-construction-shapes-margins, concepts/validation-tier-gap]
 sources:
+  - https://arxiv.org/html/2612.22981v1
   - https://arxiv.org/html/2612.16826v1
   - url: https://architectlabs.com/blog/frostbite
     retrieved: 2026-12-03
@@ -127,3 +128,7 @@ Measurements are attributed to their authors or vendors at the point of use. The
 The [[benchmarks/vthinker-vtbench-dataset-correction]] disclosure illustrates a mismatch between the public dataset export and the artifact reportedly used for experiments. This is an **artifact-identity** failure; it should not be conflated with wrong reference labels ([[concepts/ground-truth-fallibility]]) or changes in scoring convention ([[concepts/protocol-relative-scores]]). A complete benchmark result identifies: immutable dataset revision and per-subset digest, task inclusion/exclusion rules, grader source/version and configuration, model and harness versions, tool/environment snapshot, seeds and attempt budget, and aggregation script. Where artifacts cannot be pinned, label comparisons provisional.
 
 **Proposed correction-case audit:** Obtain the original and corrected public exports if both become available, hash and diff records, classify label/content/split changes, rerun a fixed baseline under the original grader and a pinned grader, and report score differences by cause. Until corrected artifacts and matching experimental configuration are available, do not infer a numerical effect from the notice alone. This audit has not been run.
+
+### Matched goals do not make interfaces interchangeable
+
+[[benchmarks/screenplay-computer-use]] changes observations and action affordances together while preserving matched goals and native outcome verification ([preprint](https://arxiv.org/html/2612.22981v1), Table 4). Rankings and task-level outcomes move differently. Report paired disagreements before attributing the gap to visual grounding alone.

@@ -57,3 +57,7 @@ Use [[concepts/scoped-assurance]] to bound recovery claims. The crash-injection 
 ### Who controls acceptance during controller search?
 
 [[projects/acta-controller-tuning]] separates the editable controller from the fixed evaluator. The example is simulation-bound; it motivates checking that a successful candidate cannot redefine its own acceptance test.
+
+### Can this history actually be replayed?
+
+[[projects/microsoft-agent-framework-python-123]] distinguishes complete stateless replay inputs from reuse of completed tool results on retry. Neither alone certifies an external effect whose acknowledgment was lost.

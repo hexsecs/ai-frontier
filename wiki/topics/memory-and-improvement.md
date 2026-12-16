@@ -62,3 +62,7 @@ The retention section of [[techniques/agent-skills-and-memory]] distinguishes re
 ### What did compression remove?
 
 [[evaluations/context-compression-evidence-retention]] checks whether decisive evidence survives before grading answers. Use both measures when a valid paraphrase could evade exact matching or a correct answer could conceal missing evidence.
+
+### What if outcome feedback arrives after the task?
+
+[[projects/skillrefiner]] learns from recurring trace patterns, including changes developers made before merging. Read its holdout protocol to see why an edit-based score is not a substitute for human defect labels.
