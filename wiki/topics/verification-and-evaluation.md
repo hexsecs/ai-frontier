@@ -84,3 +84,7 @@ What establishes task success, how reliable is the grader, and when can scores b
 ### Did the agent fail, or did its search backend?
 
 [[benchmarks/evidencequest]] pairs frozen retrieval with a live run. Use its design to distinguish a stable capability estimate from the complete service outcome.
+
+### Will the ranking survive a new interface?
+
+[[benchmarks/screenplay-computer-use]] preserves matched game goals and outcome checks but changes both observation and action. Inspect paired disagreements before extrapolating from a text or GUI ranking.

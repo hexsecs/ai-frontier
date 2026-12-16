@@ -219,3 +219,5 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/tracemetis]] — Goal-based trace navigation with raw-event anchors.
 
 - [[projects/acta-controller-tuning]] — Controller search under a fixed evaluation pipeline.
+
+- [[projects/skillrefiner]] — Refines skills from clusters of historical traces and delayed outcomes.

@@ -51,3 +51,5 @@ Choose an instrument by its tasks and acceptance rules. Scores across these prot
 - [[benchmarks/mini-frontier-lab]] — Independent AI research tasks and a chained language-model training evaluation.
 
 - [[benchmarks/evidencequest]] — Frozen versus live search on numeric evidence chains.
+
+- [[benchmarks/screenplay-computer-use]] — Pairs graphical and symbolic interaction on matched game tasks.

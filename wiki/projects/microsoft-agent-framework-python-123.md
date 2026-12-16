@@ -4,9 +4,10 @@ title: "Microsoft Agent Framework Python 1.23"
 summary: "SDK release fixes atomic memory writes, completion waits, nested stream cleanup and MCP connection recovery."
 type: project
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-16
 depth: full
 sources:
+  - https://github.com/microsoft/agent-framework/releases/tag/python-1.28.0
   - https://github.com/microsoft/agent-framework/releases
 ---
 
@@ -25,3 +26,7 @@ Maintainer release notes; no independent crash-recovery or exactly-once external
 ## Proposed bounded experiment
 
 On 20 disposable workflows, interrupt writes and nested streams, then compare durable records, lost events and externally verified effects. No experiment is reported as executed here.
+
+## Replay and retry in Python 1.28.0
+
+Microsoft's [December 15 release](https://github.com/microsoft/agent-framework/releases/tag/python-1.28.0) documents stateless OpenAI Responses replay of native file and web searches. It rejects histories lacking the associated encrypted reasoning instead of dropping search calls. The maintainers also document saving completed tool results after a failed run and pairing them with their calls, including during streaming. Stateless input validity and same-session retry are distinct; neither establishes that unrecorded remote mutations are safe to repeat. See [[techniques/durable-agent-execution]].
