@@ -50,3 +50,7 @@ Which actions may an agent take, where is that boundary enforced, and what happe
 [[projects/browsentic]] reuses an authenticated browser through agent CLI and optional MCP routes. Session reuse does not establish authorization for each action; compare [[techniques/secure-agent-operations]].
 
 [[projects/coding-agent-instruction-adherence]] motivates testing observable instruction compliance rather than assuming persistent policy text is enforced. Compare [[concepts/structural-constraint-over-instruction]] and the hardware acceptance limits discussed in [[projects/dr-rtl]]; neither behavioral compliance nor timing improvement establishes security enforcement.
+
+### What can an external workflow caller do?
+
+[[projects/dify-agent-workflows]] separates workflow launch and cancellation from backend credentials and tool limits. Check each boundary against a mock effect.
