@@ -4,13 +4,15 @@ title: Deterministic workflow reuse
 summary: Compare selective compilation, applicability-conditioned procedures and recorded replay without assuming equivalent effects.
 type: technique
 created: '2026-11-16'
-updated: '2026-11-16'
+updated: 2026-12-17
 depth: full
 sources:
-- https://arxiv.org/html/2610.39508v1
-- https://arxiv.org/html/2611.06039
-- https://arxiv.org/html/2611.01840
-- https://github.com/vercel-labs/agent-browser/releases/tag/v0.42.0
+  - url: https://arxiv.org/html/2612.25152v1
+    retrieved: 2026-12-17
+  - https://arxiv.org/html/2610.39508v1
+  - https://arxiv.org/html/2611.06039
+  - https://arxiv.org/html/2611.01840
+  - https://github.com/vercel-labs/agent-browser/releases/tag/v0.42.0
 ---
 
 # Deterministic workflow reuse
@@ -47,3 +49,5 @@ Proposed test: compare live model planning, reused validated procedures and proc
 [[projects/agent-behavior-as-code]] ([October 4 paper](https://arxiv.org/abs/2610.04824)) uses a model to write or revise symbolic programs whose inputs remain unbound until execution. Repeated tasks can rebind parameters and run under deterministic control flow, with model calls retained at specified reasoning points. The authors describe variant tests that reject parameters which fail to influence execution, plus regression checks before editing a stored procedure. This differs from recorded browser-flow replay, which reuses observed action sequences, and from compile-then-execute browser isolation, which restricts access to untrusted live content. Those distinctions do not imply a head-to-head performance ranking.
 
 The authors report 71.9% versus 47.4% Pass^4 on telecom tasks and 98.3% versus 97.3% on GSM-Symbolic; the same report notes that one-off WorkArena tasks cost more. Deterministic execution preserves the program's control flow, not correctness of its assumptions, tool side effects or applicability to new tasks. Test changed-input behavior, previously accepted cases, external effects and one-off overhead before admitting a reusable procedure.
+
+[[projects/rsigraph]] gives the learned planning policy a fixed action vocabulary while deterministic code checks node and edge preservation ([preprint](https://arxiv.org/html/2612.25152v1), §3). Check invariants and answer quality separately; the former is not sufficient for the latter.

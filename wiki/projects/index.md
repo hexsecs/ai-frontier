@@ -221,3 +221,7 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/acta-controller-tuning]] — Controller search under a fixed evaluation pipeline.
 
 - [[projects/skillrefiner]] — Refines skills from clusters of historical traces and delayed outcomes.
+
+- [[projects/sakana-code]] — Open coding harness and matched-model evaluation.
+- [[projects/rsigraph]] — Bounded plan selection over fixed graph operations.
+- [[projects/dify-agent-workflows]] — Workflow invocation, run controls and service admission.

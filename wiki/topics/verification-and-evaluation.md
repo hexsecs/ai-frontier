@@ -88,3 +88,7 @@ What establishes task success, how reliable is the grader, and when can scores b
 ### Will the ranking survive a new interface?
 
 [[benchmarks/screenplay-computer-use]] preserves matched game goals and outcome checks but changes both observation and action. Inspect paired disagreements before extrapolating from a text or GUI ranking.
+
+### Is the comparison measuring the harness?
+
+[[projects/sakana-code]] varies the harness at matched model and effort settings. Compare results by suite and check that network isolation is identical before interpreting the mean.
