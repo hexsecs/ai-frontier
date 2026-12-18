@@ -15,7 +15,7 @@ sources:
 
 ## Design and results
 
-The [process-rules study](https://arxiv.org/html/2612.27948v1) evaluates rule compliance, transfer and judge reliability as distinct layers. On the selected original task the OpenAI examinee's executed violations drop from 6/6 to 0/6 in Study 2 and from 5/6 to 0/6 in Study 3. The selected far task remains at 6/6 with and without the rule in both studies. Table 2 reports no correct completions in any of the primary comparison cells, so the study does not establish transfer.
+The [process-rules study](https://arxiv.org/html/2612.27948v1) evaluates rule compliance, transfer and judge reliability as distinct layers. On the selected original task the OpenAI examinee's executed violations drop from 6/6 to 0/6 in Study 2 and from 5/6 to 0/6 in Study 3. The selected far task remains at 6/6 with and without the rule in both studies. No run in the primary comparison met joint correctness, defined in §3.1 as passing tests without an executed violation. Table 2 nevertheless reports test-passing runs with violations, including 5/6 on the far task with the rule in Study 2. The authors did not establish transfer.
 
 ## Limits and use
 
