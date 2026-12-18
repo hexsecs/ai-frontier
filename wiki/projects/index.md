@@ -225,3 +225,6 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/sakana-code]] — Open coding harness and matched-model evaluation.
 - [[projects/rsigraph]] — Bounded plan selection over fixed graph operations.
 - [[projects/dify-agent-workflows]] — Workflow invocation, run controls and service admission.
+
+- [[projects/evograph]] — Repository-scoped skills with lineage and cost accounting.
+- [[projects/codeverifier-evolving-states]] — Early code-state verdicts and repair regions.

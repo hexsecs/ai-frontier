@@ -5,9 +5,13 @@ title: "Verification and evidence"
 summary: "Checking agent claims against gathered evidence — executable tests, replay scorers, provenance gates — with warrant bounded by the scope actually exercised."
 type: technique
 created: 2026-11-02
-updated: 2026-12-13
+updated: 2026-12-18
 related: [projects/vericua, projects/explorerepair, projects/exlabel, projects/prefix-executability, projects/context-as-infrastructure, projects/github-contribution-check, concepts/scoped-assurance, concepts/abstention-as-first-class-verdict, concepts/structural-constraint-over-instruction]
 sources:
+  - url: https://arxiv.org/html/2612.29253v1
+    retrieved: 2026-12-18
+  - url: https://arxiv.org/html/2612.27948v1
+    retrieved: 2026-12-18
   - url: https://arxiv.org/abs/2610.40578
     retrieved: 2026-11-02
   - url: https://arxiv.org/abs/2610.39899
@@ -104,3 +108,5 @@ Measurements are attributed to their authors or vendors at the point of use. The
 [[projects/coder-eval]] (https://github.com/UiPath/coder_eval) supplies runnable YAML task assertions, sandboxes, skill-trigger checks and cross-harness A/B tests. [[projects/harness-matters-web-agent-security]] (https://arxiv.org/abs/2611.11971) supplies paired benign/adversarial browser calibration. They support complementary **evaluation methods**, not a proven universal improvement from adding evaluation infrastructure. The former tests coding deliverables and tool effects; the latter distinguishes refusal or incapability from genuine defense. This extends November 10's RECEIPT process-state finding and November 11's spec-first proposal, but none is independent evidence that a specific production agent is reliable.
 
 **Proposed test:** twelve repository tasks plus twelve paired web tasks with frozen fixtures; compare reported completion to independent file/website postconditions and report false positives, task utility, tool costs and failure classes. Source diversity remains limited and no independent replication was conducted.
+
+[[projects/codeverifier-evolving-states]] measures early verdict accuracy and repair-region overlap separately ([preprint](https://arxiv.org/html/2612.29253v1), Table 1). [[evaluations/coding-agent-process-rule-transfer]] reports another separation: no run in the primary comparison both passed the tests and complied, despite some test-passing runs with violations ([study](https://arxiv.org/html/2612.27948v1), Table 2). Use intermediate signals for diagnosis, and evaluate terminal acceptance independently.

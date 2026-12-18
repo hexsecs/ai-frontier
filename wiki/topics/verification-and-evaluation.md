@@ -92,3 +92,7 @@ What establishes task success, how reliable is the grader, and when can scores b
 ### Is the comparison measuring the harness?
 
 [[projects/sakana-code]] varies the harness at matched model and effort settings. Compare results by suite and check that network isolation is identical before interpreting the mean.
+
+### Does early feedback predict final acceptance?
+
+[[projects/codeverifier-evolving-states]] separates verdict accuracy from repair localization; [[evaluations/coding-agent-process-rule-transfer]] separates process violations from task correctness. Test both against a separate final outcome.
