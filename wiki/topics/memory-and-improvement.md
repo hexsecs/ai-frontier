@@ -66,3 +66,7 @@ The retention section of [[techniques/agent-skills-and-memory]] distinguishes re
 ### What if outcome feedback arrives after the task?
 
 [[projects/skillrefiner]] learns from recurring trace patterns, including changes developers made before merging. Read its holdout protocol to see why an edit-based score is not a substitute for human defect labels.
+
+### Which repository may reuse this procedure?
+
+[[projects/evograph]] distinguishes repository-specific instructions from general skills and preserves lineage through consolidation. Check both scope and the cost of the full configuration.

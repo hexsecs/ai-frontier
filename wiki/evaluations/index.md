@@ -27,3 +27,5 @@ title: Evaluations
 - [[evaluations/reusable-partial-order-skills]] — Learned workflow dependencies and online execution cost in synthetic Retail.
 
 - [[evaluations/context-compression-evidence-retention]] — Separating retained evidence from one-turn answers.
+
+- [[evaluations/coding-agent-process-rule-transfer]] — Rule transfer measured separately from task correctness.

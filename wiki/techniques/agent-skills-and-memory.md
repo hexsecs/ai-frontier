@@ -5,9 +5,11 @@ title: "Agent skills and memory"
 summary: "Agent memory spans retrieved history, reusable procedures, learned file operations and deletion controls; admission and transfer bound the evidence."
 type: technique
 created: 2026-11-02
-updated: 2026-12-16
+updated: 2026-12-18
 related: [projects/coding-agent-memory-post-training-ii, projects/skillcompiler, projects/karma, projects/filingloop, projects/context-as-infrastructure, projects/clingex, projects/security-impact-of-coding-agent-memory-files, concepts/improvement-lives-in-external-state, concepts/capability-locus, projects/just-in-time-agent-memory, projects/lifelong-materials-agent-memory]
 sources:
+  - url: https://arxiv.org/html/2612.28888v1
+    retrieved: 2026-12-18
   - https://arxiv.org/html/2612.22969v1
   - https://arxiv.org/html/2612.22551v1
   - https://arxiv.org/html/2612.17451v1
@@ -157,3 +159,5 @@ Semantic memory objects have different failure modes: instructions require autho
 ### Delayed feedback on production procedures
 
 [[projects/skillrefiner]] checks repairs against historical traces before merging them into a skill ([preprint](https://arxiv.org/html/2612.22969v1), §2). It does not replay tasks during refinement. For PR review, the held-out score instead uses developer revisions as a delayed proxy, so a supported trace-level correction need not imply fewer missed defects. Contrast this with a frozen executable acceptance suite.
+
+[[projects/evograph]] adds repository scope to skill editing and records consolidation lineage ([preprint](https://arxiv.org/html/2612.28888v1), §3). In contrast, [[projects/skillrefiner]] proposes edits from past outcome clusters. Test scope leakage and held-out performance separately; lineage makes an edit traceable without proving transfer.

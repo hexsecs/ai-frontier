@@ -83,3 +83,5 @@ Historical coverage is limited by the available original records. October 30–N
 - [2026-12-16](./2026/12/2026-12-16.md) — Replay fidelity, learning review skills from delayed feedback, and paired computer-use interfaces.
 
 - [2026-12-17](./2026/12/2026-12-17.md) — Matched-model harness comparisons, bounded graph planning, and workflow authority.
+
+- [2026-12-18](./2026/12/2026-12-18.md) — Scoped skills, process-rule transfer and early code verification.
