@@ -19,7 +19,7 @@ The [Agent Arena preprint](https://arxiv.org/html/2612.27331v1) randomizes compo
 
 ## Evidence and limits
 
-Figure 6e compares four third-party harnesses and ten models. Most harness index estimates overlap. The authors report that Codex had 20–30% lower mean cost per task than the other harnesses in that comparison. That estimate reflects the observed task mix and tested configurations. Random assignment does not make the platform's users and tasks representative of all teams. The separate public selection of 10,000 sessions is a released artifact, not the number of sessions in the harness comparison.
+Figure 6e compares four third-party harnesses and ten models. The authors report that Codex alone scored significantly below the other harnesses on their capability index, while costing 20–30% less per task on average. That estimate reflects the observed task mix and tested configurations. Random assignment does not make the platform's users and tasks representative of all teams. The separate public selection of 10,000 sessions is a released artifact, not the number of sessions in the harness comparison.
 
 ## Engineering use
 
