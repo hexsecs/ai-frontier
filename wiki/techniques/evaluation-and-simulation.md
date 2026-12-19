@@ -5,9 +5,11 @@ title: "Evaluation and simulation"
 summary: "How this corpus evaluates agents — benchmark construction, trajectory scoring, adversarial testing, instrument audits — and the lenses that discount its scores."
 type: technique
 created: 2026-11-02
-updated: 2026-12-17
+updated: 2026-12-19
 related: [projects/seq-k, projects/webanything, projects/codespecweave, projects/intent-loss-in-smart-contract-synthesis, projects/angler, projects/pre-crime-for-agents, projects/vericua, projects/envos, concepts/evaluator-circularity, concepts/ground-truth-fallibility, concepts/protocol-relative-scores, concepts/comparator-construction-shapes-margins, concepts/validation-tier-gap]
 sources:
+  - url: https://arxiv.org/html/2612.27331v1
+    retrieved: 2026-12-19
   - url: https://sakana.ai/sakana-code-release/
     retrieved: 2026-12-17
   - https://arxiv.org/html/2612.22981v1
@@ -136,3 +138,5 @@ The [[benchmarks/vthinker-vtbench-dataset-correction]] disclosure illustrates a 
 [[benchmarks/screenplay-computer-use]] changes observations and action affordances together while preserving matched goals and native outcome verification ([preprint](https://arxiv.org/html/2612.22981v1), Table 4). Rankings and task-level outcomes move differently. Report paired disagreements before attributing the gap to visual grounding alone.
 
 [[projects/sakana-code]] reports a matched-model harness comparison with a change in relative ordering across effort settings. Its [release table](https://sakana.ai/sakana-code-release/) excludes a suite with inconsistent network isolation. Document those conditions before presenting a cross-harness average.
+
+[[benchmarks/agent-arena-randomized-work]] uses randomized assignment over user-supplied tasks ([preprint](https://arxiv.org/html/2612.27331v1), §4.3). A later slice varies both model and harness; do not attribute a result from the larger mostly single-harness corpus to the harness comparison.

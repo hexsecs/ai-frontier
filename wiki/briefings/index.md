@@ -85,3 +85,5 @@ Historical coverage is limited by the available original records. October 30–N
 - [2026-12-17](./2026/12/2026-12-17.md) — Matched-model harness comparisons, bounded graph planning, and workflow authority.
 
 - [2026-12-18](./2026/12/2026-12-18.md) — Scoped skills, process-rule transfer and early code verification.
+
+- [2026-12-19](./2026/12/2026-12-19.md) — Real-work randomized evaluation, sandbox replacement, and data transfer boundaries.

@@ -228,3 +228,5 @@ This is the legacy canonical file-location index. Some entries are now classifie
 
 - [[projects/evograph]] — Repository-scoped skills with lineage and cost accounting.
 - [[projects/codeverifier-evolving-states]] — Early code-state verdicts and repair regions.
+
+- [[projects/datasette-agent-sandbox]] — Pluggable sandbox execution and scoped data transfers.

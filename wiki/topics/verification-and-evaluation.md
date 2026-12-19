@@ -96,3 +96,7 @@ What establishes task success, how reliable is the grader, and when can scores b
 ### Does early feedback predict final acceptance?
 
 [[projects/codeverifier-evolving-states]] separates verdict accuracy from repair localization; [[evaluations/coding-agent-process-rule-transfer]] separates process violations from task correctness. Test both against a separate final outcome.
+
+### What changes when work is supplied by users?
+
+[[benchmarks/agent-arena-randomized-work]] randomizes configuration rather than fixing the work. Compare the sampling and acceptance tradeoffs with [[projects/sakana-code]].

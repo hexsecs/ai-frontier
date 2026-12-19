@@ -4,9 +4,11 @@ title: "OpenHands Agent Canvas 1.42"
 summary: "Authenticated trigger provenance and repository identity with source-grounded mechanisms and evidence limits."
 type: project
 created: 2026-11-20
-updated: 2026-11-20
+updated: 2026-12-19
 depth: full
 sources:
+  - url: https://github.com/OpenHands/OpenHands/releases/tag/v1.55.0
+    retrieved: 2026-12-19
   - https://github.com/OpenHands/OpenHands/releases/tag/v1.42.0
 ---
 
@@ -25,3 +27,7 @@ The release adds exact connected Git-provider selection, restores native webhook
 Simulate 20 valid/invalid webhook events against two mock providers; require correct target selection and zero unauthorized writes.
 
 This is a proposed experiment, not an independently reproduced result. See [[briefings/2026/11/2026-11-20]] and [[concepts/verified-completion-vs-apparent-success]] for comparisons and acceptance limits.
+
+## Workspace continuity in 1.55.0
+
+The [December 18 release](https://github.com/OpenHands/OpenHands/releases/tag/v1.55.0) adds a conversation notice when a new sandbox starts instead of reusing one, and exposes pending run counts per automation. These are distinct operational signals. As [[techniques/durable-agent-execution]] distinguishes, an observable replacement is not a guarantee of artifact restoration or completion of external effects.

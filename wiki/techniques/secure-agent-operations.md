@@ -5,9 +5,11 @@ title: "Secure agent operations"
 summary: "How this corpus runs agents under security constraint — policy gateways, structural write channels, provenance-gated detection — and what was measured."
 type: technique
 created: 2026-11-02
-updated: 2026-11-25
+updated: 2026-12-19
 related: [projects/aisoc-v21, projects/angler, projects/security-impact-of-coding-agent-memory-files, projects/openbot, projects/github-contribution-check, projects/pre-crime-for-agents, concepts/structural-constraint-over-instruction, concepts/scoped-assurance]
 sources:
+  - url: https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/
+    retrieved: 2026-12-19
   - url: https://github.com/CopilotKit/openbot
     retrieved: 2026-11-02
   - url: https://github.com/github/gh-aw/blob/main/.github/workflows/contribution-check.md
@@ -116,3 +118,5 @@ Measurements are attributed to their authors or vendors at the point of use. The
 ## Authenticated browser reuse
 
 [[projects/browsentic]] ([repository](https://github.com/imshaikot/browsentic)) connects local agent CLIs and optional MCP to an existing signed-in browser. Reuse of session identity is distinct from authorization of each action: test direct and alternate tool routes and observe external effects in a disposable browser profile. No enforcement audit is reported.
+
+[[projects/datasette-agent-sandbox]] separates backend execution from transfer tools and approvals ([release](https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/)). An isolated process can still receive more data than it needs if the export scope is too broad. Verify the session, selected inputs and returned files as separate boundaries.

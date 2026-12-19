@@ -53,3 +53,5 @@ Choose an instrument by its tasks and acceptance rules. Scores across these prot
 - [[benchmarks/evidencequest]] — Frozen versus live search on numeric evidence chains.
 
 - [[benchmarks/screenplay-computer-use]] — Pairs graphical and symbolic interaction on matched game tasks.
+
+- [[benchmarks/agent-arena-randomized-work]] — Randomized components in live user-supplied work.
