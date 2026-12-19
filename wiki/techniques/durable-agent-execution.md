@@ -4,9 +4,11 @@ title: "Durable agent execution"
 summary: "Persist execution state, classify interrupted effects and reconcile retries without assuming exactly-once external actions."
 type: technique
 created: 2026-11-14
-updated: 2026-12-17
+updated: 2026-12-19
 depth: full
 sources:
+  - url: https://github.com/OpenHands/OpenHands/releases/tag/v1.55.0
+    retrieved: 2026-12-19
   - url: https://github.com/langgenius/dify/releases/tag/1.21.0
     retrieved: 2026-12-17
   - https://github.com/microsoft/agent-framework/releases/tag/python-1.28.0
@@ -86,3 +88,5 @@ The primary documents above were read on November 14, 2026; their mechanisms wer
 [[projects/microsoft-agent-framework-python-123]] adds a replay completeness check: its [Python 1.28.0 release](https://github.com/microsoft/agent-framework/releases/tag/python-1.28.0) rejects incomplete stateless native-search history and separately preserves recorded completions on same-session retries. This suggests separate tests for input reconstruction, reuse of recorded results, and reconciliation when the external effect is not recorded.
 
 [[projects/dify-agent-workflows]] documents polling and canceling long-running MCP jobs in [Dify 1.21.0](https://github.com/langgenius/dify/releases/tag/1.21.0). A protocol-level cancellation is not a measurement of remote effect recovery. Verify job status and the destination state independently.
+
+[[projects/openhands-agent-canvas]] makes sandbox replacement visible in [1.55.0](https://github.com/OpenHands/OpenHands/releases/tag/v1.55.0). Test the notification, restored local files and already-started external effects separately. The notice is not evidence of recovery.

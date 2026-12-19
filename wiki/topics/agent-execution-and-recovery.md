@@ -61,3 +61,7 @@ Use [[concepts/scoped-assurance]] to bound recovery claims. The crash-injection 
 ### Can this history actually be replayed?
 
 [[projects/microsoft-agent-framework-python-123]] distinguishes complete stateless replay inputs from reuse of completed tool results on retry. Neither alone certifies an external effect whose acknowledgment was lost.
+
+### Is this the same workspace?
+
+[[projects/openhands-agent-canvas]] documents a notice for sandbox replacement. Check both the notice and which local artifacts actually survived.

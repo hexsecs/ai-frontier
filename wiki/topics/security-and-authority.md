@@ -54,3 +54,7 @@ Which actions may an agent take, where is that boundary enforced, and what happe
 ### What can an external workflow caller do?
 
 [[projects/dify-agent-workflows]] separates workflow launch and cancellation from backend credentials and tool limits. Check each boundary against a mock effect.
+
+### Does execution imply data-transfer authority?
+
+[[projects/datasette-agent-sandbox]] separates the execution backend from tools and approvals. Test what moves into and out of a disposable session independently.
