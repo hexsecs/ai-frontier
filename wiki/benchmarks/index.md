@@ -55,3 +55,5 @@ Choose an instrument by its tasks and acceptance rules. Scores across these prot
 - [[benchmarks/screenplay-computer-use]] — Pairs graphical and symbolic interaction on matched game tasks.
 
 - [[benchmarks/agent-arena-randomized-work]] — Randomized components in live user-supplied work.
+
+- [[benchmarks/frontiercutbench]] — Grades produced video across deterministic and editorial tasks.

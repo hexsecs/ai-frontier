@@ -87,3 +87,5 @@ Historical coverage is limited by the available original records. October 30–N
 - [2026-12-18](./2026/12/2026-12-18.md) — Scoped skills, process-rule transfer and early code verification.
 
 - [2026-12-19](./2026/12/2026-12-19.md) — Real-work randomized evaluation, sandbox replacement, and data transfer boundaries.
+
+- [2026-12-20](./2026/12/2026-12-20.md) — Tool readiness, symbol-indexed navigation, citation integrity and media artifact validation.

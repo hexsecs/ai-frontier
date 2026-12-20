@@ -5,9 +5,11 @@ title: "Verification and evidence"
 summary: "Checking agent claims against gathered evidence — executable tests, replay scorers, provenance gates — with warrant bounded by the scope actually exercised."
 type: technique
 created: 2026-11-02
-updated: 2026-12-18
+updated: 2026-12-20
 related: [projects/vericua, projects/explorerepair, projects/exlabel, projects/prefix-executability, projects/context-as-infrastructure, projects/github-contribution-check, concepts/scoped-assurance, concepts/abstention-as-first-class-verdict, concepts/structural-constraint-over-instruction]
 sources:
+  - url: https://arxiv.org/html/2612.29140v1
+    retrieved: 2026-12-20
   - url: https://arxiv.org/html/2612.29253v1
     retrieved: 2026-12-18
   - url: https://arxiv.org/html/2612.27948v1
@@ -68,6 +70,8 @@ All figures below are author-reported, under the conditions on the project pages
 **The price of evidence is real.** VeriCUA trades cost for evidence at roughly an order of magnitude more calls than a single-call judge (offline WebArena: 150K–208K tokens per trajectory against 43K–61K for three judges *together*), which suits filtering and reward assignment, not interactive use. Contribution Check's containment, by contrast, is cheap — three runs at roughly 8–9 minutes and about 30,000 tokens each, 38 API calls and zero errors in total — but that telemetry is all the evidence its page has: GitHub reporting on its own workflow, with no accuracy evaluation of the verdicts at all.
 
 ## Failure modes and bounds
+
+**Reference identity is not entailment.** [[projects/academic-literature-skill]] ties bibliography entries to a search ledger, yet its study still finds misinterpretations among checked numeric statements. Audit the population, unit and comparison beside an independently checked reference key; a number's presence in a paper does not establish the claim.
 
 **The warrant ends at the exercised scope.** This is [[concepts/scoped-assurance]] operating as the technique's constitution, and every kept project exhibits it. SkillCompiler-style gates and KARMA's acceptance gate (treated on the concept page) certify behaviour on the set that was checked; in the smart-contract study the concept page draws on, the best oracle catches 87.5% of the mistakes some sequence *exposes* but 65.2% of all 279 planted mistakes. VeriCUA's accuracy lead must be read with its coverage declined — it abstains on 18–30% of episodes online. Contribution Check's rubric is truncated to the first 1,500 and last 500 characters of the guidelines, so rules in the middle are "unenforced and unenforceable by this design." Context as Infrastructure's gate reports an acceptance rate (an implied sufficiency of about 43%), not a measured one: the false-accept audit that would calibrate it was specified and never run — "we report no value of φ."
 

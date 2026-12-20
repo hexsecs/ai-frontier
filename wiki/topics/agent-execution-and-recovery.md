@@ -16,6 +16,8 @@ How do agents execute tools, survive interruptions and establish what actually h
 2. [[concepts/verified-completion-vs-apparent-success]] — Distinguish a completion claim from an observed outcome.
 3. [[techniques/adaptive-recovery]] — Choose repair scope and account for downstream dependencies.
 
+[[projects/pi-pending-tool-namespaces]] illustrates an earlier boundary: a script can start before a dependency is ready, but a dependent call still needs an explicit success or failure.
+
 ## Compare implementations
 
 | Question | Reading | Important boundary |
