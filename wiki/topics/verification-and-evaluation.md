@@ -10,6 +10,8 @@ What establishes task success, how reliable is the grader, and when can scores b
 
 [[projects/sqz-context-compression]] offers a useful negative-control question: does compressing observed tool output preserve enough information to pass independent task acceptance? [[techniques/evaluation-and-simulation]] specifies separate token, diagnostic and outcome measurements. [[case-studies/puq-code-harness-cost]] illustrates why token categories and acceptance must both be logged: changing the harness can lower estimated cost while passing the same bounded workload, but this does not establish production-quality parity on other tasks.
 
+[[projects/academic-literature-skill]] makes reference identities checkable without proving the claims, and [[benchmarks/frontiercutbench]] checks that videos decode before scoring their editing. [[projects/swelsp-symbol-navigation]] measures API cost and accepted patches separately while varying code navigation.
+
 ## Start here
 
 [[concepts/contracts-and-compositional-correctness]] distinguishes local checks from integrated obligations. [[projects/alphaproof-code]] supplies a formal-checking example bounded by specification trust in [[concepts/scoped-assurance]].

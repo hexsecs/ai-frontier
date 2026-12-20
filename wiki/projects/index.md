@@ -230,3 +230,7 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/codeverifier-evolving-states]] — Early code-state verdicts and repair regions.
 
 - [[projects/datasette-agent-sandbox]] — Pluggable sandbox execution and scoped data transfers.
+
+- [[projects/pi-pending-tool-namespaces]] — Starts scripts while declared tool dependencies connect.
+- [[projects/swelsp-symbol-navigation]] — Uses symbol handles to make search hits navigable.
+- [[projects/academic-literature-skill]] — Constrains citation identities without assuming claim support.

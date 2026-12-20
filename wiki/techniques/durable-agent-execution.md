@@ -4,9 +4,11 @@ title: "Durable agent execution"
 summary: "Persist execution state, classify interrupted effects and reconcile retries without assuming exactly-once external actions."
 type: technique
 created: 2026-11-14
-updated: 2026-12-19
+updated: 2026-12-20
 depth: full
 sources:
+  - url: https://github.com/earendil-works/pi/releases/tag/v1.10.0
+    retrieved: 2026-12-20
   - url: https://github.com/OpenHands/OpenHands/releases/tag/v1.55.0
     retrieved: 2026-12-19
   - url: https://github.com/langgenius/dify/releases/tag/1.21.0
@@ -34,6 +36,8 @@ sources:
 # Durable agent execution
 
 ## Mechanism
+
+Dependency readiness is separate from recovery. [[projects/pi-pending-tool-namespaces]] lets unrelated work start while a declared tool is still connecting. A wait or failure at the tool boundary is not evidence that the caller's work was lost or that a tool effect occurred.
 
 Durable execution separates the record of an agent's work from the process currently running it. The practical question is which calls can be repeated after interruption, and which require observation or reconciliation first. [[projects/openai-agents-sdk]] adds a third storage boundary: its November 8 [alpha release](https://github.com/openai/openai-agents-python/releases/tag/v0.24.0-alpha.7) documents caller-owned CustomStorage for root Sessions while explicitly warning that uncertain tool effects must be reconciled on resume. This distinguishes **storage ownership** from **remote-effect deduplication**: persistence can restore context without proving a mutation occurred once. [[projects/planning-with-files]] persists task intent in Markdown across context clearing, a different layer again; its completion gate does not establish the external state of a remote write. A crash-injection comparison should separately observe recovered instructions, reconstructed calls and remote effects.
 
