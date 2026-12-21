@@ -31,3 +31,6 @@ title: Evaluations
 - [[evaluations/coding-agent-process-rule-transfer]] — Rule transfer measured separately from task correctness.
 
 - [[evaluations/skill-library-verification-scope]] — Skill routing, adherence and verification scope versus accepted patches.
+
+- [[evaluations/harness-safety-effects]] — Safety rates belong to a model-harness pair, not a model.
+- [[evaluations/tool-use-ambiguity]] — Documentation gaps create a measurable performance ceiling.
