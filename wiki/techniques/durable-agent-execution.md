@@ -4,7 +4,7 @@ title: "Durable agent execution"
 summary: "Persist execution state, classify interrupted effects and reconcile retries without assuming exactly-once external actions."
 type: technique
 created: 2026-11-14
-updated: 2026-12-20
+updated: 2026-12-21
 depth: full
 sources:
   - url: https://github.com/earendil-works/pi/releases/tag/v1.10.0
@@ -69,6 +69,8 @@ Persist the call identity and relevant intent before dispatch. Preserve the retu
 **Recovery state, process lifetime, and observation are separate.** [[projects/archestra-runtime]] starts a new turn on the surviving workspace and warns that the old command may already have run. [[projects/llama-cpp]] lets a detached local process outlive the chat connection but not the server. [[projects/vercel-ai-sdk]] correlates a durable run's trace across processes; that trace does not certify an external effect. [[projects/github-agentic-workflows]] supplies a parallel distinction between an authoritative ledger and its issue projection. To test a recovery claim, record which state survived, what still runs, and which independent observation establishes the promised effect.
 
 ## Limits and counterexamples
+
+A waiting state is useful only if someone can satisfy the prerequisite. In its [December 20 release](https://github.com/use-agent-os/agent-os/releases/tag/v2026.12.20.post1), [[projects/agentos]] makes approval-required operations in scheduled work return immediate refusals at any subagent depth rather than leave them in an unattended queue. The reported policy distinguishes denial from expiry; it does not establish that the remaining workflow can complete, and trading approvals retain their separate behavior.
 
 A persisted transcript can coexist with an unrecorded remote mutation. A destination that ignores idempotency keys can duplicate effects even when the caller reuses the same key. An interrupted tool may have partially completed. Read-only replay is safe only within the declared effect model. The documented designs do not establish universal exactly-once execution or reliability across every tool integration. Use [[concepts/scoped-assurance]] when stating the tested boundary.
 

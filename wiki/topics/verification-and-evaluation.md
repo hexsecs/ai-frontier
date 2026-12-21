@@ -102,3 +102,5 @@ What establishes task success, how reliable is the grader, and when can scores b
 ### What changes when work is supplied by users?
 
 [[benchmarks/agent-arena-randomized-work]] randomizes configuration rather than fixing the work. Compare the sampling and acceptance tradeoffs with [[projects/sakana-code]].
+
+- [[evaluations/skill-library-verification-scope]], [[case-studies/cfd-port-bitwise-validation]], and [[benchmarks/swe-sweep-gui]] — Decide whether a gap is in the verification procedure, test conditions, or what the observer can see.
