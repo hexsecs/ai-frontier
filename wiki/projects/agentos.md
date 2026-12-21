@@ -4,9 +4,11 @@ title: "AgentOS"
 summary: "Local-first Python agent runtime with one gateway, an on-device model router, a deterministic sandbox policy and crash recovery with read-only resumes."
 type: project
 created: 2026-11-09
-updated: 2026-12-14
+updated: 2026-12-21
 depth: deep
 sources:
+  - https://github.com/use-agent-os/agent-os/releases/tag/v2026.12.20
+  - https://github.com/use-agent-os/agent-os/releases/tag/v2026.12.20.post1
   - https://github.com/use-agent-os/agent-os/releases/tag/v2026.12.13
   - https://github.com/use-agent-os/agent-os/blob/main/RELEASES.md
   - https://raw.githubusercontent.com/use-agent-os/agent-os/main/RELEASES.md
@@ -32,6 +34,8 @@ sources:
 # AgentOS
 
 ## What it is
+
+**Scheduled runs and edit preconditions (December 20, 2026).** [AgentOS v2026.12.20.post1](https://github.com/use-agent-os/agent-os/releases/tag/v2026.12.20.post1) documents a change in scheduled execution: operations that require interactive approval are refused immediately rather than waiting for a prompt to expire. This applies to the scheduled run and nested subagents; the release expressly excludes trading approvals from this change. The release also introduces a Task Manager for active work across sessions. This is maintainer-documented behavior, not evidence of faster completion or a broader authorization grant. The [base release](https://github.com/use-agent-os/agent-os/releases/tag/v2026.12.20) also requires the session to read a file before its edit and write tools will modify it. That is a tool precondition, not proof that the file was understood or that it did not change after the read. The refusal concerns operations already gated by policy; it does not expand delegated authority. See [[techniques/durable-agent-execution]].
 
 AgentOS is a local-first agent runtime published as the Apache-2.0 Python distribution `use-agent-os` by the GitHub organisation `use-agent-os` (repository `use-agent-os/agent-os`, described by GitHub as "The Open Agent Operation System"). Repository metadata records creation on 2026-07-13 and a last push on 2026-11-10; at the time of this review it carried 78 stars, 55 forks and 12 open issues, with Python as the primary language.
 

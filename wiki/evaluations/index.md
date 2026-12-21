@@ -29,3 +29,5 @@ title: Evaluations
 - [[evaluations/context-compression-evidence-retention]] — Separating retained evidence from one-turn answers.
 
 - [[evaluations/coding-agent-process-rule-transfer]] — Rule transfer measured separately from task correctness.
+
+- [[evaluations/skill-library-verification-scope]] — Skill routing, adherence and verification scope versus accepted patches.

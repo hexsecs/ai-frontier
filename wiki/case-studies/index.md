@@ -12,3 +12,5 @@ title: case studies
 - [[case-studies/puq-code-harness-cost]] — Same-model benchmarks trace persistent context costs and the effect of cumulative harness optimizations.
 
 - [[case-studies/agentic-task-ecosystem]] — Public MCP tool supply versus complete occupational tasks.
+
+- [[case-studies/cfd-port-bitwise-validation]] — Independent numerical acceptance for a Fortran-to-C++ port.

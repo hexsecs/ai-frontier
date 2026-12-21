@@ -5,7 +5,7 @@ title: "Verification and evidence"
 summary: "Checking agent claims against gathered evidence — executable tests, replay scorers, provenance gates — with warrant bounded by the scope actually exercised."
 type: technique
 created: 2026-11-02
-updated: 2026-12-20
+updated: 2026-12-21
 related: [projects/vericua, projects/explorerepair, projects/exlabel, projects/prefix-executability, projects/context-as-infrastructure, projects/github-contribution-check, concepts/scoped-assurance, concepts/abstention-as-first-class-verdict, concepts/structural-constraint-over-instruction]
 sources:
   - url: https://arxiv.org/html/2612.29140v1
@@ -54,6 +54,8 @@ That last move is what connects the technique to its governing bound, [[concepts
 **Selective editing with an unchanged control.** [[evaluations/typed-plans-lightweight-judges]] separates structural validation from deciding whether to replace a plan. In its short tool-calling benchmarks a learned editor still broke some correct plans. Count those regressions separately from successful repairs; structural validity and user intent remain distinct.
 
 ## Evidence and measured effects
+
+Oracle strictness and test scope are separate. The [CFD port](https://arxiv.org/html/2612.30539v1) initially passed a bitwise test that missed errors exposed by larger grids and different MPI counts; a human-run test matrix was used after repair. See [[case-studies/cfd-port-bitwise-validation]]. Conversely, the [SWE-sweep-GUI benchmark](https://arxiv.org/html/2612.23840v1) found much lower discovery on reference bugs needing GUI operation than on those needing data verification for its best configuration. See [[benchmarks/swe-sweep-gui]]. A precise file check cannot substitute for a required visual observation.
 
 All figures below are author-reported, under the conditions on the project pages; none is independently replicated.
 
