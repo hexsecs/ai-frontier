@@ -15,7 +15,7 @@ sources:
 
 ## What the study measured
 
-[SWE-sweep-GUI](https://arxiv.org/html/2612.23840v1) assesses bug discovery with only the Linux desktop application and manual, not its source. In a six-hour budget across 110 applications and 2,312 historical reference bugs, the strongest of 21 reported configurations found 13.06% of the references (§3.2, Table 2). The strongest configuration did better on bugs annotated as requiring data verification than on those requiring GUI control or visual/audio perception (§3.3). These are capability-associated subsets, not isolated interventions. The denominator is a curated historical set, not all defects, and this is not an estimate for human QA or for agents with source access.
+[SWE-sweep-GUI](https://arxiv.org/html/2612.23840v1) assesses bug discovery with only the Linux desktop application and manual, not its source. Each configuration ran all 110 applications with up to six hours per application. Against 2,312 historical reference bugs, the strongest of 21 reported configurations found 13.06% of the references (§3.2, Table 2). The strongest configuration did better on bugs annotated as requiring data verification than on those requiring GUI control or visual/audio perception (§3.3). These are capability-associated subsets, not isolated interventions. The denominator is a curated historical set, not all defects, and this is not an estimate for human QA or for agents with source access.
 
 ## Interpretation
 
