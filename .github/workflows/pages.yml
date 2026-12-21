@@ -89,3 +89,29 @@ jobs:
         env:
           BRIEFING_DATE: ${{ inputs.briefing_date }}
         run: python -m scripts.verify_briefing_deployment "$BRIEFING_DATE"
+      - name: Write machine-readable deployment receipt
+        if: success()
+        env:
+          BRIEFING_DATE: ${{ inputs.briefing_date }}
+          MERGED_COMMIT: ${{ inputs.merged_commit }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os
+          receipt = {
+              "briefing_date": os.environ["BRIEFING_DATE"],
+              "merged_commit": os.environ["MERGED_COMMIT"],
+              "verified_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "site_url": "https://hexsecs.github.io/ai-frontier/",
+              "payload_url": "https://hexsecs.github.io/ai-frontier/data.json",
+              "verification": "dated briefing and archive link present in public Pages payload",
+          }
+          with open("deployment-receipt.json", "w") as fh:
+              json.dump(receipt, fh, indent=2)
+              fh.write("\n")
+          PY
+      - name: Upload deployment receipt
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-receipt-${{ inputs.briefing_date }}
+          path: deployment-receipt.json
