@@ -234,3 +234,6 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/pi-pending-tool-namespaces]] — Starts scripts while declared tool dependencies connect.
 - [[projects/swelsp-symbol-navigation]] — Uses symbol handles to make search hits navigable.
 - [[projects/academic-literature-skill]] — Constrains citation identities without assuming claim support.
+
+- [[projects/romem]] — Role-owned memory with collaboration traces.
+- [[projects/anytool-agent]] — API-guided demonstration synthesis for unfamiliar tools.

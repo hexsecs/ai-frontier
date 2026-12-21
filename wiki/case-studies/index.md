@@ -14,3 +14,5 @@ title: case studies
 - [[case-studies/agentic-task-ecosystem]] — Public MCP tool supply versus complete occupational tasks.
 
 - [[case-studies/cfd-port-bitwise-validation]] — Independent numerical acceptance for a Fortran-to-C++ port.
+
+- [[case-studies/deployed-teammate-safety-history]] — Earlier agent failures in history degrade later safety.
