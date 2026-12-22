@@ -41,10 +41,16 @@ The advisory `python -m scripts.premerge_authorize PR EXPECTED_FULL_HEAD_SHA`
 remains available for manual authorization.
 
 On merge, the controller invokes the Pages workflow, which builds current main
-only if it contains the reported merge SHA. The verification job checks the
-dated page and archive link in public data.json. If deployment fails after
-merge, do not recreate the PR; retry the deploy, or dispatch Publish AI Frontier
-on main. Then check the live dated article and link.
+only if it contains the reported merge SHA. Under the deploy lock the verification step compares
+the public data.json SHA-256 with the exact build output, checks the latest
+and requested dated briefing and archive links, then uploads a version 2
+deployment receipt with the actual deployed commit and payload digest. Push
+and manual deployments also verify and emit receipts for their latest
+briefing. If deployment or verification fails after merge, do not recreate
+the PR; retry the deploy, or dispatch Publish AI Frontier on main. Then
+check the live dated article, archive link, and receipt; a manual dispatch
+verifies the latest briefing, so independently check an older requested
+date if necessary.
 
 For the controlled lane, post `@codex review` and
 `<!-- ai-frontier-briefing-ready:v1 date=YYYY-MM-DD head=FULL_HEAD_SHA -->`

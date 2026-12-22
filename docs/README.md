@@ -16,6 +16,33 @@ Visit http://localhost:8000. The build generates `docs/data.json` from the Markd
 
 GitHub Actions workflow `.github/workflows/pages.yml` builds and deploys the `docs/` directory on every change to the wiki or site. In GitHub repository **Settings → Pages**, select **GitHub Actions** as the source if it is not already configured. The site URL is expected to be `https://hexsecs.github.io/ai-frontier/` after a successful deployment.
 
+Every successful push, manual dispatch or controlled briefing publication
+verifies the public `data.json` against the SHA-256 of its exact build output
+before uploading `deployment-receipt-YYYY-MM-DD` to that Actions run.
+The version 2 receipt records the actual checked-out/deployed commit (which
+can differ from the triggering commit), the controlled merge commit when
+applicable, the expected and observed SHA-256 digests, payload byte length,
+verification timestamp, latest briefing ID, and the verified briefing date.
+Push and manual runs select the latest briefing; controlled runs also verify
+the explicitly requested dated briefing and its archive link. Verification
+and receipt upload share the deploy concurrency lock. A stale or altered
+payload fails verification and produces no receipt. A receipt is a record of
+observed parity at verification time, not a signature or a guarantee that
+the site has not changed since then.
+
+To audit a receipt later, retrieve the Actions artifact and independently
+hash the live payload with a cache-busting request:
+
+```sh
+curl --fail --silent --show-error -H 'Cache-Control: no-cache' \
+  "https://hexsecs.github.io/ai-frontier/data.json?verify=$(date +%s)" \
+  -o /tmp/ai-frontier-data.json
+sha256sum /tmp/ai-frontier-data.json
+```
+
+Compare against `payload_sha256` in the receipt. A newer deployment may
+legitimately differ; use the receipt from the relevant run.
+
 ## Notes
 
 The home page begins with five question-led reading paths from `wiki/topics/`. These use the existing OpenShelf `index` type. Categories use each record's declared type, so a benchmark can retain its canonical `projects/...` path.

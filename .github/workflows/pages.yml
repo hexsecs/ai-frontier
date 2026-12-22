@@ -8,6 +8,7 @@ on:
       - 'scripts/build_site.py'
       - 'scripts/page_navigation.py'
       - 'scripts/chatgpt_charts.py'
+      - 'scripts/verify_briefing_deployment.py'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
   workflow_call:
@@ -25,6 +26,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      deployed_commit: ${{ steps.evidence.outputs.deployed_commit }}
+      payload_sha256: ${{ steps.evidence.outputs.payload_sha256 }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,6 +53,14 @@ jobs:
         run: python -m unittest discover -s scripts -p 'test_*.py'
       - name: Build searchable index
         run: python scripts/build_site.py
+      - name: Capture exact build evidence
+        id: evidence
+        run: |
+          set -euo pipefail
+          deployed_commit=$(git rev-parse HEAD)
+          payload_sha256=$(sha256sum docs/data.json | cut -d ' ' -f 1)
+          echo "deployed_commit=$deployed_commit" >> "$GITHUB_OUTPUT"
+          echo "payload_sha256=$payload_sha256" >> "$GITHUB_OUTPUT"
       - uses: actions/configure-pages@v5
         with:
           enablement: true
@@ -56,6 +68,8 @@ jobs:
         with:
           path: docs
   deploy:
+    # Keep verification and receipt upload under the same deploy lock so a
+    # later deployment cannot replace the payload during verification.
     # Concurrency sits on the deploy job, not the workflow: a
     # workflow-level group is joined before job conditions are evaluated,
     # so a workflow_run that skips its build still cancelled an in-flight
@@ -70,48 +84,33 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
-  verify-briefing:
-    if: inputs.briefing_date != ''
-    needs: deploy
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    timeout-minutes: 8
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ needs.build.outputs.deployed_commit }}
           persist-credentials: false
-      - name: Verify the dated briefing in the public Pages payload
-        env:
-          BRIEFING_DATE: ${{ inputs.briefing_date }}
-        run: python -m scripts.verify_briefing_deployment "$BRIEFING_DATE"
-      - name: Write machine-readable deployment receipt
-        if: success()
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify exact published payload and write deployment receipt
+        id: verify
         env:
           BRIEFING_DATE: ${{ inputs.briefing_date }}
           MERGED_COMMIT: ${{ inputs.merged_commit }}
+          DEPLOYED_COMMIT: ${{ needs.build.outputs.deployed_commit }}
+          EXPECTED_SHA256: ${{ needs.build.outputs.payload_sha256 }}
         run: |
-          python3 - <<'PY'
-          import datetime, json, os
-          receipt = {
-              "briefing_date": os.environ["BRIEFING_DATE"],
-              "merged_commit": os.environ["MERGED_COMMIT"],
-              "verified_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-              "site_url": "https://hexsecs.github.io/ai-frontier/",
-              "payload_url": "https://hexsecs.github.io/ai-frontier/data.json",
-              "verification": "dated briefing and archive link present in public Pages payload",
-          }
-          with open("deployment-receipt.json", "w") as fh:
-              json.dump(receipt, fh, indent=2)
-              fh.write("\n")
-          PY
+          args=(--expected-sha256 "$EXPECTED_SHA256"
+                --deployed-commit "$DEPLOYED_COMMIT"
+                --receipt deployment-receipt.json)
+          if [[ -n "$BRIEFING_DATE" || -n "$MERGED_COMMIT" ]]; then
+            args+=("$BRIEFING_DATE" --merged-commit "$MERGED_COMMIT")
+          fi
+          python -m scripts.verify_briefing_deployment "${args[@]}"
+          echo "briefing_date=$(python -c 'import json; print(json.load(open("deployment-receipt.json"))["briefing_date"])')" >> "$GITHUB_OUTPUT"
       - name: Upload deployment receipt
-        if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: deployment-receipt-${{ inputs.briefing_date }}
+          name: deployment-receipt-${{ steps.verify.outputs.briefing_date }}
           path: deployment-receipt.json
+          if-no-files-found: error
