@@ -60,4 +60,8 @@ Choose an instrument by its tasks and acceptance rules. Scores across these prot
 
 - [[benchmarks/swe-sweep-gui]] — Black-box Linux application bug discovery.
 
+- [[benchmarks/senior-swe-bench]] — Adaptive behavioral verification and graded code quality for underspecified engineering tasks.
+
+- [[benchmarks/beyonddrc]] — Analog layout evaluation under held-out physical stress.
+
 - [[benchmarks/deepswe-pro]] — Hidden multi-language coding requirements and selected interaction checks.
