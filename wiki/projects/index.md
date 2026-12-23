@@ -237,3 +237,5 @@ This is the legacy canonical file-location index. Some entries are now classifie
 
 - [[projects/romem]] — Role-owned memory with collaboration traces.
 - [[projects/anytool-agent]] — API-guided demonstration synthesis for unfamiliar tools.
+
+- [[projects/raven-review]] — Task-oriented repository navigation and reusable review procedures.

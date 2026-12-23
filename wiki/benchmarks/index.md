@@ -59,3 +59,7 @@ Choose an instrument by its tasks and acceptance rules. Scores across these prot
 - [[benchmarks/frontiercutbench]] — Grades produced video across deterministic and editorial tasks.
 
 - [[benchmarks/swe-sweep-gui]] — Black-box Linux application bug discovery.
+
+- [[benchmarks/senior-swe-bench]] — Adaptive behavioral verification and graded code quality for underspecified engineering tasks.
+
+- [[benchmarks/beyonddrc]] — Analog layout evaluation under held-out physical stress.

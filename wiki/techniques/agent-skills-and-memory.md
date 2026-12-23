@@ -5,7 +5,7 @@ title: "Agent skills and memory"
 summary: "Agent memory spans retrieved history, reusable procedures, learned file operations and deletion controls; admission and transfer bound the evidence."
 type: technique
 created: 2026-11-02
-updated: 2026-12-21
+updated: 2026-12-22
 related: [projects/coding-agent-memory-post-training-ii, projects/skillcompiler, projects/karma, projects/filingloop, projects/context-as-infrastructure, projects/clingex, projects/security-impact-of-coding-agent-memory-files, concepts/improvement-lives-in-external-state, concepts/capability-locus, projects/just-in-time-agent-memory, projects/lifelong-materials-agent-memory]
 sources:
   - url: https://arxiv.org/html/2612.28888v1
@@ -69,6 +69,8 @@ So the synthesis this page defends is conditional: skills and memory are a real 
 **The ungated baseline — [[projects/security-impact-of-coding-agent-memory-files]].** Project memory files (CLAUDE.md, AGENTS.md) are the control condition the corpus happens to contain: persistent text, auto-loaded at session start, with no validation, no tests, no retention decision — the file's own framing, in the vendor documentation the study cites, is *context*, not enforced configuration. Whatever such a store does, it does ungated. The study planted adversarially written files and measured the result; the Evidence section gives the numbers, and they are the reason this page's thesis is conditional rather than celebratory.
 
 ## Evidence and measured effects
+
+Historical review knowledge can be operationalized as instructions for obtaining new evidence. [RAVEN](https://arxiv.org/html/2612.34761v1) in [[projects/raven-review]] derives reusable procedures from historical cases and uses task-specific repository navigation; its held-out review-annotation evaluation is distinct from a measure of eventual production defects. Use previous findings as inspection hypotheses rather than as automatic grounds for rejecting a new patch.
 
 Diagnosis can separate routing and adherence from the coverage of the skill's checks. In the [54-setting study](https://arxiv.org/html/2612.26833v1) summarized in [[evaluations/skill-library-verification-scope]], targeted routing or adherence changes did not yield significant resolution gains, while broadening verification coverage improved resolution in the reported SWE-bench Pro comparison. Inspect the acceptance evidence before using successful skill invocation as a proxy for successful task completion.
 

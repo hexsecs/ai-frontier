@@ -5,7 +5,7 @@ summary: "Recovery succeeds when repair scope follows the contribution graph, no
 type: technique
 depth: deep
 created: 2026-11-02
-updated: 2026-12-13
+updated: 2026-12-22
 related: [projects/dittany, projects/repairs-for-whom, projects/dynarev, projects/envos, projects/evoteam, concepts/information-content-dominance, concepts/scoped-assurance]
 sources:
   - url: https://arxiv.org/abs/2610.42144
@@ -68,6 +68,8 @@ All figures below are author-reported from the respective project pages; see Evi
 Failure diagnosis and retry advice are separate interventions. In [[evaluations/intervened-partial-replay]], a tailored instruction improved the simulated airline setting but not retail, compared with retrying at the same diagnosed turns and budget without new advice. To test diagnosis itself, vary the restart turn while holding the advice policy and retry budget fixed and using the same final-state check.
 
 ## Failure modes and bounds
+
+The [verification-loop analysis](https://arxiv.org/html/2612.35337v1) in [[evaluations/verification-loop-placement]] derives conditional non-harm guarantees and examples of interference: two local loops may beat a one-pass baseline while underperforming one of the loops alone. Measure repairs and regressions conditional on upstream correctness and task class. A pooled correction metric is not enough to certify a multi-step workflow.
 
 **Local repair is net-negative.** The technique's central caution is Dittany's ablation: repair confined to the action where the failure surfaced scores *below* the no-repair baseline (52.54% vs 58.01%). The pattern generalizes across the corpus's intervention studies, as the signal page records: an added refinement loop cost one synthesis pipeline 12.8 points of fidelity, and DynaRev's Reset + Rewrite is the worst strategy measured. A recovery stage is not evidence of improvement, and the no-intervention arm is a required control for any recovery claim.
 
