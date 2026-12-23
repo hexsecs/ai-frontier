@@ -53,7 +53,7 @@ Which actions may an agent take, where is that boundary enforced, and what happe
 
 ### What can an external workflow caller do?
 
-[[projects/dify-agent-workflows]] separates workflow launch and cancellation from backend credentials and tool limits. Check each boundary against a mock effect.
+[[projects/dify-agent-workflows]] separates workflow launch and cancellation from backend credentials and tool limits. [[projects/vercel-eve]] distinguishes caller-specific MCP instructions, tool exposure and authorization from session replacement. Test listed tools, actual allowed calls and continuity of policy separately against mock effects.
 
 ### Does execution imply data-transfer authority?
 

@@ -54,7 +54,7 @@ What establishes task success, how reliable is the grader, and when can scores b
 
 [[projects/done-but-still-working]] measures intermediate patches against hidden tests; its twice-green self-test stop policy saved cost but did not establish non-inferior patch quality. See [[concepts/verified-completion-vs-apparent-success]] for why a local green check cannot certify final acceptance.
 
-[[benchmarks/search-engine-bench]] keeps public development queries separate from a fresh private verification run; validity and compliance gate a continuous search-utility score. By contrast, [[benchmarks/spec2repo]] distinguishes individual test passes from complete delivery. [[evaluations/gui-pixel-memory]] asks whether the injected memory representation was actually necessary before interpreting a screenshot gain.
+[[benchmarks/search-engine-bench]] keeps public development queries separate from a fresh private verification run; validity and compliance gate a continuous search-utility score. By contrast, [[benchmarks/spec2repo]] distinguishes individual test passes from complete delivery. [[benchmarks/deepswe-pro]] tests selected interacting code requirements, where constituent checks can pass even when a joint obligation fails. [[evaluations/gui-pixel-memory]] asks whether the injected memory representation was actually necessary before interpreting a screenshot gain.
 
 [[evaluations/harnesstax]] pairs same-model task acceptance with cost across different harnesses, complementing the within-harness interventions in [[case-studies/puq-code-harness-cost]]. An unresolved success difference is not equivalent performance.
 
@@ -73,7 +73,7 @@ What establishes task success, how reliable is the grader, and when can scores b
 
 [[projects/engineagent]] distinguishes device execution and reference-output agreement from successful code generation. [[projects/dr-rtl]] illustrates timing and area acceptance, which does not substitute for functional or security validation. [[projects/tiga]] motivates measuring structural and semantic taxonomy quality separately. Compare these acceptance boundaries in [[briefings/2026/11/2026-11-15]].
 
-[[projects/coding-agents-for-automatic-algorithm-design]] separates solver feasibility, performance on common cases and coverage over the full held-out workload. Check all three before comparing optimization workflows.
+[[projects/coding-agents-for-automatic-algorithm-design]] separates solver feasibility, performance on common cases and coverage over the full held-out workload. [[projects/lightspeed-kernel-optimizer]] adds unchanged-code controls, paired GPU timing and numerical acceptance checks. Check the coverage, measurement instrument and search budget before comparing optimization workflows.
 
 [[projects/autospec]] illustrates a bounded example of [[concepts/scoped-assurance]]. The translator can also be part of the assurance boundary. AutoSpec's floating-point retargeting preserves computational structure while replacing the selected operations' semantics. A verified Lean theorem is therefore bounded by the retargeted numerical model, not the corresponding Rust machine execution. Specify the semantic bridge separately before promoting that proof to a machine-level assurance claim.
 

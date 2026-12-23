@@ -239,3 +239,6 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/anytool-agent]] — API-guided demonstration synthesis for unfamiliar tools.
 
 - [[projects/raven-review]] — Task-oriented repository navigation and reusable review procedures.
+
+- [[projects/lightspeed-kernel-optimizer]] — Controlled CUDA kernel measurement and acceptance.
+- [[projects/vercel-eve]] — Caller-specific MCP instructions, exposure and session state.

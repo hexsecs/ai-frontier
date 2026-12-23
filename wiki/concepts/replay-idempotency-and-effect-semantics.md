@@ -4,9 +4,10 @@ title: Replay, idempotency and effect semantics
 summary: Distinguish rebuilding history, retrying an operation and repeating its intended effect safely.
 type: concept
 created: '2026-11-16'
-updated: '2026-11-16'
+updated: 2026-12-23
 depth: full
 sources:
+- https://github.com/openai/openai-agents-python/releases/tag/v0.29.0
 - https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2
 - https://raw.githubusercontent.com/rivet-dev/agents/21c248b1d1d8c3a9d6c1cc7b85531a4a2d0e5c50/docs/content/guides/durable-ai-agents.mdx
 - https://github.com/vercel-labs/agent-browser/releases/tag/v0.42.0
@@ -34,6 +35,8 @@ Sources: [ACP changelog](https://raw.githubusercontent.com/agentclientprotocol/a
 ## The uncertain-effect interval
 
 An operation can commit remotely before the caller records its result. A missing result therefore does not distinguish never-started, still-running and already-applied work. Stable operation identity can support deduplication; observing the resulting state can support reconciliation. Neither a persisted transcript nor a deterministic local procedure alone settles the remote outcome.
+
+[[projects/openai-agents-sdk]] v0.29.0 documents cancellation acknowledgment before potential cleanup completion and checkpoint-schema compatibility requirements for some new persisted runs ([release notes](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0)). The transport response is not proof that effects have settled; recovery must check whether the selected worker can parse the persisted state as well as observing the destination effect.
 
 [[projects/builderio-agent-native]] supplies an adjacent record about observed-write classification; [[concepts/verified-completion-vs-apparent-success]] explains the evidence requirement. Use [[techniques/durable-agent-execution]] for recovery orchestration and [[techniques/deterministic-workflow-reuse]] for reusable procedure design.
 
