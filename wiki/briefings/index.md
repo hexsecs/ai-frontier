@@ -92,3 +92,5 @@ Historical coverage is limited by the available original records. October 30–N
 - [2026-12-20](./2026/12/2026-12-20.md) — Tool readiness, symbol-indexed navigation, citation integrity and media artifact validation.
 
 - [2026-12-21](./2026/12/2026-12-21.md) — Unattended approvals, skill verification scope, numerical port validation, and GUI bug discovery.
+
+- [2026-12-23](./2026/12/2026-12-23.md) — Agent transport and recovery, interacting code requirements, fixed GPU evaluation, and caller-scoped tools.

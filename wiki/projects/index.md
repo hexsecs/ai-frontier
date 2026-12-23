@@ -237,3 +237,6 @@ This is the legacy canonical file-location index. Some entries are now classifie
 
 - [[projects/romem]] — Role-owned memory with collaboration traces.
 - [[projects/anytool-agent]] — API-guided demonstration synthesis for unfamiliar tools.
+
+- [[projects/lightspeed-kernel-optimizer]] — Controlled CUDA kernel measurement and acceptance.
+- [[projects/vercel-eve]] — Caller-specific MCP instructions, exposure and session state.

@@ -4,9 +4,10 @@ title: Contracts and compositional correctness
 summary: Distinguish valid component outputs from satisfied dependencies and independently accepted whole-task outcomes.
 type: concept
 created: '2026-11-16'
-updated: 2026-12-10
+updated: 2026-12-23
 depth: full
 sources:
+- https://arxiv.org/html/2612.37611v1
 - https://arxiv.org/html/2610.39608
 - https://arxiv.org/html/2610.42144
 - https://arxiv.org/html/2611.01484v1
@@ -26,6 +27,8 @@ A structured domain tool can make local obligations observable without proving t
 ## Evidence-bearing examples
 
 [[benchmarks/spec2repo]] reports that passing the constituent unit tests was common among the subset of failures with mapped integration checks ([Spec2Repo, §§4.2–4.4](https://arxiv.org/html/2612.13254v2)). Use separately authored public-interface tests on the handoffs where assumptions meet; counting green component tests weights repeated checks, not necessarily critical obligations.
+
+[[benchmarks/deepswe-pro]] reports three joint-check failures despite constituent passes among 48 eligible pairs from selected unresolved submissions ([§6.2.2](https://arxiv.org/html/2612.37611v1)). That selected analysis does not estimate overall benchmark prevalence, but supports checking shared obligations rather than treating individual tests as independent evidence of full completion.
 
 [[projects/agenticds]] makes model decisions instantiate typed objects before deterministic code consumes them, with plans, protocols and evidence packages exchanged across roles ([paper](https://arxiv.org/html/2610.39608)). Typed exchange makes obligations explicit; downstream usefulness still needs evaluation.
 
