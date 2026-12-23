@@ -34,3 +34,5 @@ title: Evaluations
 
 - [[evaluations/harness-safety-effects]] — Safety rates belong to a model-harness pair, not a model.
 - [[evaluations/tool-use-ambiguity]] — Documentation gaps create a measurable performance ceiling.
+
+- [[evaluations/verification-loop-placement]] — Conditional non-harm criteria for verifier-gated workflows.
