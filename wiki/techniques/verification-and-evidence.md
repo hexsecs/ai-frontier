@@ -5,9 +5,11 @@ title: "Verification and evidence"
 summary: "Checking agent claims against gathered evidence — executable tests, replay scorers, provenance gates — with warrant bounded by the scope actually exercised."
 type: technique
 created: 2026-11-02
-updated: 2026-12-23
+updated: 2026-12-24
 related: [projects/vericua, projects/explorerepair, projects/exlabel, projects/prefix-executability, projects/context-as-infrastructure, projects/github-contribution-check, concepts/scoped-assurance, concepts/abstention-as-first-class-verdict, concepts/structural-constraint-over-instruction]
 sources:
+  - https://arxiv.org/html/2612.39703v1
+  - https://arxiv.org/html/2612.38770v1
   - https://arxiv.org/html/2612.37458v1
   - url: https://arxiv.org/html/2612.29140v1
     retrieved: 2026-12-20
@@ -61,6 +63,8 @@ Adaptive verification and hidden acceptance conditions serve distinct purposes. 
 Oracle strictness and test scope are separate. The [CFD port](https://arxiv.org/html/2612.30539v1) initially passed a bitwise test that missed errors exposed by larger grids and different MPI counts; a human-run test matrix was used after repair. See [[case-studies/cfd-port-bitwise-validation]]. Conversely, the [SWE-sweep-GUI benchmark](https://arxiv.org/html/2612.23840v1) found much lower discovery on reference bugs needing GUI operation than on those needing data verification for its best configuration. See [[benchmarks/swe-sweep-gui]]. A precise file check cannot substitute for a required visual observation.
 
 [[projects/lightspeed-kernel-optimizer]] describes interleaved GPU timing, a high-precision oracle and device-state restoration ([Lightspeed](https://arxiv.org/html/2612.37458v1)). An unchanged-code control tests the measurement instrument itself; maximum-retained candidate performance cannot establish a search-controller advantage when seeds, budgets or acceptance rules differ.
+
+[[projects/editrl]] jointly rewards static and hidden behavioral acceptance: separate signals detect different failures, but common synthesis and grader exclusions bound the result. [[evaluations/coding-agent-convergence]] provides counterevidence to treating repeated agreement as an independent check, since test-outcome agreement uses the evaluation instrument itself. Separate the development evidence used to select a patch from hidden acceptance evidence.
 
 All figures below are author-reported, under the conditions on the project pages; none is independently replicated.
 

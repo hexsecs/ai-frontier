@@ -242,3 +242,7 @@ This is the legacy canonical file-location index. Some entries are now classifie
 
 - [[projects/lightspeed-kernel-optimizer]] — Controlled CUDA kernel measurement and acceptance.
 - [[projects/vercel-eve]] — Caller-specific MCP instructions, exposure and session state.
+
+- [[projects/editrl]] — Static and dynamic training rewards for proprietary edits.
+- [[projects/vibe-it]] — Revision-bound decision review and contribution evidence.
+- [[projects/the-harness]] — Bounded hierarchical execution and reactive control.

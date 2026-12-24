@@ -36,3 +36,5 @@ title: Evaluations
 - [[evaluations/tool-use-ambiguity]] — Documentation gaps create a measurable performance ceiling.
 
 - [[evaluations/verification-loop-placement]] — Conditional non-harm criteria for verifier-gated workflows.
+
+- [[evaluations/coding-agent-convergence]] — Conditional correctness and failed agreement.

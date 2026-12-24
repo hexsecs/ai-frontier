@@ -27,6 +27,8 @@ Which actions may an agent take, where is that boundary enforced, and what happe
 | Execution authority versus observed behavior | [[projects/active-sec-harness]], [[benchmarks/siren]] | Policy enforcement and model compliance are distinct; neither establishes the other. |
 | Measured harness behavior | [[projects/agenticbench]], [[projects/harness-matters-web-agent-security]], [[projects/cyber-model-arena]] | Results are bounded by the tested harness stages and attacks. |
 
+[[projects/vibe-it]] binds a decision review to the actual code revision and keeps uncertain attribution visible. Verify current applicability, behavior and sharing scope independently.
+
 ## Counterevidence and experiments
 
 [[projects/security-impact-of-coding-agent-memory-files]] bounds broad claims about instruction-bearing memory. [[projects/assuring-ai-written-software]] illustrates why a named safeguard is insufficient without evidence it ran. [[topics/verification-and-evaluation]] covers checker reliability; [[topics/agent-execution-and-recovery]] covers fail-closed recovery.

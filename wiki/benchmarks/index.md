@@ -65,3 +65,5 @@ Choose an instrument by its tasks and acceptance rules. Scores across these prot
 - [[benchmarks/beyonddrc]] — Analog layout evaluation under held-out physical stress.
 
 - [[benchmarks/deepswe-pro]] — Hidden multi-language coding requirements and selected interaction checks.
+
+- [[benchmarks/researchtree]] — Reference-derivation reconstruction at different decomposition levels.
