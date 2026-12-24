@@ -5,9 +5,10 @@ title: "Closed-loop instrument and simulation execution"
 summary: "Agents acting on instruments and physical systems, where feedback arrives as measurement, actions carry real cost, and evidence tiers bound every claim."
 type: technique
 created: 2026-11-02
-updated: 2026-12-15
+updated: 2026-12-24
 related: [projects/auctopus, projects/hera, projects/bioagent, projects/molrsi, projects/tinyastral, concepts/validation-tier-gap, concepts/capability-locus, concepts/improvement-lives-in-external-state]
 sources:
+  - https://arxiv.org/html/2612.39739v1
   - https://arxiv.org/html/2612.22550v1
   - url: https://arxiv.org/abs/2610.40589
     retrieved: 2026-11-02
@@ -32,6 +33,8 @@ This technique concerns the observe–act–measure loop, including instrument f
 Embodied and scientific agents act through instruments, robots or computational research environments. Their shared engineering pressures include costly actions, measurement feedback, provenance and explicit validation boundaries.
 
 The systems below do not share one implementation. [[projects/auctopus]] and [[projects/hera]] report instrument experiments; [[projects/bioagent]] reports physical robot runs; [[projects/molrsi]] combines computational search with wet-lab endpoints; [[projects/tinyastral]] reports quantitative simulation results and qualitative physical demonstrations. [[projects/garden]] is a comparison involving reward engineering for simulated reinforcement-learning policies.
+
+[[projects/the-harness]] moves routine reactions into bounded programs and learned skills, with explicit termination events and a fixed shield. Its Fast experiments and compiled Max simulation ceiling are distinct protocols; the latter cannot establish component effects or physical safety.
 
 ## Mechanism variants
 

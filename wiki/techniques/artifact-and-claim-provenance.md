@@ -4,9 +4,10 @@ title: "Artifact and claim provenance"
 summary: "Trace artifacts and reported claims to prompts, tool outputs and executed checks while keeping provenance distinct from correctness."
 type: technique
 created: 2026-11-14
-updated: 2026-12-11
+updated: 2026-12-24
 depth: full
 sources:
+  - https://arxiv.org/html/2612.39567v1
   - url: https://arxiv.org/html/2612.05953v1
     retrieved: 2026-12-11
   - url: https://arxiv.org/html/2611.33174v1
@@ -26,6 +27,7 @@ Provenance records how an artifact or reported claim came to exist. Different me
 | Mechanism | Evidence record | What it preserves |
 |---|---|---|
 | Source-line attribution | [[projects/tracybot]] | Tasklets associate planning/build prompts with agent-generated code changes; a Tasklet can be exported as a decision record. |
+| Revision-bound decision review | [[projects/vibe-it]] | Records the exact linked revision and hash inspected; unknown attribution and review staleness remain distinguishable from behavior. |
 | Scientific report admission | [[projects/auto-research]] | Report validation checks required fields, cited figure existence and output hashes. Reported numbers must occur in an accepted toolkit output or request, or have a stated location in a cited paper. |
 
 Sources: [Tracybot, abstract and architecture](https://arxiv.org/html/2611.09395v1); [auto_research, section 3.1](https://arxiv.org/html/2611.05251v1). The table is an analyst comparison of distinct mechanisms, not a head-to-head evaluation.

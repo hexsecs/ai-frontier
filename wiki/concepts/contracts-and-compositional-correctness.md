@@ -4,9 +4,10 @@ title: Contracts and compositional correctness
 summary: Distinguish valid component outputs from satisfied dependencies and independently accepted whole-task outcomes.
 type: concept
 created: '2026-11-16'
-updated: 2026-12-23
+updated: 2026-12-24
 depth: full
 sources:
+- https://arxiv.org/html/2612.39702v1
 - https://arxiv.org/html/2612.37611v1
 - https://arxiv.org/html/2610.39608
 - https://arxiv.org/html/2610.42144
@@ -35,6 +36,8 @@ A structured domain tool can make local obligations observable without proving t
 [[projects/dittany]] derives expected contributions and acceptance conditions from requirements and method specifications, connects dependencies, and preserves validated contributions during action- or graph-level repair ([paper](https://arxiv.org/html/2610.42144)). This explains why recovery scope can exceed the location of the visible failure.
 
 [[projects/crossswe]] constructs jointly necessary multi-repository tasks and evaluates the complete final repository state ([paper](https://arxiv.org/html/2611.01484v1)). Locally plausible changes can still leave incompatible interfaces. A task spanning several repositories is not automatically evidence that every change was jointly necessary.
+
+[[benchmarks/researchtree]] observes a gap between atomic and reference-derivation scores when posing separate problems rather than the whole theoretical argument. Supplying premises is part of decomposition, so the gap does not isolate a pure coordination failure. Distinguish composition from access to intermediate assumptions.
 
 ## Three questions to check
 

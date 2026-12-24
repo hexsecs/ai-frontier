@@ -32,6 +32,8 @@ How do agents execute tools, survive interruptions and establish what actually h
 | What does continuation preserve? | [[projects/archestra-runtime]], [[projects/llama-cpp]] | Workspace recovery can start a new turn; a detached local task merely survives a client reconnect. |
 | Can I reconstruct a run across processes? | [[projects/vercel-ai-sdk]] | A correlated trace orders available evidence; it does not establish downstream acceptance. |
 
+[[projects/the-harness]] runs scoped, time-bounded skills and reactive handlers beneath slower model decisions. Its Fast and compiled Max evidence differ; verify stop behavior and scope independently.
+
 ## Limits and experiments
 
 Use [[concepts/scoped-assurance]] to bound recovery claims. The crash-injection protocol in [[techniques/durable-agent-execution]] distinguishes duplicate effects, lost effects and explicitly unknown outcomes. Consult [[topics/security-and-authority]] for the authority a resumed agent should receive.
