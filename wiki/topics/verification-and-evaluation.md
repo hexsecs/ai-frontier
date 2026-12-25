@@ -108,3 +108,7 @@ What establishes task success, how reliable is the grader, and when can scores b
 - [[evaluations/skill-library-verification-scope]], [[case-studies/cfd-port-bitwise-validation]], and [[benchmarks/swe-sweep-gui]] — Decide whether a gap is in the verification procedure, test conditions, or what the observer can see.
 
 - [[benchmarks/senior-swe-bench]], [[projects/raven-review]], [[evaluations/verification-loop-placement]], and [[benchmarks/beyonddrc]] — Test adaptive graders, learned review procedures, repair interference, and hidden physical checks.
+
+- [[evaluations/audit-starvation]] — Check which violation types an oversight budget neglects. Compare [[techniques/verification-and-evidence]].
+
+- [[benchmarks/evalogy]] — Measure what an evaluation cannot see. Compare [[techniques/verification-and-evidence]].

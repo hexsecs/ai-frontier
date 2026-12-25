@@ -67,3 +67,5 @@ Choose an instrument by its tasks and acceptance rules. Scores across these prot
 - [[benchmarks/deepswe-pro]] — Hidden multi-language coding requirements and selected interaction checks.
 
 - [[benchmarks/researchtree]] — Reference-derivation reconstruction at different decomposition levels.
+
+- [[benchmarks/evalogy]] — Derives deterministic probes from a reference ontology and measures which class-specific detections disappear under ablation.

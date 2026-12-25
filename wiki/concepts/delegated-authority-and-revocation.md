@@ -4,9 +4,11 @@ title: Delegated authority and revocation
 summary: Explain authority scope, inheritance ceilings and revocation independently of task delegation or model instructions.
 type: concept
 created: '2026-11-16'
-updated: 2026-12-11
+updated: 2026-12-25
 depth: full
 sources:
+  - url: https://arxiv.org/html/2612.41317v1
+    retrieved: 2026-12-25
   - url: https://arxiv.org/html/2612.03696v1
     retrieved: 2026-12-11
   - url: https://marinamogilko.co/episode/sHHYVvG_C4Q/
@@ -32,6 +34,8 @@ An **inheritance ceiling** prevents a delegated child from acquiring more author
 A draft is an intermediate artifact, not an authorized external effect. In [[presentations/ethan-mollick-managing-ai-agents]], the speakers describe drafts or forms being sent when they expected them to remain unsent. The anecdotes do not establish which layer failed; the design implication is to scope draft and send separately, and test the actual destination effect rather than relying on the user-facing instruction alone.
 
 ## Mechanisms and limits
+
+Offline authority is a commitment rather than simply cached information. [[projects/budgeted-policy-leases]] ([preprint](https://arxiv.org/html/2612.41317v1), §X) certifies only invariant decisions within an enforced time-limited policy envelope; 13 of 78 attempted policy updates were blocked in simulation. If revocation must remain immediate, the relevant right cannot depend on such a commitment without additional online enforcement. The deny-weighted case certified no allows: count authorization coverage, unavailable work and constrained policy updates separately from task progress.
 
 [[projects/compozy]] documents narrowing default spawned tools to parent authority, retaining stricter workspace policies and canceling descendants under terminal delegated sessions ([changelog](https://raw.githubusercontent.com/compozy/compozy/8cbf8a5a4dcb343f349e2b47635a461bea0c9b24/CHANGELOG.md)). These release fixes describe intended enforcement and lifecycle behavior, not a proven absence of escalation.
 

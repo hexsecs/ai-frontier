@@ -246,3 +246,9 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/editrl]] — Static and dynamic training rewards for proprietary edits.
 - [[projects/vibe-it]] — Revision-bound decision review and contribution evidence.
 - [[projects/the-harness]] — Bounded hierarchical execution and reactive control.
+
+- [[projects/last-place-memory]] — Preserves visible-test acceptance and budgets the conditional loss of memory-assisted retries.
+
+- [[projects/budgeted-policy-leases]] — Models conditional offline authorization using enforced, expiring policy commitments rather than stale cached verdicts.
+
+- [[projects/ramulus]] — Carries research across campaigns in an engine-maintained tree of immutable checked claims with explicit closure conditions.
