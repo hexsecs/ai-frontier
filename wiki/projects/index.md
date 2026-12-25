@@ -229,20 +229,10 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/evograph]] — Repository-scoped skills with lineage and cost accounting.
 - [[projects/codeverifier-evolving-states]] — Early code-state verdicts and repair regions.
 
-- [[projects/datasette-agent-sandbox]] — Pluggable sandbox execution and scoped data transfers.
+- [[projects/datasette-agent-sandbox]] — Pluggable sandbox execution and scoped data transf…1166 tokens truncated…aims are corrected by new nodes rather than overwritten (§2). Only a deterministic engine writes the tree, and another agent must check a claim before it is established. The authors report two proofs of the exact worst-case stretch factor of planar Delaunay triangulations (approximately 1.5934986), with numerical portions checked using interval arithmetic and the authors taking responsibility for the proofs (§3.4). One proof spans two campaigns; the later campaign starts from earlier claims. People selected accepted sources, wrote or approved problem statements, and chose the research question promoted to a campaign (§6). One long-open problem cannot establish the system's general success rate; neither agent critique nor numerical checks alone verify every proof step. The paper links [code and proofs](https://github.com/MoGuanlin/Ramulus); they were not independently executed here.
 
-- [[projects/pi-pending-tool-namespaces]] — Starts scripts while declared tool dependencies connect.
-- [[projects/swelsp-symbol-navigation]] — Uses symbol handles to make search hits navigable.
-- [[projects/academic-literature-skill]] — Constrains citation identities without assuming claim support.
+## Engineering implications
 
-- [[projects/romem]] — Role-owned memory with collaboration traces.
-- [[projects/anytool-agent]] — API-guided demonstration synthesis for unfamiliar tools.
+Unlike [[benchmarks/researchtree]], which measures reconstruction from independently graded problems derived from already-published papers, Ramulus describes open research campaigns and durable claim dependencies. A checked node is an intermediate evidence object, not sufficient alone to establish closure of the root. See [[techniques/embodied-and-scientific-agents]].
 
-- [[projects/raven-review]] — Task-oriented repository navigation and reusable review procedures.
-
-- [[projects/lightspeed-kernel-optimizer]] — Controlled CUDA kernel measurement and acceptance.
-- [[projects/vercel-eve]] — Caller-specific MCP instructions, exposure and session state.
-
-- [[projects/editrl]] — Static and dynamic training rewards for proprietary edits.
-- [[projects/vibe-it]] — Revision-bound decision review and contribution evidence.
-- [[projects/the-harness]] — Bounded hierarchical execution and reactive control.
+**Proposed test:** Choose a bounded mathematical or software-verification question with a precise closure criterion. Interrupt after checked intermediate claims, restart with a separate agent, and test whether it can trace the dependencies, flag a planted faulty premise and satisfy an independently graded final contract.

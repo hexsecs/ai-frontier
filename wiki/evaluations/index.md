@@ -38,3 +38,5 @@ title: Evaluations
 - [[evaluations/verification-loop-placement]] — Conditional non-harm criteria for verifier-gated workflows.
 
 - [[evaluations/coding-agent-convergence]] — Conditional correctness and failed agreement.
+
+- [[evaluations/audit-starvation]] — Compares aggregate oversight recall and worst-violation-type recall when auditing budgets are limited.

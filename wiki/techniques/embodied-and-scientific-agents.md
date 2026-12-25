@@ -5,9 +5,11 @@ title: "Closed-loop instrument and simulation execution"
 summary: "Agents acting on instruments and physical systems, where feedback arrives as measurement, actions carry real cost, and evidence tiers bound every claim."
 type: technique
 created: 2026-11-02
-updated: 2026-12-24
+updated: 2026-12-25
 related: [projects/auctopus, projects/hera, projects/bioagent, projects/molrsi, projects/tinyastral, concepts/validation-tier-gap, concepts/capability-locus, concepts/improvement-lives-in-external-state]
 sources:
+  - url: https://arxiv.org/html/2612.41435v1
+    retrieved: 2026-12-25
   - https://arxiv.org/html/2612.39739v1
   - https://arxiv.org/html/2612.22550v1
   - url: https://arxiv.org/abs/2610.40589
@@ -27,6 +29,8 @@ sources:
 # Closed-loop instrument and simulation execution
 
 ## What it is
+
+[[projects/ramulus]] ([paper](https://arxiv.org/html/2612.41435v1), §§2–3) makes the closure condition and accepted sources durable, while an engine checks reports and preserves checked claims as immutable nodes. This supplies a dependency-bearing research artifact across campaigns, not an assurance of correctness merely from persistence. In contrast, [[benchmarks/researchtree]] decomposes known papers and measures reconstruction. Keep human-approved premises and an independently judged root closure separate from intermediate claim checks and cross-session recovery.
 
 This technique concerns the observe–act–measure loop, including instrument feedback, execution constraints and the boundary between simulated and physical validation. Use [[domains/scientific-and-embodied]] to browse the application area. The comparison is architectural; it does not imply one shared implementation or transferable performance.
 

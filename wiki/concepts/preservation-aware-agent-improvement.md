@@ -4,9 +4,11 @@ title: "Preservation-aware agent improvement"
 summary: "An evolved agent strategy must retain previously verified task coverage, not merely increase aggregate benchmark performance."
 type: concept
 created: 2026-11-09
-updated: 2026-12-11
+updated: 2026-12-25
 depth: full
 sources:
+  - url: https://arxiv.org/html/2612.41406v1
+    retrieved: 2026-12-25
   - url: https://arxiv.org/html/2612.15230v1
     retrieved: 2026-12-11
   - https://arxiv.org/abs/2611.03618
@@ -21,6 +23,8 @@ sources:
 # Preservation-aware agent improvement
 
 ## Claim and mechanism
+
+The last-place rule in [[projects/last-place-memory]] ([study](https://arxiv.org/html/2612.41406v1), §§2–3) offers a different preservation mechanism from learning a better policy: do not replace a visible-test-passing baseline, reserve bounded loss before a record-assisted attempt, and reconcile after independent assessment. An accounting replay reduces the observed worst loss from 30.8 to 4.0 with budget 5, but an incorrect record can pass weak tests and the repair-record gain uses constructed repairs. The guarantee is conditional on bounded cost/harm and accurate assessment; it does not contradict EvoAudit’s regressions under unrestricted strategy replacement.
 
 Optimizing an agent's strategies, harness, or environment can increase aggregate performance while harming individual tasks. A durable improvement loop needs a **regression ledger**, immutable held-out tests, cost accounting, and rollback. This is a cross-study design inference, not a shared technique proven by the authors collectively.
 

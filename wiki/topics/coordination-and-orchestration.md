@@ -53,3 +53,5 @@ No universal team size follows from these different protocols. [[evaluations/age
 ### Can planning change without changing the operation contract?
 
 [[projects/rsigraph]] lets a planner choose graph operations but retains deterministic structural checks. Compare its larger-graph result against the near-ceiling standard tasks.
+
+- [[projects/ramulus]] — Carry checked research claims across campaigns. Compare [[techniques/embodied-and-scientific-agents]].

@@ -5,9 +5,13 @@ title: "Verification and evidence"
 summary: "Checking agent claims against gathered evidence — executable tests, replay scorers, provenance gates — with warrant bounded by the scope actually exercised."
 type: technique
 created: 2026-11-02
-updated: 2026-12-24
+updated: 2026-12-25
 related: [projects/vericua, projects/explorerepair, projects/exlabel, projects/prefix-executability, projects/context-as-infrastructure, projects/github-contribution-check, concepts/scoped-assurance, concepts/abstention-as-first-class-verdict, concepts/structural-constraint-over-instruction]
 sources:
+  - url: https://arxiv.org/html/2612.41276v1
+    retrieved: 2026-12-25
+  - url: https://arxiv.org/html/2612.40776v1
+    retrieved: 2026-12-25
   - https://arxiv.org/html/2612.39703v1
   - https://arxiv.org/html/2612.38770v1
   - https://arxiv.org/html/2612.37458v1
@@ -35,6 +39,8 @@ sources:
 # Verification and evidence
 
 ## What it is
+
+An audit budget adds a selection boundary beyond monitor accuracy. [[evaluations/audit-starvation]] ([study](https://arxiv.org/html/2612.41276v1), Fig. 2) finds that 10% ranked auditing catches only 1.9–7.5% of vague-requirement failures across three synthetic domains despite higher overall recall; a robust allocation is not significantly better than a tuned ranked/random mixture in the multi-step errands task. [[benchmarks/evalogy]] ([study](https://arxiv.org/html/2612.40776v1), §§X–XI) isolates a prior boundary: what the evaluation can describe. Ablating ontology elements concentrates lost detections, and a scorer correction changes model-panel conclusions post hoc. Establish class coverage, audit allocation and scorer validity separately; retest the corrected instrument prospectively.
 
 Verification and evidence is the corpus's shared answer to a recurring defect: an agent's own report that its work is done, correct, or compliant is a claim, and claims settle nothing. The technique replaces the claim with checked evidence. Across the six projects that genuinely instantiate it here, the same architecture recurs with different materials. A checker is separated from the producer whose work is being checked. The checker works on *typed* evidence — observations labelled by where they came from and what they can support — rather than on the producer's narrative. A deterministic rule, an executable test, or a fixed verdict vocabulary disposes of the evidence; the model proposes, the mechanism decides. And the outcome space includes a defined result for "the evidence does not settle this," because a checker forced to decide on insufficient evidence manufactures the very false positives the technique exists to prevent.
 

@@ -98,3 +98,5 @@ Historical coverage is limited by the available original records. October 30–N
 - [2026-12-23](./2026/12/2026-12-23.md) — Agent transport and recovery, interacting code requirements, fixed GPU evaluation, and caller-scoped tools.
 
 - [2026-12-24](./2026/12/2026-12-24.md) — Complementary checks, convergence, revision-bound decisions, research reconstruction and reactive execution.
+
+- [2026-12-25](./2026/12/2026-12-25.md) — Bounded memory retries, offline policy commitments, audit starvation, sustained research and evaluator coverage.

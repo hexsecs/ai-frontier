@@ -70,3 +70,5 @@ The retention section of [[techniques/agent-skills-and-memory]] distinguishes re
 ### Which repository may reuse this procedure?
 
 [[projects/evograph]] distinguishes repository-specific instructions from general skills and preserves lineage through consolidation. Check both scope and the cost of the full configuration.
+
+- [[projects/last-place-memory]] — Preserve a passing baseline before retrieving a repair record. Compare [[concepts/preservation-aware-agent-improvement]].
