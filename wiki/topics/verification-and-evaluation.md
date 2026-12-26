@@ -112,3 +112,5 @@ What establishes task success, how reliable is the grader, and when can scores b
 - [[evaluations/audit-starvation]] — Check which violation types an oversight budget neglects. Compare [[techniques/verification-and-evidence]].
 
 - [[benchmarks/evalogy]] — Measure what an evaluation cannot see. Compare [[techniques/verification-and-evidence]].
+
+- [[benchmarks/digital-tycho]] — Grade discovery separately from fitting a familiar model. Compare [[techniques/evaluation-and-simulation]].

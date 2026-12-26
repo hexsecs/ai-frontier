@@ -72,3 +72,5 @@ The retention section of [[techniques/agent-skills-and-memory]] distinguishes re
 [[projects/evograph]] distinguishes repository-specific instructions from general skills and preserves lineage through consolidation. Check both scope and the cost of the full configuration.
 
 - [[projects/last-place-memory]] — Preserve a passing baseline before retrieving a repair record. Compare [[concepts/preservation-aware-agent-improvement]].
+
+- [[projects/rsi-galaxy]] — Distinguish per-task harness search from trained transfer. Compare [[concepts/improvement-lives-in-external-state]].

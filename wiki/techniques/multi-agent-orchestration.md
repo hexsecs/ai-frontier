@@ -5,9 +5,11 @@ title: "Multi-agent orchestration"
 summary: "Agent coordination through evolving teams, typed contracts, independent exploration and governed handoffs; effects depend on the mechanism."
 type: technique
 created: 2026-11-02
-updated: 2026-11-21
+updated: 2026-12-26
 related: [projects/evoteam, projects/agenticds, projects/explorerepair, projects/openbot]
 sources:
+  - url: https://arxiv.org/html/2612.41017v1
+    retrieved: 2026-12-26
   - url: https://arxiv.org/abs/2610.39813
     retrieved: 2026-11-02
   - url: https://github.com/DEEP-JLU/EvoTeam
@@ -24,6 +26,8 @@ sources:
 # Multi-agent orchestration
 
 ## What it is
+
+[[projects/gcl-mad]] ([study](https://arxiv.org/html/2612.41017v1), Table 3) isolates verifier-call routing with common role outputs and adjudicator. Graph-filtered conflict targets improve the reported GPT-5-mini GPQA score over random and whole-trajectory checks, but only slightly over flat reviewed-conflict ranking. Equal verifier-call counts are not equal total cost; missed conflict edges and wrong adjudications remain possible. Use independent acceptance and compare localized repair against matched-budget full re-evaluation, including regressions.
 
 Multi-agent orchestration coordinates roles, task allocation, handoffs and integration. The cited systems use different mechanisms: [[projects/evoteam]] evolves a reusable team library, [[projects/agenticds]] exchanges typed objects between fixed roles, [[projects/explorerepair]] aggregates independent exploration, and [[projects/openbot]] governs actions and human takeover through a policy gateway.
 
