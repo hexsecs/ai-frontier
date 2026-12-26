@@ -5,9 +5,11 @@ title: "Closed-loop instrument and simulation execution"
 summary: "Agents acting on instruments and physical systems, where feedback arrives as measurement, actions carry real cost, and evidence tiers bound every claim."
 type: technique
 created: 2026-11-02
-updated: 2026-12-25
+updated: 2026-12-26
 related: [projects/auctopus, projects/hera, projects/bioagent, projects/molrsi, projects/tinyastral, concepts/validation-tier-gap, concepts/capability-locus, concepts/improvement-lives-in-external-state]
 sources:
+  - url: https://arxiv.org/html/2612.40874v1
+    retrieved: 2026-12-26
   - url: https://arxiv.org/html/2612.41435v1
     retrieved: 2026-12-25
   - https://arxiv.org/html/2612.39739v1
@@ -29,6 +31,8 @@ sources:
 # Closed-loop instrument and simulation execution
 
 ## What it is
+
+[[projects/kvm-lab-instrument-agents]] ([paper](https://arxiv.org/html/2612.40874v1), Table 1 and discussion) demonstrates external interaction with legacy instrument software without installed host agents. Its 459 basic tasks exclude connected hardware; screen-based judges disagree and an unintended configuration overwrite is reported. The observation boundary restricts what the judge can certify. Neither high UI task success nor an offline instrument PC establishes physical safety; the proposed external gate remains unvalidated.
 
 [[projects/ramulus]] ([paper](https://arxiv.org/html/2612.41435v1), §§2–3) makes the closure condition and accepted sources durable, while an engine checks reports and preserves checked claims as immutable nodes. This supplies a dependency-bearing research artifact across campaigns, not an assurance of correctness merely from persistence. In contrast, [[benchmarks/researchtree]] decomposes known papers and measures reconstruction. Keep human-approved premises and an independently judged root closure separate from intermediate claim checks and cross-session recovery.
 

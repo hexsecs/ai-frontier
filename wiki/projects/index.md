@@ -252,3 +252,9 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/budgeted-policy-leases]] — Models conditional offline authorization using enforced, expiring policy commitments rather than stale cached verdicts.
 
 - [[projects/ramulus]] — Carries research across campaigns in an engine-maintained tree of immutable checked claims with explicit closure conditions.
+
+- [[projects/rsi-galaxy]] — Evolves task-specific harness modules and distills passing traces into a separate general agent checkpoint.
+
+- [[projects/gcl-mad]] — Routes verification calls to typed conflicts between reasoning roles, then adjudicates only when candidates diverge.
+
+- [[projects/kvm-lab-instrument-agents]] — Evaluates external screen-and-input control of offline legacy instrument software without connected physical equipment.

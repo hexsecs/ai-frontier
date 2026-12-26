@@ -69,3 +69,5 @@ Choose an instrument by its tasks and acceptance rules. Scores across these prot
 - [[benchmarks/researchtree]] — Reference-derivation reconstruction at different decomposition levels.
 
 - [[benchmarks/evalogy]] — Derives deterministic probes from a reference ontology and measures which class-specific detections disappear under ablation.
+
+- [[benchmarks/digital-tycho]] — Tests active observations in simulated planetary systems and distinguishes numerical agreement from identifying the underlying law.

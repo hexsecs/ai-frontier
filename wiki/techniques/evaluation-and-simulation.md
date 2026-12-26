@@ -5,9 +5,11 @@ title: "Evaluation and simulation"
 summary: "How this corpus evaluates agents — benchmark construction, trajectory scoring, adversarial testing, instrument audits — and the lenses that discount its scores."
 type: technique
 created: 2026-11-02
-updated: 2026-12-20
+updated: 2026-12-26
 related: [projects/seq-k, projects/webanything, projects/codespecweave, projects/intent-loss-in-smart-contract-synthesis, projects/angler, projects/pre-crime-for-agents, projects/vericua, projects/envos, concepts/evaluator-circularity, concepts/ground-truth-fallibility, concepts/protocol-relative-scores, concepts/comparator-construction-shapes-margins, concepts/validation-tier-gap]
 sources:
+  - url: https://arxiv.org/html/2612.40894v1
+    retrieved: 2026-12-26
   - url: https://arxiv.org/html/2612.29124v1
     retrieved: 2026-12-20
   - url: https://arxiv.org/html/2612.29424v1
@@ -52,6 +54,8 @@ For agent-generated hardware, separate candidate search, independent comparison 
 An evaluation can hold the goal constant and still vary what the agent can know, when it must act, and which evidence the grader accepts. [[benchmarks/muddlebench]] crosses resolvable wording ambiguity with genuinely missing action information, separating first decision from eventual completion. [[benchmarks/pingparty]] compares the same simulated task under paused and live clocks, isolating cost from serving latency and coordination deadlines. [[evaluations/agentic-benchmark-construction]] explains why the scorer itself needs positive examples of alternative valid solutions and negative examples that look plausible. These are three distinct validity controls: information, time and grading. Test them independently before making a general claim about the agent.
 
 ## What it is
+
+[[benchmarks/digital-tycho]] ([study](https://arxiv.org/html/2612.40894v1), §§4–6) separates numerical force agreement from identifying the underlying law. The no-image Newtonian control earns much of the numerical-law component on the pool even without observations; the criterion can probe geometries unavailable to the agent. This is a case where acquiring more evidence need not identify a family: design matched-budget measurements to separate competing predictions and explicitly report unresolved observational equivalence.
 
 Agent evaluation tests outcomes under specified tasks, graders, budgets and environments. The cited work includes benchmark construction, trajectory grading, certification and instrument evaluation. These protocols expose [[concepts/evaluator-circularity]], [[concepts/ground-truth-fallibility]] and [[concepts/protocol-relative-scores]].
 

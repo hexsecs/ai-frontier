@@ -1,13 +1,15 @@
 ---
 uid: 9cafe10f-c05b-4127-8fd8-fc3ea28431e8
 created: 2026-11-02
-updated: 2026-12-03
+updated: 2026-12-26
 type: concept
 depth: full
 title: "Improvement lives in external state"
 summary: "Agents in this corpus improve by editing persistent external state (memory, knowledge modules, skills, team rules) while model weights stay frozen."
 related: [projects/filingloop, projects/garden, projects/hera, projects/karma, projects/molrsi, projects/evoteam, projects/github-copilot-fusion, projects/tinyastral, projects/bioagent, projects/angler, projects/strategist, projects/fa-agent, projects/openwiki, projects/openshelf, projects/open-knowledge-format, projects/llm-wiki]
 sources:
+  - url: https://arxiv.org/html/2612.41368v1
+    retrieved: 2026-12-26
   - url: https://arxiv.org/html/2604.25850v5
     retrieved: 2026-12-03
   - url: https://arxiv.org/abs/2610.39884
@@ -25,6 +27,8 @@ sources:
 # Improvement lives in external state
 
 ## What it is
+
+[[projects/rsi-galaxy]] ([preprint](https://arxiv.org/html/2612.41368v1), §§3–4) explicitly separates two loci: frozen-backbone, task-specific module evolution, then student-weight training on passing traces. On the original AutomationBench tasks, the frozen modules transfer to a new executor with 76 gained and 50 lost solves for GLM-5.3-Flash. A different model is not an unseen task; regression-preserving transfer and distillation must be evaluated separately. External-state improvement is a bounded claim about the frozen stage, not a claim that training is never useful.
 
 The claim: across the systems discussed here, the thing
 that improves is persistent state *around* a frozen model — a skill
