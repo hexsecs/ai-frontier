@@ -74,3 +74,7 @@ The retention section of [[techniques/agent-skills-and-memory]] distinguishes re
 - [[projects/last-place-memory]] — Preserve a passing baseline before retrieving a repair record. Compare [[concepts/preservation-aware-agent-improvement]].
 
 - [[projects/rsi-galaxy]] — Distinguish per-task harness search from trained transfer. Compare [[concepts/improvement-lives-in-external-state]].
+
+- [[projects/onecritic]] — Re-test harness complexity after model training.
+
+- [[projects/clinevolve]] — Reset the repaired task program to measure the repairer.

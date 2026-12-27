@@ -258,3 +258,13 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/gcl-mad]] — Routes verification calls to typed conflicts between reasoning roles, then adjudicates only when candidates diverge.
 
 - [[projects/kvm-lab-instrument-agents]] — Evaluates external screen-and-input control of offline legacy instrument software without connected physical equipment.
+
+- [[projects/onecritic]] — Evolves a video and audio critic harness, trains its model on grounded evidence, and then tests whether the harness can be simplified.
+
+- [[projects/ccv]] — Selects multimodal geometry solutions by agreement between a stated answer and deterministic execution of a symbolic representation.
+
+- [[projects/clinevolve]] — Repairs executable clinical-agent programs under measured regression gates and tests self-editing repairers after resetting task programs.
+
+- [[projects/pydantic-ai]] — Agent framework with explicit message-origin ceilings, tool-availability deltas and selective preservation across compaction.
+
+- [[projects/crewai]] — Agent framework with release-level improvements to approval-aware resume and deferred tool-result handling.

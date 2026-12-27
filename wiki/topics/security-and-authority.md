@@ -62,3 +62,5 @@ Which actions may an agent take, where is that boundary enforced, and what happe
 [[projects/datasette-agent-sandbox]] separates the execution backend from tools and approvals. Test what moves into and out of a disposable session independently.
 
 - [[projects/budgeted-policy-leases]] — Separate offline policy certification from action continuity. Compare [[concepts/delegated-authority-and-revocation]].
+
+- [[projects/pydantic-ai]] — Separate tool withdrawal from the authority of history.

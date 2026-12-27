@@ -4,9 +4,11 @@ title: "Preservation-aware agent improvement"
 summary: "An evolved agent strategy must retain previously verified task coverage, not merely increase aggregate benchmark performance."
 type: concept
 created: 2026-11-09
-updated: 2026-12-25
+updated: 2026-12-27
 depth: full
 sources:
+  - url: https://arxiv.org/html/2612.41292v1
+    retrieved: 2026-12-27
   - url: https://arxiv.org/html/2612.41406v1
     retrieved: 2026-12-25
   - url: https://arxiv.org/html/2612.15230v1
@@ -23,6 +25,8 @@ sources:
 # Preservation-aware agent improvement
 
 ## Claim and mechanism
+
+[[projects/clinevolve]] ([study](https://arxiv.org/html/2612.41292v1), Fig. 3) adds an unchanged-agent replicate as a reference for stochastic regressions. On 2,389 retrospective locked-test patients the full gated/archive method reports 10.1% newly wrong across clinical endpoints versus 9.7% for unchanged reruns; removing both safeguards raises that rate to 18.7% despite larger target gains. This makes regression displacement measurable, not acceptable by default; the two removals were combined and the gates do not establish clinical safety. Where repeated baseline runs are noisy, predeclare a regression budget using both case severity and replicate variation, and keep locked validation distinct from candidate search.
 
 The last-place rule in [[projects/last-place-memory]] ([study](https://arxiv.org/html/2612.41406v1), §§2–3) offers a different preservation mechanism from learning a better policy: do not replace a visible-test-passing baseline, reserve bounded loss before a record-assisted attempt, and reconcile after independent assessment. An accounting replay reduces the observed worst loss from 30.8 to 4.0 with budget 5, but an incorrect record can pass weak tests and the repair-record gain uses constructed repairs. The guarantee is conditional on bounded cost/harm and accurate assessment; it does not contradict EvoAudit’s regressions under unrestricted strategy replacement.
 

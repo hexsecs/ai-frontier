@@ -114,3 +114,5 @@ What establishes task success, how reliable is the grader, and when can scores b
 - [[benchmarks/evalogy]] — Measure what an evaluation cannot see. Compare [[techniques/verification-and-evidence]].
 
 - [[benchmarks/digital-tycho]] — Grade discovery separately from fitting a familiar model. Compare [[techniques/evaluation-and-simulation]].
+
+- [[projects/ccv]] — Check agreement across representations, not just votes.
