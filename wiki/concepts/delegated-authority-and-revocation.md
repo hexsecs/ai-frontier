@@ -4,9 +4,13 @@ title: Delegated authority and revocation
 summary: Explain authority scope, inheritance ceilings and revocation independently of task delegation or model instructions.
 type: concept
 created: '2026-11-16'
-updated: 2026-12-25
+updated: 2026-12-27
 depth: full
 sources:
+  - url: https://github.com/pydantic/pydantic-ai/blob/v2.84.0/docs/authority.md
+    retrieved: 2026-12-27
+  - url: https://github.com/pydantic/pydantic-ai/blob/v2.84.0/docs/tools-advanced.md#mid-run-tool-removals
+    retrieved: 2026-12-27
   - url: https://arxiv.org/html/2612.41317v1
     retrieved: 2026-12-25
   - url: https://arxiv.org/html/2612.03696v1
@@ -34,6 +38,8 @@ An **inheritance ceiling** prevents a delegated child from acquiring more author
 A draft is an intermediate artifact, not an authorized external effect. In [[presentations/ethan-mollick-managing-ai-agents]], the speakers describe drafts or forms being sent when they expected them to remain unsent. The anecdotes do not establish which layer failed; the design implication is to scope draft and send separately, and test the actual destination effect rather than relying on the user-facing instruction alone.
 
 ## Mechanisms and limits
+
+[[projects/pydantic-ai]] v2.84.0 ([authority documentation](https://github.com/pydantic/pydantic-ai/blob/v2.84.0/docs/authority.md), [withdrawal documentation](https://github.com/pydantic/pydantic-ai/blob/v2.84.0/docs/tools-advanced.md#mid-run-tool-removals)) distinguishes source-authority framing from actual tool dispatch. The server records a withdrawal, refuses later calls to the withdrawn tool and does not let a client-reported reveal restore it. Legitimate tool re-addition can restore availability; brokered Code Mode/Tool Bridge calls use a different representation, and a general removal can be summarized by compaction. The documented framing is a behavioral hint, not authorization. Test the real effect after compaction and handoff, not just the model's tool list; no universal revocation claim follows from this release.
 
 Offline authority is a commitment rather than simply cached information. [[projects/budgeted-policy-leases]] ([preprint](https://arxiv.org/html/2612.41317v1), §X) certifies only invariant decisions within an enforced time-limited policy envelope; 13 of 78 attempted policy updates were blocked in simulation. If revocation must remain immediate, the relevant right cannot depend on such a commitment without additional online enforcement. The deny-weighted case certified no allows: count authorization coverage, unavailable work and constrained policy updates separately from task progress.
 

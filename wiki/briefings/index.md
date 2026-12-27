@@ -102,3 +102,5 @@ Historical coverage is limited by the available original records. October 30–N
 - [2026-12-25](./2026/12/2026-12-25.md) — Bounded memory retries, offline policy commitments, audit starvation, sustained research and evaluator coverage.
 
 - [2026-12-26](./2026/12/2026-12-26.md) — Harness search and transfer, localized conflict verification, legacy software control and active observation.
+
+- [2026-12-27](./2026/12/2026-12-27.md) — Harness pruning, representation agreement, repairer transfer, tool withdrawal and approval-aware resume.

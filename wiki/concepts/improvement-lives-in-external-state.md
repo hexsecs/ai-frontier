@@ -1,13 +1,17 @@
 ---
 uid: 9cafe10f-c05b-4127-8fd8-fc3ea28431e8
 created: 2026-11-02
-updated: 2026-12-26
+updated: 2026-12-27
 type: concept
 depth: full
 title: "Improvement lives in external state"
 summary: "Agents in this corpus improve by editing persistent external state (memory, knowledge modules, skills, team rules) while model weights stay frozen."
 related: [projects/filingloop, projects/garden, projects/hera, projects/karma, projects/molrsi, projects/evoteam, projects/github-copilot-fusion, projects/tinyastral, projects/bioagent, projects/angler, projects/strategist, projects/fa-agent, projects/openwiki, projects/openshelf, projects/open-knowledge-format, projects/llm-wiki]
 sources:
+  - url: https://arxiv.org/html/2612.40984v1
+    retrieved: 2026-12-27
+  - url: https://arxiv.org/html/2612.41292v1
+    retrieved: 2026-12-27
   - url: https://arxiv.org/html/2612.41368v1
     retrieved: 2026-12-26
   - url: https://arxiv.org/html/2604.25850v5
@@ -27,6 +31,8 @@ sources:
 # Improvement lives in external state
 
 ## What it is
+
+[[projects/onecritic]] ([study](https://arxiv.org/html/2612.40984v1), Table 7) shows why harness simplification must be re-evaluated after a model update: with the trained checkpoint held fixed, the lean harness preserved reported .842 F1 on 200 Motion Stability clips while reducing tokens 50k→33k. The earlier checkpoint needed the heavier scaffold to reach .772 rather than .708 direct. This single-criterion result does not establish preserved per-case coverage or total training savings. In contrast, [[projects/clinevolve]] ([study](https://arxiv.org/html/2612.41292v1), Fig. 4) deliberately removes task programs and histories to measure reusable repairer improvement at fixed model weights; the matched downstream budget excludes the evolved repairer's extra source-stage compute. A reset or a factorial comparison isolates the artifact that improved; neither approach establishes open-ended recursive growth.
 
 [[projects/rsi-galaxy]] ([preprint](https://arxiv.org/html/2612.41368v1), §§3–4) explicitly separates two loci: frozen-backbone, task-specific module evolution, then student-weight training on passing traces. On the original AutomationBench tasks, the frozen modules transfer to a new executor with 76 gained and 50 lost solves for GLM-5.3-Flash. A different model is not an unseen task; regression-preserving transfer and distillation must be evaluated separately. External-state improvement is a bounded claim about the frozen stage, not a claim that training is never useful.
 

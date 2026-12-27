@@ -5,9 +5,11 @@ title: "Verification and evidence"
 summary: "Checking agent claims against gathered evidence — executable tests, replay scorers, provenance gates — with warrant bounded by the scope actually exercised."
 type: technique
 created: 2026-11-02
-updated: 2026-12-25
+updated: 2026-12-27
 related: [projects/vericua, projects/explorerepair, projects/exlabel, projects/prefix-executability, projects/context-as-infrastructure, projects/github-contribution-check, concepts/scoped-assurance, concepts/abstention-as-first-class-verdict, concepts/structural-constraint-over-instruction]
 sources:
+  - url: https://arxiv.org/html/2612.40941v1
+    retrieved: 2026-12-27
   - url: https://arxiv.org/html/2612.41276v1
     retrieved: 2026-12-25
   - url: https://arxiv.org/html/2612.40776v1
@@ -47,6 +49,8 @@ Verification and evidence is the corpus's shared answer to a recurring defect: a
 That last move is what connects the technique to its governing bound, [[concepts/scoped-assurance]]: a verification result holds only inside the scope actually exercised — the inputs tested, the mistakes exposed, the instances reviewed, the judges validated — and its headline number routinely outruns that scope when quoted. Verification in this corpus is therefore never a guarantee. It is a warrant with edges, and the better systems say where the edges are. Two neighbouring concepts complete the picture. [[concepts/abstention-as-first-class-verdict]] is verification's honest output: the explicit, accounted "insufficient evidence" outcome that keeps a checker from inventing verdicts. [[concepts/structural-constraint-over-instruction]] is what makes verification load-bearing rather than advisory: the checks that hold are properties of the call path — read-only tokens, schema-validated evidence files, allowlisted getters — not instructions asking a model to be careful.
 
 ## Mechanism variants
+
+**Agreement across representations.** [[projects/ccv]] ([study](https://arxiv.org/html/2612.40941v1), §§4, 6) gates consensus on a stated answer matching deterministic execution of a generated geometry representation. On a fixed candidate pool it gains 237 and loses 59 correct evaluation instances versus answer voting; both representation branches originate in the same rollout, and wrong common perception can survive the check. [[evaluations/coding-agent-convergence]] supplies a complementary warning about repeated agreement. A second representation can strengthen the evidence signal without making it independent. Test shared-input errors and compare against an external acceptance oracle.
 
 **Manufactured executable evidence.** [[projects/explorerepair]] repairs vulnerabilities in the setting where the usual oracle does not exist: only 4.1% of 75,807 CVEs had a public proof-of-vulnerability (PoV) test within a year of disclosure. Its executable-evidence agent therefore *builds* the check — tracing attacker-controlled input to the localized code, writing and executing its own PoV test against the vulnerable revision, then repairing and rerunning it — under guardrails that prohibit weakening the test or special-casing its input. The patch is finally graded by evidence the system never sees during repair: the benchmark's hidden PoV test plus the repository's unit tests. Verification here is not a judgment about the patch; it is an execution the patch must survive.
 

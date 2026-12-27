@@ -71,3 +71,5 @@ Use [[concepts/scoped-assurance]] to bound recovery claims. The crash-injection 
 [[projects/openhands-agent-canvas]] documents a notice for sandbox replacement. Check both the notice and which local artifacts actually survived.
 
 - [[projects/kvm-lab-instrument-agents]] — Treat legacy GUI automation as software control, not physical assurance. Compare [[techniques/embodied-and-scientific-agents]].
+
+- [[projects/crewai]] — Preserve the effects that preceded an approval pause.
