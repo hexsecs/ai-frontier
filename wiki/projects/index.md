@@ -268,3 +268,7 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/pydantic-ai]] — Agent framework with explicit message-origin ceilings, tool-availability deltas and selective preservation across compaction.
 
 - [[projects/crewai]] — Agent framework with release-level improvements to approval-aware resume and deferred tool-result handling.
+
+- [[projects/agno]] — Agent framework providing durable queued runs, revision-aware documentation retrieval and reusable evaluation suites.
+
+- [[projects/benchsage]] — Builds executable benchmarks with reusable domain construction skills and separate plan and execution-verification feedback loops.

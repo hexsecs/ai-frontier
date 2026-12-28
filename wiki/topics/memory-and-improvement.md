@@ -78,3 +78,5 @@ The retention section of [[techniques/agent-skills-and-memory]] distinguishes re
 - [[projects/onecritic]] — Re-test harness complexity after model training.
 
 - [[projects/clinevolve]] — Reset the repaired task program to measure the repairer.
+
+- [[benchmarks/rsibench]] — Grade an evolved harness on untouched tasks.

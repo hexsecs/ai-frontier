@@ -71,3 +71,9 @@ Choose an instrument by its tasks and acceptance rules. Scores across these prot
 - [[benchmarks/evalogy]] — Derives deterministic probes from a reference ontology and measures which class-specific detections disappear under ablation.
 
 - [[benchmarks/digital-tycho]] — Tests active observations in simulated planetary systems and distinguishes numerical agreement from identifying the underlying law.
+
+- [[benchmarks/rsibench]] — Measures held-out gains and regressions when fixed-weight agents edit designated components of their own Pi harnesses.
+
+- [[benchmarks/repair-the-repair]] — Evaluates one-step repair from coding-agent states that pass target tests while regressing previously working behavior.
+
+- [[benchmarks/evolvingresearch]] — Measures continuing and newly applicable requirements and scope compliance across predefined multi-turn deep-research tasks.

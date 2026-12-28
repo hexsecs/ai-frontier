@@ -4,9 +4,11 @@ title: Agent state and lifecycle
 summary: Separate session, workspace and external-effect state when reasoning about agent replay, delegation and recovery.
 type: concept
 created: '2026-11-16'
-updated: '2026-11-16'
+updated: 2026-12-28
 depth: full
 sources:
+- https://github.com/agno-agi/agno/blob/v3.3.6/cookbook/05_agent_os/background_tasks/edit_queued_run.py
+- https://arxiv.org/html/2612.41016v1
 - https://raw.githubusercontent.com/agentclientprotocol/agent-client-protocol/4aab69b4e6bcb53965ff5b1141d2f04a62a25c6c/CHANGELOG.md
 - https://raw.githubusercontent.com/compozy/compozy/8cbf8a5a4dcb343f349e2b47635a461bea0c9b24/CHANGELOG.md
 - https://raw.githubusercontent.com/rivet-dev/agents/21c248b1d1d8c3a9d6c1cc7b85531a4a2d0e5c50/docs/content/guides/durable-ai-agents.mdx
@@ -21,6 +23,8 @@ An agent's state is not one transcript. Useful distinctions are **session state*
 A lifecycle describes allowed transitions of those states: work can be admitted, run, wait, finish, fail, be canceled or be reconciled after interruption. The important question is which transition has evidence and authority behind it. An event saying that replay finished does not show that a remote write succeeded.
 
 ## Concrete mechanisms
+
+[[projects/agno]] v3.3.6 ([queue example](https://github.com/agno-agi/agno/blob/v3.3.6/cookbook/05_agent_os/background_tasks/edit_queued_run.py)) documents a mutable pending input under a stable run ID and queue position, with edits refused after the worker starts. The identity of a queued task is therefore not a commitment to immutable arguments; any approval or acceptance should refer to the admitted input revision. [[benchmarks/evolvingresearch]] ([study](https://arxiv.org/html/2612.41016v1), Table 5) finds 12.73–20.57% restoration regressions on reactivated, previously satisfied report criteria even with full execution history. The report benchmark does not test side-effect authorization. Track active requirement state independently of both run identity and history.
 
 [[projects/agent-client-protocol]] documents an unstable-v2 `replay_complete` session update and subagent/configuration surfaces ([ACP changelog](https://raw.githubusercontent.com/agentclientprotocol/agent-client-protocol/4aab69b4e6bcb53965ff5b1141d2f04a62a25c6c/CHANGELOG.md)). These describe communication and reconstruction, not a common durable execution engine.
 
