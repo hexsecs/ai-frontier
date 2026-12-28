@@ -116,3 +116,7 @@ What establishes task success, how reliable is the grader, and when can scores b
 - [[benchmarks/digital-tycho]] — Grade discovery separately from fitting a familiar model. Compare [[techniques/evaluation-and-simulation]].
 
 - [[projects/ccv]] — Check agreement across representations, not just votes.
+
+- [[projects/benchsage]] — Evaluate the generated benchmark, not just the agents it grades.
+
+- [[benchmarks/evolvingresearch]] — Version the active requirements as the user changes direction.

@@ -5,9 +5,11 @@ title: "Evaluation and simulation"
 summary: "How this corpus evaluates agents — benchmark construction, trajectory scoring, adversarial testing, instrument audits — and the lenses that discount its scores."
 type: technique
 created: 2026-11-02
-updated: 2026-12-26
+updated: 2026-12-28
 related: [projects/seq-k, projects/webanything, projects/codespecweave, projects/intent-loss-in-smart-contract-synthesis, projects/angler, projects/pre-crime-for-agents, projects/vericua, projects/envos, concepts/evaluator-circularity, concepts/ground-truth-fallibility, concepts/protocol-relative-scores, concepts/comparator-construction-shapes-margins, concepts/validation-tier-gap]
 sources:
+  - url: https://arxiv.org/html/2612.40707v1
+    retrieved: 2026-12-28
   - url: https://arxiv.org/html/2612.40894v1
     retrieved: 2026-12-26
   - url: https://arxiv.org/html/2612.29124v1
@@ -78,6 +80,8 @@ Simulation is an evaluation substrate in several studies. Using a simulated envi
 **Simulation as substrate, not technique.** Four projects evaluate inside simulated venues: [[projects/webanything]]'s reconstructed, resettable local mirrors of real websites; [[projects/angler]]'s nine finite-state-machine-generated site clones; [[projects/envos]]'s synthetic workplace testbed with containerised services; [[projects/vericua]]'s headless emulator for its online arm. One further use is easy to miss: [[projects/intent-loss-in-smart-contract-synthesis]] simulates a *stakeholder* — its elicitation questions are answered by a model reading the original contract — so simulation sits inside the measurement loop, not just under it. None of these four studies tests simulation as a training methodology: no fidelity-versus-cost theory, no sim-to-real transfer measurement, no comparison of simulation against live evaluation as alternatives. Simulation supplies evaluation infrastructure; the cited studies do not establish a shared simulation methodology.
 
 ## Evidence and measured effects
+
+[[projects/benchsage]] ([study](https://arxiv.org/html/2612.40707v1), Tables 1–2) provides a construction-side intervention: four-role plan/build feedback plus 269 reusable skills yields coding split-half reliability .67 versus .40 without skills, and scientific .85 versus .37, across generated benchmarks for 14 solvers. Separately, the model-judged outcome-validity figures are 77.4% and 67.9%. Different generated tasks, reimplemented comparators and LLM validity judgments limit the result. A more discriminating benchmark is not necessarily a more correct one; audit alternative solution acceptance and invalid-output rejection independently of leaderboard reliability.
 
 **Separate the effect of the evidence interface from acceptance.** [[projects/swelsp-symbol-navigation]] reports lower estimated API cost within matched model–harness settings, with a pruning comparator that solves more tasks in one setting. [[benchmarks/frontiercutbench]] verifies that the video decodes before quality grading and scores missing artifacts zero. Track cost per accepted output and delivery failures separately rather than letting either stand in for quality.
 

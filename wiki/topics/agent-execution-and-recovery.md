@@ -73,3 +73,7 @@ Use [[concepts/scoped-assurance]] to bound recovery claims. The crash-injection 
 - [[projects/kvm-lab-instrument-agents]] — Treat legacy GUI automation as software control, not physical assurance. Compare [[techniques/embodied-and-scientific-agents]].
 
 - [[projects/crewai]] — Preserve the effects that preceded an approval pause.
+
+- [[projects/agno]] — Keep queued intent, evidence revision and run identity distinct.
+
+- [[benchmarks/repair-the-repair]] — Do not treat a partly successful patch as nearly done.

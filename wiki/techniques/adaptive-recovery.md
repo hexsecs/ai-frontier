@@ -5,9 +5,13 @@ summary: "Recovery succeeds when repair scope follows the contribution graph, no
 type: technique
 depth: deep
 created: 2026-11-02
-updated: 2026-12-22
+updated: 2026-12-28
 related: [projects/dittany, projects/repairs-for-whom, projects/dynarev, projects/envos, projects/evoteam, concepts/information-content-dominance, concepts/scoped-assurance]
 sources:
+  - url: https://arxiv.org/html/2612.41320v1
+    retrieved: 2026-12-28
+  - url: https://arxiv.org/html/2612.41016v1
+    retrieved: 2026-12-28
   - url: https://arxiv.org/abs/2610.42144
     retrieved: 2026-11-02
   - url: https://arxiv.org/abs/2610.38610
@@ -50,6 +54,8 @@ A controlled evaluation should cross trigger strategy (none, short cue, rich cue
 **Post-failure adaptation of persistent state ([[projects/evoteam]]).** EvoTeam recovers at two timescales. Within a run, the Chairman monitors execution and can reassign subtasks inside the execution team when allocation blocks progress. Between runs, three reflectors convert execution traces — including failures — into revised persistent state: the Team Reflector revises rosters and team descriptions (and decides whether a provisional team is admitted to the reusable-team library at all), the Rule Reflector creates, revises, or removes interaction rules *only within the team that learned them*, and the Agent Reflector updates individual skills, which are global. The scoping is the safety mechanism: the paper's preliminary study found that carrying evolved collaboration experience naively across heterogeneous tasks *hurts* — team templates cannot support a new division of labor, handoff rules misfire in new contexts — so organization is reused broadly, coordination guidance is quarantined per team, and skills float globally.
 
 ## Evidence and measured effects
+
+[[benchmarks/repair-the-repair]] ([study](https://arxiv.org/html/2612.41320v1), Figs. 3–4) starts from a verified candidate that fixes the target but breaks regression tests. Complete one-attempt recovery is only 11.9–23.9%; explicit dual-objective instructions improve regression repair across three settings, but Qwen's target preservation drops 9.0 points. A different edit interface and no iterative test feedback bound the comparison. When a task state contains partial success, preserve both target fix and prior correct behavior using independent checks; neither reverting everything nor retaining the current candidate solves both. [[benchmarks/evolvingresearch]] offers an analogous report-level distinction when active requirements change: judge regained, retained and withdrawn scope separately, not aggregate completion alone.
 
 All figures below are author-reported from the respective project pages; see Evidence status for provenance.
 

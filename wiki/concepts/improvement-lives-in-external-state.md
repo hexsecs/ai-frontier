@@ -1,13 +1,15 @@
 ---
 uid: 9cafe10f-c05b-4127-8fd8-fc3ea28431e8
 created: 2026-11-02
-updated: 2026-12-27
+updated: 2026-12-28
 type: concept
 depth: full
 title: "Improvement lives in external state"
 summary: "Agents in this corpus improve by editing persistent external state (memory, knowledge modules, skills, team rules) while model weights stay frozen."
 related: [projects/filingloop, projects/garden, projects/hera, projects/karma, projects/molrsi, projects/evoteam, projects/github-copilot-fusion, projects/tinyastral, projects/bioagent, projects/angler, projects/strategist, projects/fa-agent, projects/openwiki, projects/openshelf, projects/open-knowledge-format, projects/llm-wiki]
 sources:
+  - url: https://arxiv.org/html/2612.41450v1
+    retrieved: 2026-12-28
   - url: https://arxiv.org/html/2612.40984v1
     retrieved: 2026-12-27
   - url: https://arxiv.org/html/2612.41292v1
@@ -144,6 +146,8 @@ the router choosing models and execution patterns.
 [[projects/agentic-harness-engineering]] ([preprint](https://arxiv.org/html/2604.25850v5)): Versioned harness components can carry improvements without weight changes, but independent evidence must cover combinations of edits. In AHE the authors report that individual component effects were not additive and that the predictor missed regressions; auditability of edits does not by itself improve regression recall.
 
 ## Evidence against and bounds
+
+[[benchmarks/rsibench]] ([preprint](https://arxiv.org/html/2612.41450v1), Table 2, §6) provides held-out task evidence for frozen-weight Pi harness evolution: Opus 5 gains 8.33 points across separately evolved domain harnesses, GPT-5.5 gains only .55 overall and loses 8.33 in Science. A single trajectory per model–domain cell and no fixed-initial-harness proposer control limit attribution to recursive improvement itself. This is a different transfer condition from [[projects/rsi-galaxy]]'s same-task rerun. Match the total search budget and evaluate independent searches before claiming a stable capacity to self-improve.
 
 External state is a locus, not a guarantee. The memory-files study is
 the null result this concept must carry: planted memory files changed
