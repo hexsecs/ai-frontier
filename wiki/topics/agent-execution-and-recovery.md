@@ -77,3 +77,5 @@ Use [[concepts/scoped-assurance]] to bound recovery claims. The crash-injection 
 - [[projects/agno]] — Keep queued intent, evidence revision and run identity distinct.
 
 - [[benchmarks/repair-the-repair]] — Do not treat a partly successful patch as nearly done.
+
+- [[projects/triggerdsl]] — Make future work an explicit durable obligation.

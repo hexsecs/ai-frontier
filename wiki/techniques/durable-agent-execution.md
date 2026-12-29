@@ -4,9 +4,11 @@ title: "Durable agent execution"
 summary: "Persist execution state, classify interrupted effects and reconcile retries without assuming exactly-once external actions."
 type: technique
 created: 2026-11-14
-updated: 2026-12-21
+updated: 2026-12-29
 depth: full
 sources:
+  - url: https://arxiv.org/html/2612.45175v1
+    retrieved: 2026-12-29
   - url: https://github.com/earendil-works/pi/releases/tag/v1.10.0
     retrieved: 2026-12-20
   - url: https://github.com/OpenHands/OpenHands/releases/tag/v1.55.0
@@ -88,6 +90,8 @@ The primary documents above were read on November 14, 2026; their mechanisms wer
 **Atomic internal state is not exactly-once external effects.** [[projects/microsoft-agent-framework-python-123]] ([Python 1.23 release](https://github.com/microsoft/agent-framework/releases)) documents atomic Memory/Todo writes, completion waits bound to execution identity, and cleanup of abandoned nested streams. These changes target distinct internal race and lifecycle boundaries. [[projects/novelmaker-agent-tool-message-repair]] ([1.7.0 release](https://github.com/wg-1337/NovelMaker/releases)) addresses a different layer: preserving the on-disk history while constructing a valid outgoing tool-call transcript after interruption. Neither establishes whether an external mutation was applied. Crash tests should distinguish durable state, outbound request validity, event ordering and independently observed effects; no cross-project benchmark is reported.
 
 ## Recovery barriers and observable lifecycle ordering
+
+[[projects/triggerdsl]] ([preprint](https://arxiv.org/html/2612.45175v1), §3, Appendix B) makes a separate property explicit: an objective must retain a wake path when reasoning stops. Checkpoint/outbox preparation survives the tested SQLite faults, but a supervisor outage leaves temporary coverage loss before recovery. Distinct wake occurrences retain source cursor and trigger version, and an absence test requires an observation watermark. In the bounded effect schedules, ledger-only tracking still produces duplicate effects unless the sink honors a stable retry key. Test coverage during sleep, evidence completeness and destination idempotency separately; the single-host study does not establish distributed service continuity or learned-trigger quality.
 
 [[projects/holon]] documents a November 21 recovery-before-dispatch barrier and bounded event/payload admission ([v0.60.0](https://github.com/holon-run/holon/releases/tag/v0.60.0)). [[projects/copilot-sdk]] documents a different boundary: fixing an event race where a parent session's idle notification preceded the assistant idle event after background-subagent completion ([preview.4](https://github.com/microsoft/copilot-sdk/releases/tag/v2.0.2-preview.4)). A recovery barrier constrains when *new work starts*; event ordering constrains what *observers can infer*. Neither guarantees that an earlier remote effect was applied once. For a paired fault test, inject a crash before a persisted result and independently delay child completion; score duplicate dispatch, unresolved writes, misleading idle status and final acceptance separately. Both release claims are maintainer-documented, not independently reproduced.
 

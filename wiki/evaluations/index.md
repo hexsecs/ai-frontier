@@ -40,3 +40,5 @@ title: Evaluations
 - [[evaluations/coding-agent-convergence]] — Conditional correctness and failed agreement.
 
 - [[evaluations/audit-starvation]] — Compares aggregate oversight recall and worst-violation-type recall when auditing budgets are limited.
+
+- [[evaluations/synthetic-benchmark-behavioral-fidelity]] — Tests whether accepted synthetic agent benchmark pairs more closely reproduce unsafe-action rates in a specified simulated reference.

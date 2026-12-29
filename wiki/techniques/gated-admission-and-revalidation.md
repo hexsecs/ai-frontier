@@ -4,9 +4,11 @@ title: "Gated admission and revalidation"
 summary: "Validate reusable agent artifacts before admission, retain applicable evidence and revalidate after relevant changes."
 type: technique
 created: 2026-11-14
-updated: 2026-12-09
+updated: 2026-12-29
 depth: full
 sources:
+  - url: https://arxiv.org/html/2612.44826v1
+    retrieved: 2026-12-29
   - https://arxiv.org/html/2610.39508v1
   - https://arxiv.org/html/2610.39884v2
   - https://arxiv.org/html/2611.05251v1
@@ -33,6 +35,8 @@ Sources: [SkillCompiler, program assets and validation](https://arxiv.org/html/2
 Keep candidate creation separate from authority to promote. Record the accepted artifact and the conditions under which its checks apply. Reuse should consult those conditions rather than treating a historical pass as permanent certification. A rollback snapshot supports recovery; it does not identify every semantic regression. Invocation authorization remains distinct from admission: a valid tool may still be inappropriate for the current request. Compare [[projects/toolguardian]] and [[topics/security-and-authority]].
 
 ## Applicability after replay and environment changes
+
+[[projects/skillmonitor]] ([study](https://arxiv.org/html/2612.44826v1), Table 3) holds the AppWorld actor, library, data splits and seeds fixed. Shuffling skill delivery at similar dose yields 43.77 versus 55.08 for the full applicability monitor/judge, near no-skill 43.60. A higher-budget embedding gate also scores lower. The learned timing signal is distinct from a tool's enforced authorization and does not certify skill safety. Use explicit applicability conditions for changing state and test delayed delivery without changing the skill text.
 
 [[techniques/deterministic-workflow-reuse]] compares operation compilation, task compilation and recorded replay. [[projects/skillcompiler]] explicitly requires applicable validation records and observable preconditions; [[projects/agent-browser]] instead documents saved-flow execution tiers ([SkillCompiler](https://arxiv.org/html/2610.39508v1), [agent-browser](https://github.com/vercel-labs/agent-browser/releases/tag/v0.42.0)). Do not infer equivalent admission guarantees from the fact that both reuse an artifact.
 

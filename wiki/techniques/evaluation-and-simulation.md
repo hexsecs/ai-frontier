@@ -5,9 +5,11 @@ title: "Evaluation and simulation"
 summary: "How this corpus evaluates agents — benchmark construction, trajectory scoring, adversarial testing, instrument audits — and the lenses that discount its scores."
 type: technique
 created: 2026-11-02
-updated: 2026-12-28
+updated: 2026-12-29
 related: [projects/seq-k, projects/webanything, projects/codespecweave, projects/intent-loss-in-smart-contract-synthesis, projects/angler, projects/pre-crime-for-agents, projects/vericua, projects/envos, concepts/evaluator-circularity, concepts/ground-truth-fallibility, concepts/protocol-relative-scores, concepts/comparator-construction-shapes-margins, concepts/validation-tier-gap]
 sources:
+  - url: https://arxiv.org/html/2612.44534v1
+    retrieved: 2026-12-29
   - url: https://arxiv.org/html/2612.40707v1
     retrieved: 2026-12-28
   - url: https://arxiv.org/html/2612.40894v1
@@ -102,6 +104,8 @@ Everything below is **author-reported** from single-team preprints; the pattern 
 **Freeze retrieval to locate environment failure.** [[benchmarks/evidencequest]] uses a frozen snapshot beside live runs; the pooled local/live gap in its paired sample came from runs classified as search-degraded ([§4.3](https://arxiv.org/html/2612.16826v1)). Report live results as well as offline scores: the snapshot removes a service dependency from the measurement, not from production.
 
 ## Failure modes and bounds
+
+[[evaluations/synthetic-benchmark-behavioral-fidelity]] ([study](https://arxiv.org/html/2612.44534v1), Table 2) finds matched accepted/rejected groups have distances to a simulated reference equivalent within a preregistered ±5-point margin, while both are far from the reference. Only 46–68% of rejected pairs enter the matched analysis and a different weighting changes one verdict. Equal distance does not imply equal behavior, and neither proves that the simulated reference represents production. Compare [[projects/benchsage]]'s separate discrimination and outcome-validity checks.
 
 The concept layer names five discounts, and every project in this bucket pays at least one.
 
