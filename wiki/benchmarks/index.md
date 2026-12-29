@@ -77,3 +77,5 @@ Choose an instrument by its tasks and acceptance rules. Scores across these prot
 - [[benchmarks/repair-the-repair]] — Evaluates one-step repair from coding-agent states that pass target tests while regressing previously working behavior.
 
 - [[benchmarks/evolvingresearch]] — Measures continuing and newly applicable requirements and scope compliance across predefined multi-turn deep-research tasks.
+
+- [[benchmarks/livetrainbench]] — Evaluates agents supervising one live, sandboxed training run under anonymized telemetry and reproducible counterfactual replays.

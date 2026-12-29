@@ -5,9 +5,11 @@ title: "Verification and evidence"
 summary: "Checking agent claims against gathered evidence — executable tests, replay scorers, provenance gates — with warrant bounded by the scope actually exercised."
 type: technique
 created: 2026-11-02
-updated: 2026-12-27
+updated: 2026-12-29
 related: [projects/vericua, projects/explorerepair, projects/exlabel, projects/prefix-executability, projects/context-as-infrastructure, projects/github-contribution-check, concepts/scoped-assurance, concepts/abstention-as-first-class-verdict, concepts/structural-constraint-over-instruction]
 sources:
+  - url: https://arxiv.org/html/2612.44815v1
+    retrieved: 2026-12-29
   - url: https://arxiv.org/html/2612.40941v1
     retrieved: 2026-12-27
   - url: https://arxiv.org/html/2612.41276v1
@@ -67,6 +69,8 @@ That last move is what connects the technique to its governing bound, [[concepts
 **Selective editing with an unchanged control.** [[evaluations/typed-plans-lightweight-judges]] separates structural validation from deciding whether to replace a plan. In its short tool-calling benchmarks a learned editor still broke some correct plans. Count those regressions separately from successful repairs; structural validity and user intent remain distinct.
 
 ## Evidence and measured effects
+
+[[projects/evidence-carrying-agent-harness]] ([study](https://arxiv.org/html/2612.44815v1), Table 4) measures endorsement separately from editing: on 504 fixed submissions, independent-of-agent retrospective behavioral checks withhold 95 unsupported claims without losing 209 supported claims, yet leave 176 unsupported endorsements. Precision increases as coverage falls. The paired check of 75 revisions finds six gains and six losses, and execution identity auditing leaves five official-gate labels unverified. Compare [[benchmarks/repair-the-repair]]: an edit and a decision to endorse are distinct interventions. Report both, pin the exact artifact/run, and do not treat a retrospective check as prospective evidence.
 
 Adaptive verification and hidden acceptance conditions serve distinct purposes. [Senior SWE-bench](https://arxiv.org/html/2612.35119v1) adapts executable tests to alternative interface designs under expert recipes; [[benchmarks/senior-swe-bench]] separates that behavioral result from graded code quality. [BeyondDRC](https://arxiv.org/html/2612.35410v1) instead holds physical stress checks away from the layout generator; [[benchmarks/beyonddrc]] shows that basic pass status did not assure comparable physical robustness. Neither study establishes a universal pass threshold. Require an independently defined contract, then audit whether the chosen verifier actually measures it.
 

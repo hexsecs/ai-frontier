@@ -106,3 +106,5 @@ Historical coverage is limited by the available original records. October 30–N
 - [2026-12-27](./2026/12/2026-12-27.md) — Harness pruning, representation agreement, repairer transfer, tool withdrawal and approval-aware resume.
 
 - [2026-12-28](./2026/12/2026-12-28.md) — Queued intent, held-out harness evolution, partial repair, benchmark construction and changing research requirements.
+
+- [2026-12-29](./2026/12/2026-12-29.md) — Durable wakes, completion claim evidence, skill timing, benchmark fidelity and live training supervision.

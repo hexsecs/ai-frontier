@@ -5,9 +5,11 @@ title: "Closed-loop instrument and simulation execution"
 summary: "Agents acting on instruments and physical systems, where feedback arrives as measurement, actions carry real cost, and evidence tiers bound every claim."
 type: technique
 created: 2026-11-02
-updated: 2026-12-26
+updated: 2026-12-29
 related: [projects/auctopus, projects/hera, projects/bioagent, projects/molrsi, projects/tinyastral, concepts/validation-tier-gap, concepts/capability-locus, concepts/improvement-lives-in-external-state]
 sources:
+  - url: https://arxiv.org/html/2612.44999v1
+    retrieved: 2026-12-29
   - url: https://arxiv.org/html/2612.40874v1
     retrieved: 2026-12-26
   - url: https://arxiv.org/html/2612.41435v1
@@ -99,6 +101,8 @@ All results below are **author-reported**; none has an independent replication. 
 - **Tier discipline as method.** The disciplined pages here (HERA's sealed protocol, BioAgent's learning/evaluation separation, Auctopus's unrelaxed criteria) suggest a transferable assessment template for physical agents. Whether adopting it changes results — or only their credibility — is unmeasured.
 
 ## Evidence status
+
+[[benchmarks/livetrainbench]] ([preprint](https://arxiv.org/html/2612.44999v1), Fig. 5) tests online supervision of deterministic computational training states rather than physical actuators. At fixed training compute the reported sparse deep reasoning setting outperforms frequent shallow decisions at fewer inference tokens, while frequent shallow decisions harm 19/20 runs in two fragile regimes. Observed-ceiling normalization and one-worker workloads limit transfer. More frequent observation does not imply better intervention; checkpointed no-op counterfactuals and independent held-out outcomes measure the effect of the intervention itself.
 
 Measurements are attributed to their authors or vendors at the point of use. The cross-project comparisons are analyst interpretations, not new experiments or evidence of a shared implementation. No independent replication is cited.
 

@@ -272,3 +272,9 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/agno]] — Agent framework providing durable queued runs, revision-aware documentation retrieval and reusable evaluation suites.
 
 - [[projects/benchsage]] — Builds executable benchmarks with reusable domain construction skills and separate plan and execution-verification feedback loops.
+
+- [[projects/triggerdsl]] — A restricted continuation contract with source-completeness checks, durable wake occurrences and prepared sleep.
+
+- [[projects/evidence-carrying-agent-harness]] — Evaluates coding-agent completion claims separately from patch acceptance, revision effects and execution provenance.
+
+- [[projects/skillmonitor]] — Uses a trained applicability monitor and a second judge to inject reusable procedure guidance at relevant execution steps.

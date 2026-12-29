@@ -120,3 +120,9 @@ What establishes task success, how reliable is the grader, and when can scores b
 - [[projects/benchsage]] — Evaluate the generated benchmark, not just the agents it grades.
 
 - [[benchmarks/evolvingresearch]] — Version the active requirements as the user changes direction.
+
+- [[projects/evidence-carrying-agent-harness]] — Measure what a completion claim tells the developer.
+
+- [[evaluations/synthetic-benchmark-behavioral-fidelity]] — Test validator selection against measured behavior.
+
+- [[benchmarks/livetrainbench]] — Measure the effect of intervening during a live training run.

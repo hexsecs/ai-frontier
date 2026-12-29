@@ -80,3 +80,5 @@ The retention section of [[techniques/agent-skills-and-memory]] distinguishes re
 - [[projects/clinevolve]] — Reset the repaired task program to measure the repairer.
 
 - [[benchmarks/rsibench]] — Grade an evolved harness on untouched tasks.
+
+- [[projects/skillmonitor]] — Time skill delivery to the applicable state.
