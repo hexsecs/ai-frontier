@@ -4,9 +4,13 @@ title: "Preservation-aware agent improvement"
 summary: "An evolved agent strategy must retain previously verified task coverage, not merely increase aggregate benchmark performance."
 type: concept
 created: 2026-11-09
-updated: 2026-12-27
+updated: 2026-12-30
 depth: full
 sources:
+  - url: https://arxiv.org/html/2612.44407v1
+    retrieved: 2026-12-30
+  - url: https://arxiv.org/html/2612.45391v1
+    retrieved: 2026-12-30
   - url: https://arxiv.org/html/2612.41292v1
     retrieved: 2026-12-27
   - url: https://arxiv.org/html/2612.41406v1
@@ -33,6 +37,8 @@ The last-place rule in [[projects/last-place-memory]] ([study](https://arxiv.org
 Optimizing an agent's strategies, harness, or environment can increase aggregate performance while harming individual tasks. A durable improvement loop needs a **regression ledger**, immutable held-out tests, cost accounting, and rollback. This is a cross-study design inference, not a shared technique proven by the authors collectively.
 
 ## Evidence and distinctions
+
+The optimization workspace need not use the same admission rules as deployment. [[projects/seams]] ([paper](https://arxiv.org/html/2612.44407v1), Table 3) retains structurally valid negative-gain experimental edits while freezing poorly performing components and rolling back crashes. Immediate rollback scores lower in both ablated models on the repeatedly used 89-task development benchmark, but that does not bound loss on unseen tasks. [[projects/reelvolve]] ([paper](https://arxiv.org/html/2612.45391v1), Table 3) shows component interaction: evolved conditioning with initial scene code scores 70.2 versus 71.7 for the original pair; with evolved scene code the same change increases 75.4 to 76.8. These results distinguish exploratory intermediate state from the selected artifact. Keep an independently accepted production baseline outside the mutable search state and test component combinations, per-case regressions and truly held-out criteria before promotion.
 
 - **Strategist** ([[projects/strategist]], [paper](https://arxiv.org/abs/2611.03618)) evolves reusable inference programs and reports improvements on 24/30 benchmarks, with reported lower inference cost. This demonstrates strategy search, **not** a guarantee that all previously solved cases are retained.
 - **EvoAudit** ([[projects/evoaudit]], [paper](https://arxiv.org/abs/2611.07624)) reports that all 16 evolved agents both gained and lost task coverage; one improved reliability by 5.2 points while losing ten solved tasks. Its selection diagnostics directly motivate preservation-aware admission.

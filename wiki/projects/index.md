@@ -278,3 +278,15 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/evidence-carrying-agent-harness]] — Evaluates coding-agent completion claims separately from patch acceptance, revision effects and execution provenance.
 
 - [[projects/skillmonitor]] — Uses a trained applicability monitor and a second judge to inject reusable procedure guidance at relevant execution steps.
+
+- [[projects/swe-xplorer]] — Iterative tree search shares observations at equal tracked code states, then selects a repair from retained candidates.
+
+- [[projects/flashcodereview]] — Gathers dependency evidence before parallel code review, using bounded follow-up reads and a separate finding-refinement pass.
+
+- [[projects/seams]] — Evolves a fixed-weight harness using adaptive atomic edit scopes, paired task feedback and crash rollback.
+
+- [[projects/handoffharness]] — Reassesses mobile task progress after human takeover with structured verification, execution and fallback branches.
+
+- [[projects/reelvolve]] — Replays and evolves scene-construction and video-conditioning programs under multidimensional video evaluation.
+
+- [[projects/harnesscheck-interrupted-tool-calls]] — Tests interrupted tool reports and retry behavior against independently observed simulated effects.

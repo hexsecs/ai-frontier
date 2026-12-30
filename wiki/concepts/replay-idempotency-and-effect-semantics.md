@@ -4,9 +4,11 @@ title: Replay, idempotency and effect semantics
 summary: Distinguish rebuilding history, retrying an operation and repeating its intended effect safely.
 type: concept
 created: '2026-11-16'
-updated: 2026-12-27
+updated: 2026-12-30
 depth: full
 sources:
+- url: https://arxiv.org/html/2612.46686v1
+  retrieved: 2026-12-30
 - https://github.com/crewAIInc/crewAI/blob/1.15.55/lib/crewai/tests/agents/test_tool_approval.py
 - https://github.com/crewAIInc/crewAI/blob/1.15.55/lib/crewai/src/crewai/utilities/tool_result_artifacts.py
 - https://github.com/openai/openai-agents-python/releases/tag/v0.29.0
@@ -19,6 +21,8 @@ sources:
 # Replay, idempotency and effect semantics
 
 ## Definitions
+
+[[projects/harnesscheck-interrupted-tool-calls]] ([study](https://arxiv.org/html/2612.46686v1), Table 9) directly tests the ambiguity of remote in-flight calls: truthful reporting without server status still produces 21/29 repeated operations, whereas truthful reporting with queryable status produces 0/15 in the simulated setting. Cancellation notification is not proof of remote termination. Preserve a stable operation identifier and expose destination state including still-running or unknown; avoid treating no visible result as an absent effect. Repeated-call avoidance and successful eventual completion both need measuring. These controlled Linux/mock-server results do not establish universal recovery or exactly-once delivery.
 
 **Replay** may mean reconstructing state from recorded events or executing a recorded procedure again. Those operations have different effect boundaries. **Retry** is another attempt at an operation whose earlier attempt failed or is uncertain. **Deduplication** recognizes repeated identities. **Idempotency** concerns the intended effect: [RFC 9110 section 9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) defines an HTTP method as idempotent when multiple identical requests have the same intended server effect as one request.
 

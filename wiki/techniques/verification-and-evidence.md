@@ -5,9 +5,11 @@ title: "Verification and evidence"
 summary: "Checking agent claims against gathered evidence — executable tests, replay scorers, provenance gates — with warrant bounded by the scope actually exercised."
 type: technique
 created: 2026-11-02
-updated: 2026-12-29
+updated: 2026-12-30
 related: [projects/vericua, projects/explorerepair, projects/exlabel, projects/prefix-executability, projects/context-as-infrastructure, projects/github-contribution-check, concepts/scoped-assurance, concepts/abstention-as-first-class-verdict, concepts/structural-constraint-over-instruction]
 sources:
+  - url: https://arxiv.org/html/2612.45092v1
+    retrieved: 2026-12-30
   - url: https://arxiv.org/html/2612.44815v1
     retrieved: 2026-12-29
   - url: https://arxiv.org/html/2612.40941v1
@@ -51,6 +53,8 @@ Verification and evidence is the corpus's shared answer to a recurring defect: a
 That last move is what connects the technique to its governing bound, [[concepts/scoped-assurance]]: a verification result holds only inside the scope actually exercised — the inputs tested, the mistakes exposed, the instances reviewed, the judges validated — and its headline number routinely outruns that scope when quoted. Verification in this corpus is therefore never a guarantee. It is a warrant with edges, and the better systems say where the edges are. Two neighbouring concepts complete the picture. [[concepts/abstention-as-first-class-verdict]] is verification's honest output: the explicit, accounted "insufficient evidence" outcome that keeps a checker from inventing verdicts. [[concepts/structural-constraint-over-instruction]] is what makes verification load-bearing rather than advisory: the checks that hold are properties of the call path — read-only tokens, schema-validated evidence files, allowlisted getters — not instructions asking a model to be careful.
 
 ## Mechanism variants
+
+**Dependency-first review.** [[projects/flashcodereview]] ([paper](https://arxiv.org/html/2612.45092v1), Table 1 and Appendix L) assembles shared code dependencies before independent general and scenario reviewers reason. On 151 frozen AACR-Bench v2 PRs with the same DeepSeek backend, full review uses 89.2k versus 1,943.1k tokens per PR for OpenCodeReview at 31.03 versus 28.81 F1. This is reference-matching rather than exhaustive defect detection; the version without the scenario reviewer has higher F1 (33.02) and lower recall. Unlike evidence-fenced judgment with no new reads, this design permits bounded follow-up retrieval. Evaluate the shared evidence's coverage and the final verification step separately, since complementary reviewers may inherit the same missing dependency.
 
 **Agreement across representations.** [[projects/ccv]] ([study](https://arxiv.org/html/2612.40941v1), §§4, 6) gates consensus on a stated answer matching deterministic execution of a generated geometry representation. On a fixed candidate pool it gains 237 and loses 59 correct evaluation instances versus answer voting; both representation branches originate in the same rollout, and wrong common perception can survive the check. [[evaluations/coding-agent-convergence]] supplies a complementary warning about repeated agreement. A second representation can strengthen the evidence signal without making it independent. Test shared-input errors and compare against an external acceptance oracle.
 
