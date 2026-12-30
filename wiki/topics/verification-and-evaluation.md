@@ -126,3 +126,7 @@ What establishes task success, how reliable is the grader, and when can scores b
 - [[evaluations/synthetic-benchmark-behavioral-fidelity]] — Test validator selection against measured behavior.
 
 - [[benchmarks/livetrainbench]] — Measure the effect of intervening during a live training run.
+
+- [[projects/swe-xplorer]] — Reuse search evidence without equating repository state with environment state.
+
+- [[projects/flashcodereview]] — Gather shared review evidence before parallel diagnosis.

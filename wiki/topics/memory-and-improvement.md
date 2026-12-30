@@ -82,3 +82,7 @@ The retention section of [[techniques/agent-skills-and-memory]] distinguishes re
 - [[benchmarks/rsibench]] — Grade an evolved harness on untouched tasks.
 
 - [[projects/skillmonitor]] — Time skill delivery to the applicable state.
+
+- [[projects/seams]] — Separate permission to edit from permission to deploy.
+
+- [[projects/reelvolve]] — Evolve coupled production stages without optimizing only fidelity to the proxy.

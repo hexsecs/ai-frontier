@@ -5,9 +5,13 @@ summary: "Recovery succeeds when repair scope follows the contribution graph, no
 type: technique
 depth: deep
 created: 2026-11-02
-updated: 2026-12-28
+updated: 2026-12-30
 related: [projects/dittany, projects/repairs-for-whom, projects/dynarev, projects/envos, projects/evoteam, concepts/information-content-dominance, concepts/scoped-assurance]
 sources:
+  - url: https://arxiv.org/html/2612.44936v1
+    retrieved: 2026-12-30
+  - url: https://arxiv.org/html/2612.44234v1
+    retrieved: 2026-12-30
   - url: https://arxiv.org/html/2612.41320v1
     retrieved: 2026-12-28
   - url: https://arxiv.org/html/2612.41016v1
@@ -42,6 +46,8 @@ Adaptive recovery changes the response to failure based on observed state or fee
 A controlled evaluation should cross trigger strategy (none, short cue, rich cue) with recovery scope (command, block, full reset), then measure final executable setup, verified tests, false interventions, rollback collateral damage and cost. No factorial result is claimed here.
 
 ## Mechanism variants
+
+**Reconcile before resuming.** [[projects/swe-xplorer]] ([paper](https://arxiv.org/html/2612.44936v1), §§4.3–4.6) combines search observations only at identical tracked code state; at 50 expansions its candidate ceiling of 67.0% exceeds final acceptance of 61.4%. Such reconciliation assumes ignored or external state cannot affect observations. [[projects/handoffharness]] ([paper](https://arxiv.org/html/2612.44234v1), Table 2) instead refreshes observations after a human changes the environment, then determines whether to execute, verify or fall back. Its mean recovery advantage over reset is not uniform across agents. These mechanisms motivate different cache rules: reuse evidence only where its dependencies remain valid, and re-read state after an unobserved change before deciding what remains. Neither establishes exactly-once effects.
 
 **Detect-then-repair over a contribution graph ([[projects/dittany]]).** Dittany derives, for each subtask of a multi-agent application, an *expected contribution* with acceptance conditions, and links contributions into a graph whose edges connect outputs to the inputs that consume them. Runtime checkers label each condition **satisfied**, **violated**, or **unestablished**; only the latter two trigger repair, and pending checks resume when their inputs arrive. Repair then runs at two scopes. *Action-level repair* fixes the current action using inputs it already has — recomputation of a failed calculation, evidence-constrained revision of content against the unmet condition, constrained reassignment of adjustable choices, method substitution. *Graph-level repair* fires when recovery needs what no local fix can supply: it computes the *contribution gap* (missing content plus unestablished or violated conditions), builds a repair subgraph that recursively spawns subtasks producing the missing inputs, re-checks every unfinished node that will receive a recovery output, and reopens previously accepted results — and their completed consumers — when rechecking invalidates them, while independent contributions whose conditions still hold are retained. Escalation from action to graph scope happens only when action-level repair ends with unmet conditions and budget remains; budgets are not reset by escalation.
 

@@ -5,9 +5,11 @@ title: "Closed-loop instrument and simulation execution"
 summary: "Agents acting on instruments and physical systems, where feedback arrives as measurement, actions carry real cost, and evidence tiers bound every claim."
 type: technique
 created: 2026-11-02
-updated: 2026-12-29
+updated: 2026-12-30
 related: [projects/auctopus, projects/hera, projects/bioagent, projects/molrsi, projects/tinyastral, concepts/validation-tier-gap, concepts/capability-locus, concepts/improvement-lives-in-external-state]
 sources:
+  - url: https://arxiv.org/html/2612.45391v1
+    retrieved: 2026-12-30
   - url: https://arxiv.org/html/2612.44999v1
     retrieved: 2026-12-29
   - url: https://arxiv.org/html/2612.40874v1
@@ -33,6 +35,8 @@ sources:
 # Closed-loop instrument and simulation execution
 
 ## What it is
+
+[[projects/reelvolve]] ([study](https://arxiv.org/html/2612.45391v1), §§3.2–3.4) uses executable scene proxies and replayable generation requests to isolate which stage contributed a visual error. Unlike a single end-to-end regenerate loop, intermediate rendering can be checked before calling the expensive video generator. A judge scores motion, appearance, task constraints and visual quality separately; a shared model judge and repeatedly consulted selection set limit generalization. Explicit geometric event tests and untouched task instances would complement visual assessment.
 
 [[projects/kvm-lab-instrument-agents]] ([paper](https://arxiv.org/html/2612.40874v1), Table 1 and discussion) demonstrates external interaction with legacy instrument software without installed host agents. Its 459 basic tasks exclude connected hardware; screen-based judges disagree and an unintended configuration overwrite is reported. The observation boundary restricts what the judge can certify. Neither high UI task success nor an offline instrument PC establishes physical safety; the proposed external gate remains unvalidated.
 

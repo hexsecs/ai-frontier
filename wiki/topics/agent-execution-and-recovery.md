@@ -79,3 +79,7 @@ Use [[concepts/scoped-assurance]] to bound recovery claims. The crash-injection 
 - [[benchmarks/repair-the-repair]] — Do not treat a partly successful patch as nearly done.
 
 - [[projects/triggerdsl]] — Make future work an explicit durable obligation.
+
+- [[projects/handoffharness]] — Recover from the current task state after a human handoff.
+
+- [[projects/harnesscheck-interrupted-tool-calls]] — Do not equate a missing result with no effect.
