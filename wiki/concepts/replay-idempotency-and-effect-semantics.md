@@ -4,9 +4,11 @@ title: Replay, idempotency and effect semantics
 summary: Distinguish rebuilding history, retrying an operation and repeating its intended effect safely.
 type: concept
 created: '2026-11-16'
-updated: 2026-12-30
+updated: 2026-12-31
 depth: full
 sources:
+- url: https://arxiv.org/html/2612.47799v1
+  retrieved: 2026-12-31
 - url: https://arxiv.org/html/2612.46686v1
   retrieved: 2026-12-30
 - https://github.com/crewAIInc/crewAI/blob/1.15.55/lib/crewai/tests/agents/test_tool_approval.py
@@ -39,6 +41,8 @@ The RFC explicitly permits other per-request effects such as logging and warns a
 Sources: [ACP changelog](https://raw.githubusercontent.com/agentclientprotocol/agent-client-protocol/4aab69b4e6bcb53965ff5b1141d2f04a62a25c6c/CHANGELOG.md), [Rivet guide](https://raw.githubusercontent.com/rivet-dev/agents/21c248b1d1d8c3a9d6c1cc7b85531a4a2d0e5c50/docs/content/guides/durable-ai-agents.mdx), [agent-browser v0.42 release](https://github.com/vercel-labs/agent-browser/releases/tag/v0.42.0). The comparison is architectural, not a shared performance result.
 
 ## The uncertain-effect interval
+
+Cross-tool fallback changes deduplication scope. [[projects/atos-k0]] ([paper](https://arxiv.org/html/2612.47799v1), §§3–6) derives recovery plans conditional on explicit cross-history guards and closed execution, not endpoint request keys alone. In the 120 constrained task families, exact synthesis completes 103 versus 93 for guard-aware sequential reconciliation without duplicates under the supplied model; unrestricted per-item status makes their recovery rates equal on the factorial grid. An inaccurate guard, stale observation or missing effect invalidates the proof (Table 4). Treat fencing of abandoned workers, sink-level identity and complete effect contracts as prerequisites, and do not treat an impossibility certificate in a bounded model as impossibility under all services.
 
 [[projects/crewai]] 1.15.55 ([tagged approval tests](https://github.com/crewAIInc/crewAI/blob/1.15.55/lib/crewai/tests/agents/test_tool_approval.py)) illustrates the narrower problem of preserving the already-executed prefix through a human-approval pause. Its fixtures retain earlier calls on approval or rejection, and exclude calls after a pause that never ran. A previously approved call fails when the named approval tool is missing or no longer listed at resume. That is a recorded-prefix and revalidation mechanism, not exactly-once remote commit semantics. Temporary result pointers have their own expiration, as the [artifact store](https://github.com/crewAIInc/crewAI/blob/1.15.55/lib/crewai/src/crewai/utilities/tool_result_artifacts.py) shows: recoverability within one execution does not imply durable access after cleanup.
 

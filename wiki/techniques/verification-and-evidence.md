@@ -5,9 +5,11 @@ title: "Verification and evidence"
 summary: "Checking agent claims against gathered evidence — executable tests, replay scorers, provenance gates — with warrant bounded by the scope actually exercised."
 type: technique
 created: 2026-11-02
-updated: 2026-12-30
+updated: 2026-12-31
 related: [projects/vericua, projects/explorerepair, projects/exlabel, projects/prefix-executability, projects/context-as-infrastructure, projects/github-contribution-check, concepts/scoped-assurance, concepts/abstention-as-first-class-verdict, concepts/structural-constraint-over-instruction]
 sources:
+  - url: https://arxiv.org/html/2612.48948v1
+    retrieved: 2026-12-31
   - url: https://arxiv.org/html/2612.45092v1
     retrieved: 2026-12-30
   - url: https://arxiv.org/html/2612.44815v1
@@ -99,6 +101,8 @@ All figures below are author-reported, under the conditions on the project pages
 **The price of evidence is real.** VeriCUA trades cost for evidence at roughly an order of magnitude more calls than a single-call judge (offline WebArena: 150K–208K tokens per trajectory against 43K–61K for three judges *together*), which suits filtering and reward assignment, not interactive use. Contribution Check's containment, by contrast, is cheap — three runs at roughly 8–9 minutes and about 30,000 tokens each, 38 API calls and zero errors in total — but that telemetry is all the evidence its page has: GitHub reporting on its own workflow, with no accuracy evaluation of the verdicts at all.
 
 ## Failure modes and bounds
+
+Intervention timing is not sufficient when the reviser lacks information. [[evaluations/second-look-tool-checks]] ([study](https://arxiv.org/html/2612.48948v1), §§4–6) compares oracle timing with corrective content. On BFCL, a correctly timed reconsideration gives much less benefit than a supplied gold action; a dry-run error helps rejected calls, whereas accepted but wrong-scope calls often need evidence the tool cannot expose. Checking a premature reply supplies a different intervention point. Cloned benchmark state enables safe previews; do not implement a “preview” by executing an external write. Distinguish false completion, legitimately required confirmations, and avoidable hand-back by checking the user's actual authority and intent.
 
 **Reference identity is not entailment.** [[projects/academic-literature-skill]] ties bibliography entries to a search ledger, yet its study still finds misinterpretations among checked numeric statements. Audit the population, unit and comparison beside an independently checked reference key; a number's presence in a paper does not establish the claim.
 

@@ -110,3 +110,5 @@ Historical coverage is limited by the available original records. October 30–N
 - [2026-12-29](./2026/12/2026-12-29.md) — Durable wakes, completion claim evidence, skill timing, benchmark fidelity and live training supervision.
 
 - [2026-12-30](./2026/12/2026-12-30.md) — Iterative repair search, review evidence, adaptive edit scopes, human handoffs, coupled production programs and interrupted tool-call evidence.
+
+- [2026-12-31](./2026/12/2026-12-31.md) — Memory schema reconciliation, measured harness evidence, certified tool recovery, repeated-run variance, second-look checks and dual-speed GUI control.

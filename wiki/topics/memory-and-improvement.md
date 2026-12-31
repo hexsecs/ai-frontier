@@ -86,3 +86,7 @@ The retention section of [[techniques/agent-skills-and-memory]] distinguishes re
 - [[projects/seams]] — Separate permission to edit from permission to deploy.
 
 - [[projects/reelvolve]] — Evolve coupled production stages without optimizing only fidelity to the proxy.
+
+- [[projects/vayl]] — Make memory keys express replacement and coexistence.
+
+- [[projects/evimap]] — Use versioned outcomes before assigning correction credit.

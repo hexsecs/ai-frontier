@@ -290,3 +290,11 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/reelvolve]] — Replays and evolves scene-construction and video-conditioning programs under multidimensional video evaluation.
 
 - [[projects/harnesscheck-interrupted-tool-calls]] — Tests interrupted tool reports and retry behavior against independently observed simulated effects.
+
+- [[projects/vayl]] — Separates model extraction and deterministic slot reconciliation, measuring loss of valid values and retention of expired ones.
+
+- [[projects/evimap]] — Retains versioned task outcomes and compares repeated parent and candidate behavior before crediting a harness edit.
+
+- [[projects/atos-k0]] — Synthesizes and verifies recovery plans for partially executed batches under explicit effect contracts and observation limits.
+
+- [[projects/skycua]] — Trains a fast action head on a frozen visual backbone with one-step slow-policy handoffs for uncertain or stalled decisions.

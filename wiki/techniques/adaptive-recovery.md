@@ -5,9 +5,11 @@ summary: "Recovery succeeds when repair scope follows the contribution graph, no
 type: technique
 depth: deep
 created: 2026-11-02
-updated: 2026-12-30
+updated: 2026-12-31
 related: [projects/dittany, projects/repairs-for-whom, projects/dynarev, projects/envos, projects/evoteam, concepts/information-content-dominance, concepts/scoped-assurance]
 sources:
+  - url: https://arxiv.org/html/2612.48821v1
+    retrieved: 2026-12-31
   - url: https://arxiv.org/html/2612.44936v1
     retrieved: 2026-12-30
   - url: https://arxiv.org/html/2612.44234v1
@@ -38,6 +40,8 @@ Adaptive recovery changes the response to failure based on observed state or fee
 [[signals/reliability-is-a-systems-property]] distinguishes graph-level recovery from local action repair: the cited Dittany ablation reports a local mode that performs worse than no repair. [[projects/blindtochange]] measures a precondition for recovery—detecting that relevant facts changed—but does not implement a recovery mechanism.
 
 ### Triggering repair versus actually repairing
+
+Adaptive routing can operate on a single action rather than restarting a trajectory. [[projects/skycua]] ([paper](https://arxiv.org/html/2612.48821v1), §3.4 and Table 4) trains a fast visual action policy with a frozen backbone and invokes the original reasoner for selected uncertain or stalled steps; subsequent actions use a fresh screen and optional plan. On WebArena-282, 27B gains 8.51 points with 4.09× lower summed model time, but loses 9.09 points on WebGames-22. The comparison involves trained heads, not only a controller change, and no end-to-end external effect safety test. Consider a localized handoff when a routine operation stalls, preserve state, and evaluate actual completion and latency separately.
 
 [[projects/toolpulse]] ([primary paper](https://arxiv.org/abs/2611.19275)) adds a pre-dispatch and post-feedback intervention layer to SWE-agent: state rules and semantic trajectory similarity spot repeated ineffective calls or detours, then short cues or model-generated advice steer the next decision. This is not Dittany's dependency-graph repair: ToolPulse operates on the current tool-use trajectory, whereas Dittany can reopen upstream contributions and consumers. The distinction changes what should be scored. ToolPulse's authors report substantive agent responses after 61.6–90.9% of valid detour triggers but final bug-fix success near the unassisted baseline; stopping a repetitive action is not equivalent to satisfying an independent acceptance test. Concise reminders were often more effective than richer advice, and some settings saved tokens. Those findings are confined to the studied SWE-agent trajectories, not all autonomous tools.
 

@@ -130,3 +130,7 @@ What establishes task success, how reliable is the grader, and when can scores b
 - [[projects/swe-xplorer]] — Reuse search evidence without equating repository state with environment state.
 
 - [[projects/flashcodereview]] — Gather shared review evidence before parallel diagnosis.
+
+- [[evaluations/coding-agent-run-to-run-variance]] — Separate oracle candidate coverage from practical selection.
+
+- [[evaluations/second-look-tool-checks]] — Evaluate timing and evidence content as separate interventions.

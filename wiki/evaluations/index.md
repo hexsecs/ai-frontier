@@ -42,3 +42,7 @@ title: Evaluations
 - [[evaluations/audit-starvation]] — Compares aggregate oversight recall and worst-violation-type recall when auditing budgets are limited.
 
 - [[evaluations/synthetic-benchmark-behavioral-fidelity]] — Tests whether accepted synthetic agent benchmark pairs more closely reproduce unsafe-action rates in a specified simulated reference.
+
+- [[evaluations/coding-agent-run-to-run-variance]] — Measures repeated-run coverage, restart policies, test-free candidate selection and diversity using public leaderboard trajectories.
+
+- [[evaluations/second-look-tool-checks]] — Separates intervention timing from information supplied, including checks at premature replies and dry-run error evidence.

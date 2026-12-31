@@ -5,9 +5,11 @@ title: "Agent skills and memory"
 summary: "Agent memory spans retrieved history, reusable procedures, learned file operations and deletion controls; admission and transfer bound the evidence."
 type: technique
 created: 2026-11-02
-updated: 2026-12-22
+updated: 2026-12-31
 related: [projects/coding-agent-memory-post-training-ii, projects/skillcompiler, projects/karma, projects/filingloop, projects/context-as-infrastructure, projects/clingex, projects/security-impact-of-coding-agent-memory-files, concepts/improvement-lives-in-external-state, concepts/capability-locus, projects/just-in-time-agent-memory, projects/lifelong-materials-agent-memory]
 sources:
+  - url: https://arxiv.org/html/2612.46553v1
+    retrieved: 2026-12-31
   - url: https://arxiv.org/html/2612.28888v1
     retrieved: 2026-12-18
   - https://arxiv.org/html/2612.22969v1
@@ -94,6 +96,8 @@ The [[benchmarks/recall-eval]] baseline makes candidate-pool absence distinct fr
 **Retention and answer correctness are separate.** [[evaluations/context-compression-evidence-retention]] scores gold phrase survival before one-turn answers ([Sokolov, §3.5 and Figure 3](https://arxiv.org/html/2612.22551v1)). An exact ID may need verbatim retention; a diagnosis can survive as a paraphrase. Score both separately from the subsequent answer, and do not infer longitudinal recovery from one-turn evidence.
 
 ## Failure modes and bounds
+
+Write-time memory reconciliation and query-time reconstruction solve different problems. [[projects/vayl]] ([study](https://arxiv.org/html/2612.46553v1), Tables 3–4) shows that normalizing names without distinguishing singleton from plural state can erase valid items: all three extractors lose more list items with names alone than with no declared keys on constructed dialogues. Full declarations mitigate that loss, but marking all relations plural on StaleBench retains obsolete values for conforming extractors. Assess schema adoption and value loss as well as stale retrieval. Query-time methods such as JAM can work from a retained history; a current-state projection may hide an erroneous write from subsequent retrieval. Keep explicit temporal/scope metadata and separate confirmation for critical slots; neither model extraction nor a database invariant supplies user authority.
 
 - **Gates screen; they do not guarantee.** KARMA's gate selects on a fixed 160-case validation set, and two of its 18 settings still regressed on hold-out (Kimi-K3: −3.13 and −1.88 points), each after a single early patch; the paper concedes the gate "does not guarantee hold-out improvement." No aggregate accept/reject statistics across KARMA's 108 gated cycles are reported, so the gate's operating characteristics are known from case studies, not rates.
 - **Validated is not reliable at run time.** SkillCompiler's Program Invocation Success is 88.84% — roughly one in nine invocations of a *validated* program still fails — and its validation is, by the authors' own statement, "evidence of local behavior, not exhaustive branch coverage or semantic equivalence." Its persistence claim is also the least-tested part of the design: cross-skill reuse (54.85%) rests on per-seed denominators of 10–14 programs, and no compile-fresh-versus-bank-reuse ablation exists.
