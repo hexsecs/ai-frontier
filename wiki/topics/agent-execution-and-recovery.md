@@ -83,3 +83,7 @@ Use [[concepts/scoped-assurance]] to bound recovery claims. The crash-injection 
 - [[projects/handoffharness]] — Recover from the current task state after a human handoff.
 
 - [[projects/harnesscheck-interrupted-tool-calls]] — Do not equate a missing result with no effect.
+
+- [[projects/atos-k0]] — Check whether fallback tools share effect contracts.
+
+- [[projects/skycua]] — Route uncertain GUI decisions to slower reasoning without replaying stale targets.

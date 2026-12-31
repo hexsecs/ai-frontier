@@ -4,9 +4,13 @@ title: "Preservation-aware agent improvement"
 summary: "An evolved agent strategy must retain previously verified task coverage, not merely increase aggregate benchmark performance."
 type: concept
 created: 2026-11-09
-updated: 2026-12-30
+updated: 2026-12-31
 depth: full
 sources:
+  - url: https://arxiv.org/html/2612.48915v1
+    retrieved: 2026-12-31
+  - url: https://arxiv.org/html/2612.47484v1
+    retrieved: 2026-12-31
   - url: https://arxiv.org/html/2612.44407v1
     retrieved: 2026-12-30
   - url: https://arxiv.org/html/2612.45391v1
@@ -29,6 +33,8 @@ sources:
 # Preservation-aware agent improvement
 
 ## Claim and mechanism
+
+Stochastic baseline variation changes what preservation means. [[projects/evimap]] ([study](https://arxiv.org/html/2612.48915v1), Table 4) reruns parents and edits on 63 apparent OfficeQA fixes: even the 23 cases with exclusively failed prior histories have 31.9% mean unchanged success in fresh trials. Estimate repeated parent success before assigning edit credit, and distinguish aggregate candidate selection from per-case causal evidence. Independently, [[evaluations/coding-agent-run-to-run-variance]] ([audit](https://arxiv.org/html/2612.47484v1), Tables 1 and 5) finds mixed outcomes in 28–36% of five-run pairs; a test-free judge captures only part of available oracle coverage. Neither evaluation establishes a universal retry budget. Use case-level replicate variation, unchanged controls and separate test-time selection; report losses even when the mean improves.
 
 [[projects/clinevolve]] ([study](https://arxiv.org/html/2612.41292v1), Fig. 3) adds an unchanged-agent replicate as a reference for stochastic regressions. On 2,389 retrospective locked-test patients the full gated/archive method reports 10.1% newly wrong across clinical endpoints versus 9.7% for unchanged reruns; removing both safeguards raises that rate to 18.7% despite larger target gains. This makes regression displacement measurable, not acceptable by default; the two removals were combined and the gates do not establish clinical safety. Where repeated baseline runs are noisy, predeclare a regression budget using both case severity and replicate variation, and keep locked validation distinct from candidate search.
 
