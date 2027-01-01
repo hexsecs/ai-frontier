@@ -5,9 +5,11 @@ summary: "A system's framing claims a higher validation tier — physical, produ
 type: concept
 depth: full
 created: 2026-11-02
-updated: 2026-11-14
+updated: 2027-01-01
 related: [projects/tinyastral, projects/openbot, projects/context-as-infrastructure, projects/github-contribution-check, projects/karma, projects/molrsi, projects/pre-crime-for-agents]
 sources:
+  - url: https://arxiv.org/html/2612.46586v1
+    retrieved: 2027-01-01
   - url: https://arxiv.org/abs/2610.41216
     retrieved: 2026-11-02
   - url: https://arxiv.org/html/2610.41216v1
@@ -21,6 +23,8 @@ sources:
 ---
 
 # Validation-tier gap
+
+Software migration has a specific tier gap: package adoption, source-confirmed endpoint support, negotiated live protocol and working feature behavior are separate warrants. [[case-studies/mcp-sdk-protocol-migration]] finds 90 of 1,042 classifiable TypeScript v2 servers use only legacy serving configurations in inspected code, with another 167 endpoints unresolved ([§IV-B](https://arxiv.org/html/2612.46586v1)). This source census is not a deployed endpoint audit; require runtime negotiation and feature-specific tests for live compatibility claims.
 
 ## What it is
 

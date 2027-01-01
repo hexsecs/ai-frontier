@@ -87,3 +87,5 @@ Use [[concepts/scoped-assurance]] to bound recovery claims. The crash-injection 
 - [[projects/atos-k0]] — Check whether fallback tools share effect contracts.
 
 - [[projects/skycua]] — Route uncertain GUI decisions to slower reasoning without replaying stale targets.
+
+- [[case-studies/mcp-sdk-protocol-migration]] — Measures dependency adoption, served protocol revision and feature implementation as separate migration outcomes.

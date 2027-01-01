@@ -4,9 +4,11 @@ title: Delegated authority and revocation
 summary: Explain authority scope, inheritance ceilings and revocation independently of task delegation or model instructions.
 type: concept
 created: '2026-11-16'
-updated: 2026-12-27
+updated: 2027-01-01
 depth: full
 sources:
+  - url: https://arxiv.org/html/2612.46079v1
+    retrieved: 2027-01-01
   - url: https://github.com/pydantic/pydantic-ai/blob/v2.84.0/docs/authority.md
     retrieved: 2026-12-27
   - url: https://github.com/pydantic/pydantic-ai/blob/v2.84.0/docs/tools-advanced.md#mid-run-tool-removals
@@ -36,6 +38,8 @@ Task delegation assigns work; authority determines which consequential operation
 An **inheritance ceiling** prevents a delegated child from acquiring more authority than its parent is permitted to confer. **Revocation** changes what is allowed from that point onward; it does not automatically undo earlier effects. A connector credential, a model's instruction and an externally enforced permission are different objects.
 
 A draft is an intermediate artifact, not an authorized external effect. In [[presentations/ethan-mollick-managing-ai-agents]], the speakers describe drafts or forms being sent when they expected them to remain unsent. The anecdotes do not establish which layer failed; the design implication is to scope draft and send separately, and test the actual destination effect rather than relying on the user-facing instruction alone.
+
+Repository precedent can supply evidence about likely intent without granting authority to change a consequential contract. [[benchmarks/dclar-bench]] distinguishes aligned and conflicting precedent: among 15 concrete wrong alternatives on unasked conflicting choices, 11 follow the repository instead of the intended stakeholder assignment ([§5.3](https://arxiv.org/html/2612.46079v1)). This small, nonrandom subgroup is not a safety guarantee. Compare consequence and reversibility separately from whether the repository uniquely suggests an assignment; ask or constrain a material unresolved choice before acting.
 
 ## Mechanisms and limits
 
