@@ -64,3 +64,5 @@ Which actions may an agent take, where is that boundary enforced, and what happe
 - [[projects/budgeted-policy-leases]] — Separate offline policy certification from action continuity. Compare [[concepts/delegated-authority-and-revocation]].
 
 - [[projects/pydantic-ai]] — Separate tool withdrawal from the authority of history.
+
+- [[benchmarks/dclar-bench]] — Separates stakeholder choice clarification from patch realization under ambiguous coding requirements.

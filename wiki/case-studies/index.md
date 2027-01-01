@@ -16,3 +16,5 @@ title: case studies
 - [[case-studies/cfd-port-bitwise-validation]] — Independent numerical acceptance for a Fortran-to-C++ port.
 
 - [[case-studies/deployed-teammate-safety-history]] — Earlier agent failures in history degrade later safety.
+
+- [[case-studies/mcp-sdk-protocol-migration]] — Measures dependency adoption, served protocol revision and feature implementation as separate migration outcomes.

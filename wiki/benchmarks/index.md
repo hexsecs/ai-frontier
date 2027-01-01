@@ -79,3 +79,9 @@ Choose an instrument by its tasks and acceptance rules. Scores across these prot
 - [[benchmarks/evolvingresearch]] — Measures continuing and newly applicable requirements and scope compliance across predefined multi-turn deep-research tasks.
 
 - [[benchmarks/livetrainbench]] — Evaluates agents supervising one live, sandboxed training run under anonymized telemetry and reproducible counterfactual replays.
+
+- [[benchmarks/realcodebench]] — Scores coding-agent delivery at successive checkpoints against requirements active at each turn.
+
+- [[benchmarks/carrybench]] — Measures the burden of understanding, reusing and testing frozen generated code with fixed downstream maintainers.
+
+- [[benchmarks/dclar-bench]] — Separates stakeholder choice clarification from patch realization under ambiguous coding requirements.

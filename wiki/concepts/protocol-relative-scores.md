@@ -5,9 +5,11 @@ summary: "A reported gap — and sometimes the ranking itself — is a property 
 type: concept
 depth: full
 created: 2026-11-02
-updated: 2026-12-08
+updated: 2027-01-01
 related: [projects/intent-loss-in-smart-contract-synthesis, projects/seq-k, projects/dynarev, projects/clingex, projects/webanything, projects/prefix-executability, projects/angler, projects/fincosmos]
 sources:
+  - url: https://arxiv.org/html/2612.45894v1
+    retrieved: 2027-01-01
   - url: https://arxiv.org/abs/2610.37830
     retrieved: 2026-11-02
   - url: https://arxiv.org/abs/2610.37859
@@ -21,6 +23,8 @@ sources:
 ---
 
 # Protocol-relative scores
+
+A fixed artifact may have a different ranking depending on the next activity and maintainer. [[benchmarks/carrybench]] reports near-zero mean agreement across downstream demand rankings within each fixed maintainer profile, higher cross-maintainer agreement for reuse share, and near-zero for test-construction effort ([§4.2](https://arxiv.org/html/2612.45894v1)). Its freeze-and-handoff design controls worker identity within a panel; all reuse/testability runs eventually pass. Downstream effort should be reported alongside acceptance and the particular task, not collapsed into a universal maintainability score.
 
 ## What it is
 

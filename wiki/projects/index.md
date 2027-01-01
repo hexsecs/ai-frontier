@@ -298,3 +298,7 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/atos-k0]] — Synthesizes and verifies recovery plans for partially executed batches under explicit effect contracts and observation limits.
 
 - [[projects/skycua]] — Trains a fast action head on a frozen visual backbone with one-step slow-policy handoffs for uncertain or stalled decisions.
+
+- [[projects/protoguard]] — Projects checked multiparty protocols into deterministic message gates and enabled-role scheduling.
+
+- [[projects/bounded-observation-web-testing]] — Defines evidence-limited web-test outcomes with bounded causal observations, negative constraints and explicit cleanup.

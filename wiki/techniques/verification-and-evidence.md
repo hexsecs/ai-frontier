@@ -5,9 +5,11 @@ title: "Verification and evidence"
 summary: "Checking agent claims against gathered evidence — executable tests, replay scorers, provenance gates — with warrant bounded by the scope actually exercised."
 type: technique
 created: 2026-11-02
-updated: 2026-12-31
+updated: 2027-01-01
 related: [projects/vericua, projects/explorerepair, projects/exlabel, projects/prefix-executability, projects/context-as-infrastructure, projects/github-contribution-check, concepts/scoped-assurance, concepts/abstention-as-first-class-verdict, concepts/structural-constraint-over-instruction]
 sources:
+  - url: https://arxiv.org/html/2612.46261v1
+    retrieved: 2027-01-01
   - url: https://arxiv.org/html/2612.48948v1
     retrieved: 2026-12-31
   - url: https://arxiv.org/html/2612.45092v1
@@ -99,6 +101,8 @@ All figures below are author-reported, under the conditions on the project pages
 **Provenance gating pays economically, not epistemically.** Context as Infrastructure's measured effect is on cost: substituting claim–evidence pairs for raw chunks cuts total query tokens by 91% when the evidence suffices and adds 1.9% when it does not, a 38% average reduction, with a break-even sufficiency rate of about 2.0%. No compiled variant improved question-answering accuracy detectably — the provenance discipline bought cheaper evidence, not truer answers.
 
 **The price of evidence is real.** VeriCUA trades cost for evidence at roughly an order of magnitude more calls than a single-call judge (offline WebArena: 150K–208K tokens per trajectory against 43K–61K for three judges *together*), which suits filtering and reward assignment, not interactive use. Contribution Check's containment, by contrast, is cheap — three runs at roughly 8–9 minutes and about 30,000 tokens each, 38 API calls and zero errors in total — but that telemetry is all the evidence its page has: GitHub reporting on its own workflow, with no accuracy evaluation of the verdicts at all.
+
+[[projects/bounded-observation-web-testing]] makes the strength of a conclusion a function of bounded observation: a completed call is not causal evidence when the expected condition predated it; rejection, fresh feedback, and explicit invariants are separate tests ([§§4–6](https://arxiv.org/html/2612.46261v1)). The 101 local mock regressions verify implementation of the decision procedure, not defect detection in production. If the required claim concerns a remote write, the observable invariant must cover that effect rather than merely the rendered page.
 
 ## Failure modes and bounds
 

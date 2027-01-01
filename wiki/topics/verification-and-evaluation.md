@@ -134,3 +134,9 @@ What establishes task success, how reliable is the grader, and when can scores b
 - [[evaluations/coding-agent-run-to-run-variance]] — Separate oracle candidate coverage from practical selection.
 
 - [[evaluations/second-look-tool-checks]] — Evaluate timing and evidence content as separate interventions.
+
+- [[benchmarks/realcodebench]] — Scores coding-agent delivery at successive checkpoints against requirements active at each turn.
+
+- [[benchmarks/carrybench]] — Measures the burden of understanding, reusing and testing frozen generated code with fixed downstream maintainers.
+
+- [[projects/bounded-observation-web-testing]] — Defines evidence-limited web-test outcomes with bounded causal observations, negative constraints and explicit cleanup.
