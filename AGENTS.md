@@ -61,3 +61,18 @@ Concept pages may teach sourced foundational distinctions as well as bounded cro
 For any ingestion that relies on video, including one-off requests, apply the [video ingestion checklist](skills/knowledge-ingestion/SKILL.md#video-ingestion) before opening the PR. The daily briefing skill already routes accepted findings through knowledge-ingestion.
 
 For daily briefings read `skills/daily-briefing/SKILL.md` and follow its explicit subordinate skill references under `skills/`. Use `skills/arxiv-reading/SKILL.md` for arXiv papers. These versioned instructions complement, not supersede, this policy and `automation/briefing-policy.yaml`. All repository writes remain subject to review and required validation.
+
+## Branch lifecycle
+
+Keep GitHub's automatic deletion of merged branches enabled. The trusted-main
+Briefing branch hygiene workflow independently retires daily briefing branches
+left by API squash merges. It deletes only same-repository
+`ingest/briefing-YYYY-MM-DD` refs whose exact tip matches a unique merged PR to
+main, whose historical merge is an ancestor of current main and whose full
+trees match. Protected branches, open PR heads or bases, changed refs,
+unmerged branches and all other branch names are retained. Recheck live state
+before deletion and use an explicit expected-SHA Git lease. Never use age
+alone or an unguarded branch deletion. The workflow runs daily; manual dispatch
+defaults to audit-only and `BRIEFING_BRANCH_CLEANUP=false` pauses deletion.
+Review remaining branches during repository hygiene checks; preserve unique
+work until its disposition is established.

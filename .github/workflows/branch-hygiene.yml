@@ -1,0 +1,43 @@
+name: Briefing branch hygiene
+on:
+  schedule:
+    - cron: '41 16 * * *'
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: Delete verified integrated briefing branches (unchecked = audit only)
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/branch-hygiene.yml'
+      - 'scripts/cleanup_briefing_branches.py'
+permissions: {}
+concurrency:
+  group: briefing-branch-hygiene
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    if: github.repository == 'hexsecs/ai-frontier' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      # Only trusted main code; never run content from a PR or candidate branch.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify and retire fully integrated briefing branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXECUTE: ${{ github.event_name != 'workflow_dispatch' || inputs.execute }}
+          ENABLED: ${{ vars.BRIEFING_BRANCH_CLEANUP }}
+        run: |
+          if [ "$EXECUTE" = "true" ] && { [ -z "$ENABLED" ] || [ "$ENABLED" = "true" ]; }; then
+            python -m scripts.cleanup_briefing_branches --execute
+          else
+            python -m scripts.cleanup_briefing_branches
+          fi
