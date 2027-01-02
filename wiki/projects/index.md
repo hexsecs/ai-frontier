@@ -302,3 +302,9 @@ This is the legacy canonical file-location index. Some entries are now classifie
 - [[projects/protoguard]] — Projects checked multiparty protocols into deterministic message gates and enabled-role scheduling.
 
 - [[projects/bounded-observation-web-testing]] — Defines evidence-limited web-test outcomes with bounded causal observations, negative constraints and explicit cleanup.
+
+- [[projects/temporal-query-rebasing]] — Reformulates remaining historical queries relative to a state already recovered by the memory system.
+
+- [[projects/twinkle-personal-agent-rsi]] — Trains a shared proposer-solver policy on synthesized artifact tasks, with separate user-adapter experiments and verifier audits.
+
+- [[projects/echocua]] — Accelerates self-hosted GUI inference by verified token drafts and early speculation on candidate screenshots.

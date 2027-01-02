@@ -5,9 +5,11 @@ summary: "A reported gap — and sometimes the ranking itself — is a property 
 type: concept
 depth: full
 created: 2026-11-02
-updated: 2027-01-01
+updated: 2027-01-02
 related: [projects/intent-loss-in-smart-contract-synthesis, projects/seq-k, projects/dynarev, projects/clingex, projects/webanything, projects/prefix-executability, projects/angler, projects/fincosmos]
 sources:
+  - url: https://arxiv.org/html/2612.45866v1
+    retrieved: 2027-01-02
   - url: https://arxiv.org/html/2612.45894v1
     retrieved: 2027-01-01
   - url: https://arxiv.org/abs/2610.37830
@@ -56,6 +58,8 @@ produces it changed.
 ## Evidence for
 
 [[projects/step-limit-leaderboards]] compares two readings of the same real 30-call SWE-bench Verified runs. The preferred model changes in both tested harnesses when hidden tests grade the surviving worktree rather than require timely submission. The runs, tasks and test oracle stay fixed; what changes is which state the evaluator accepts. That distinction matters when selecting a budget-limited agent, but does not mean every unsubmitted patch is usable.
+
+[[benchmarks/misroute]] ([§3 and App F](https://arxiv.org/html/2612.45866v1)) changes a different measurement dial: subtract neutral-repeat variation from cross-wording tool-route distance and test reward equivalence at a declared margin. Pooled urgency effects meet ±0.05, but not ±0.03 or ±0.04; all three route representations separate beyond neutral drift, including equal terminal-state cases. Individual model/domain equivalence is not established. The margin and repeated baseline decide the calibrated claim, while neither sequence distance nor reward alone establishes safety or better behavior. Keep task-specific acceptance metrics and route audit separate.
 
 **[[projects/seq-k]]** makes the strongest form of the claim, because
 its subject is the convention itself. A Seq@K value "is well-defined

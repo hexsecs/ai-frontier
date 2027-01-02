@@ -4,9 +4,11 @@ title: "Multi-agent value and coordination"
 summary: "Compare delegation by accepted output, information exchange and total resource cost under matched evaluation conditions."
 type: evaluation
 created: 2026-11-14
-updated: 2026-12-03
+updated: 2027-01-02
 depth: full
 sources:
+  - url: https://arxiv.org/html/2612.46738v1
+    retrieved: 2027-01-02
   - url: https://arxiv.org/html/2611.37528v1
     retrieved: 2026-12-03
   - https://arxiv.org/html/2610.04672v2
@@ -36,6 +38,8 @@ Sources: [MASBench](https://arxiv.org/html/2610.04672v2), [ST-Bench](https://arx
 MASBench constructs tasks where agents hold different information, allowing controlled study of collaboration mechanisms. That design differs from giving every worker the complete prompt. ST-Bench reports that much of the team advantage comes from producing realistic numerical outputs on more queries, while conditional numerical quality is comparable to its baseline. It also reports additional inference-time cost and variation across configurations. Consequently, “more successful tasks” does not by itself show that every completed answer improved.
 
 Agensh documents asynchronous cooperation through a Git workspace, messages and shared context. Its architecture is relevant to integration, but its worker count alone cannot establish cost efficiency. No result here establishes a universal best team size. [[concepts/protocol-relative-scores]] and [[concepts/comparator-construction-shapes-margins]] explain why budgets and baseline construction must remain visible.
+
+The shared construction benchmark [[benchmarks/mas-world]] ([Table 5](https://arxiv.org/html/2612.46738v1)) separates equal time from equal feedback rounds: across 213 model–blueprint pairs eight builders trail four on both fidelity metrics at two hours, but lead on view fidelity at matched rounds with a small block-fidelity change. The larger team has more action slots even when rounds match. Surface-only reconstruction scores 100% view fidelity but 44.96% mean block fidelity. Record per-worker feedback cycles, critical-path wait and completed artifact properties in addition to total actions or visual progress. The synchronous game harness is not a causal estimate of message sharing alone, nor a ranking of software-agent team sizes.
 
 [[projects/workflowarena]] adds a distinct instrument for authored worker workflows; [[projects/tandembench]] examines coordination-plan selection; [[projects/geofaham]] supplies artifact-centric coordination in another domain. Consult their canonical records for source-specific evidence; these are reading links, not additional results independently verified by this comparison.
 

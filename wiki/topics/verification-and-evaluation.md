@@ -140,3 +140,5 @@ What establishes task success, how reliable is the grader, and when can scores b
 - [[benchmarks/carrybench]] — Measures the burden of understanding, reusing and testing frozen generated code with fixed downstream maintainers.
 
 - [[projects/bounded-observation-web-testing]] — Defines evidence-limited web-test outcomes with bounded causal observations, negative constraints and explicit cleanup.
+
+- [[benchmarks/misroute]] — Calibrate route change against neutral repeat variation and outcome equivalence.
