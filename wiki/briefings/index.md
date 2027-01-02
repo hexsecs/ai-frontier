@@ -114,3 +114,5 @@ Historical coverage is limited by the available original records. October 30–N
 - [2026-12-31](./2026/12/2026-12-31.md) — Memory schema reconciliation, measured harness evidence, certified tool recovery, repeated-run variance, second-look checks and dual-speed GUI control.
 
 - [2027-01-01](./2027/01/2027-01-01.md) — Formal coordination, scope-aware coding, protocol migration, downstream maintainability, stakeholder choices and bounded testing.
+
+- [2027-01-02](./2027/01/2027-01-02.md) — Temporal queries, effect evidence, calibrated tool routes, personal-agent training, speculative GUI inference and team budgets.

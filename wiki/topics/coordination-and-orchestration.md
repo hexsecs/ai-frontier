@@ -59,3 +59,5 @@ No universal team size follows from these different protocols. [[evaluations/age
 - [[projects/gcl-mad]] — Spend verifier calls on localized conflicts. Compare [[techniques/multi-agent-orchestration]].
 
 - [[projects/protoguard]] — Projects checked multiparty protocols into deterministic message gates and enabled-role scheduling.
+
+- [[benchmarks/mas-world]] — Separate feedback round budget, shared-world action capacity, and structural fidelity.

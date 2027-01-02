@@ -85,3 +85,9 @@ Choose an instrument by its tasks and acceptance rules. Scores across these prot
 - [[benchmarks/carrybench]] — Measures the burden of understanding, reusing and testing frozen generated code with fixed downstream maintainers.
 
 - [[benchmarks/dclar-bench]] — Separates stakeholder choice clarification from patch realization under ambiguous coding requirements.
+
+- [[benchmarks/claim-vs-state-recovery]] — Fault-injection benchmark separating committed effects, completion claims and peer approval under missing or stale receipts.
+
+- [[benchmarks/misroute]] — Tests outcome equivalence alongside tool-route changes exceeding ordinary matched-repeat variation.
+
+- [[benchmarks/mas-world]] — Measures large shared-world construction tasks under fixed-time and fixed-round team budgets with distinct block and view scores.

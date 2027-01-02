@@ -4,9 +4,11 @@ title: "Preservation-aware agent improvement"
 summary: "An evolved agent strategy must retain previously verified task coverage, not merely increase aggregate benchmark performance."
 type: concept
 created: 2026-11-09
-updated: 2027-01-01
+updated: 2027-01-02
 depth: full
 sources:
+  - url: https://arxiv.org/html/2612.46397v1
+    retrieved: 2027-01-02
   - url: https://arxiv.org/html/2612.46964v1
     retrieved: 2027-01-01
   - url: https://arxiv.org/html/2612.48915v1
@@ -55,6 +57,8 @@ The optimization workspace need not use the same admission rules as deployment. 
 - **ST-Bench** ([[projects/st-bench]], [paper](https://arxiv.org/abs/2610.07763)) separates multi-agent answer coverage from conditional numerical quality and inference time. More completed outputs need not mean more accurate outputs.
 
 [[projects/searchevo]] changes the harness while keeping its evaluator outside the optimizer's edit surface. Together with [[benchmarks/her-bench]], it shows why both the judge boundary and the task split need naming: holding out papers is not the same as holding out open-web questions, and neither tests that previously passing production tasks are preserved.
+
+Weight adaptation needs the preservation ledger as much as harness editing. [[projects/twinkle-personal-agent-rsi]] ([Table 1, Figure 4 and Table 7](https://arxiv.org/html/2612.46397v1)) reports mean gains across general benchmarks in one main run per scale, but BIRD SQL decreases at every scale; private adapters improve fixed-choice future-product prediction for 57 of 100 users and reduce it for 34, with nine ties. The reported +3.33-point user-weighted mean includes 28 KL rollbacks. Neither a weight-distance limit nor generated verifier mutation rejection guarantees per-user or general competence preservation. Hold independent domain-specific tests outside the curriculum, audit verifier coverage and compare each user's unchanged model on locked future questions.
 
 Retention also matters within one changing task, not only across successive harness variants. [[benchmarks/realcodebench]] restores per-turn snapshots and evaluates the active requirements: 21 of 42 successful responsive runs with no corrective feedback still have a cross-turn regression ([§5.2](https://arxiv.org/html/2612.46964v1)). A requirement the user withdraws is not a regression; a still-active prior pass that fails and later recovers is. Preserve versioned scope and compare checkpoints under the same still-applicable criterion. The simulated lifecycle discount is not a human-time measurement.
 

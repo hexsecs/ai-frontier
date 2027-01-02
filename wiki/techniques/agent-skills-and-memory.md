@@ -5,9 +5,11 @@ title: "Agent skills and memory"
 summary: "Agent memory spans retrieved history, reusable procedures, learned file operations and deletion controls; admission and transfer bound the evidence."
 type: technique
 created: 2026-11-02
-updated: 2026-12-31
+updated: 2027-01-02
 related: [projects/coding-agent-memory-post-training-ii, projects/skillcompiler, projects/karma, projects/filingloop, projects/context-as-infrastructure, projects/clingex, projects/security-impact-of-coding-agent-memory-files, concepts/improvement-lives-in-external-state, concepts/capability-locus, projects/just-in-time-agent-memory, projects/lifelong-materials-agent-memory]
 sources:
+  - url: https://arxiv.org/html/2612.45998v1
+    retrieved: 2027-01-02
   - url: https://arxiv.org/html/2612.46553v1
     retrieved: 2026-12-31
   - url: https://arxiv.org/html/2612.28888v1
@@ -53,6 +55,8 @@ Agent skills and memory are the two forms of persistent, human-readable state th
 The technique family's real subject, though, is not storage but *admission*. The cited systems differ by what stands between a candidate artifact and the trusted store. At one end, SkillCompiler admits a synthesized program only after isolated validation against a declared contract; ClinGeX admits a clinical skill only after it passes a frozen, skill-specific test suite; KARMA retains a knowledge patch only if it improves a fixed validation set, restoring a snapshot otherwise. At the other end, a coding agent's project memory file is admitted by the filesystem: it sits in the repository root and is auto-loaded, unchecked — and the one controlled study of that channel finds its measured effect indistinguishable from chance. Between the ends sit weaker gates: FilingLoop validates the *form* of a skill update but never its performance, and Context as Infrastructure validates compiled artifacts for provenance but reports no measured capability effect for them at all.
 
 So the synthesis this page defends is conditional: skills and memory are a real improvement mechanism when admission to the store is gated — by validation, by tests, or by measured gain — and the corpus's null results cluster exactly where the gate is absent or where the store's effect is never measured. The sibling concept [[concepts/capability-locus]] records the standing caution: which component carries a system's quality is an attribution question each system must answer by ablation, and several pages here answer it only partially.
+
+Retrieval can itself execute part of the query. In [[projects/temporal-query-rebasing]] ([§3 and Table 3](https://arxiv.org/html/2612.45998v1)), the reader receives a recovered historical state and a question without the already fulfilled offset. Holding original-retrieval excerpts fixed, Qwen3-4B exact match on 602 Git History questions changes from 62.29% to 74.92% by rebasing only the reader question. This differs from [[projects/vayl]]'s write-time reconciliation; neither implies the other. The key condition is known state selection: use a receipt identifying the resolved event sequence and remaining operation, not a speculative deletion of time constraints. Expiry and uncertain retrieval still need checking.
 
 ## Mechanism variants
 

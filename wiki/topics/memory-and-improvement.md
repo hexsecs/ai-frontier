@@ -90,3 +90,7 @@ The retention section of [[techniques/agent-skills-and-memory]] distinguishes re
 - [[projects/vayl]] — Make memory keys express replacement and coexistence.
 
 - [[projects/evimap]] — Use versioned outcomes before assigning correction credit.
+
+- [[projects/temporal-query-rebasing]] — Make the remaining query explicit after a verified lookup.
+
+- [[projects/twinkle-personal-agent-rsi]] — Test general and per-user preservation when training a shared policy or private adapter.

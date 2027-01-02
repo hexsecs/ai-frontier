@@ -89,3 +89,7 @@ Use [[concepts/scoped-assurance]] to bound recovery claims. The crash-injection 
 - [[projects/skycua]] — Route uncertain GUI decisions to slower reasoning without replaying stale targets.
 
 - [[case-studies/mcp-sdk-protocol-migration]] — Measures dependency adoption, served protocol revision and feature implementation as separate migration outcomes.
+
+- [[benchmarks/claim-vs-state-recovery]] — Distinguish evidence-conditioned recovery from shared stale-view consensus.
+
+- [[projects/echocua]] — Speculate on inference without dispatching an action from an uncommitted screenshot.

@@ -4,9 +4,11 @@ title: Replay, idempotency and effect semantics
 summary: Distinguish rebuilding history, retrying an operation and repeating its intended effect safely.
 type: concept
 created: '2026-11-16'
-updated: 2026-12-31
+updated: 2027-01-02
 depth: full
 sources:
+- url: https://arxiv.org/html/2612.45840v1
+  retrieved: 2027-01-02
 - url: https://arxiv.org/html/2612.47799v1
   retrieved: 2026-12-31
 - url: https://arxiv.org/html/2612.46686v1
@@ -47,6 +49,8 @@ Cross-tool fallback changes deduplication scope. [[projects/atos-k0]] ([paper](h
 [[projects/crewai]] 1.15.55 ([tagged approval tests](https://github.com/crewAIInc/crewAI/blob/1.15.55/lib/crewai/tests/agents/test_tool_approval.py)) illustrates the narrower problem of preserving the already-executed prefix through a human-approval pause. Its fixtures retain earlier calls on approval or rejection, and exclude calls after a pause that never ran. A previously approved call fails when the named approval tool is missing or no longer listed at resume. That is a recorded-prefix and revalidation mechanism, not exactly-once remote commit semantics. Temporary result pointers have their own expiration, as the [artifact store](https://github.com/crewAIInc/crewAI/blob/1.15.55/lib/crewai/src/crewai/utilities/tool_result_artifacts.py) shows: recoverability within one execution does not imply durable access after cleanup.
 
 An operation can commit remotely before the caller records its result. A missing result therefore does not distinguish never-started, still-running and already-applied work. Stable operation identity can support deduplication; observing the resulting state can support reconciliation. Neither a persisted transcript nor a deterministic local procedure alone settles the remote outcome.
+
+A separate judge may share the executor's evidence gap. [[benchmarks/claim-vs-state-recovery]] ([Tables 1 and 3](https://arxiv.org/html/2612.45840v1)) reports 2,333/2,400 completions using a privileged receipt policy and 2,232/2,400 for always claiming without replay; the latter produces 168 false claims. Zero false claims under the privileged policy follow from its use of the scoring oracle. In 200 matched synthetic stale-view cases one judge rejects every invalid claim but also every valid one. Distinguish a second opinion from an independent destination observation; when state is unavailable, suspend rather than allowing a consensus verdict to replace a receipt. The simulator is not a proof about real remote effects.
 
 [[projects/openai-agents-sdk]] v0.29.0 documents cancellation acknowledgment before potential cleanup completion and checkpoint-schema compatibility requirements for some new persisted runs ([release notes](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0)). The transport response is not proof that effects have settled; recovery must check whether the selected worker can parse the persisted state as well as observing the destination effect.
 
